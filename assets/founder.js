@@ -83,7 +83,7 @@
   function silverCart(g, X, Y, S, name, num, T) {
     var w = 250 * S, h = 300 * S;
     g.save(); g.translate(X, Y);
-    g.beginPath(); g.moveTo(0, 0); g.lineTo(w * 0.86, 0); g.lineTo(w, h * 0.08); g.lineTo(w, h - 10 * S); g.arcTo(w, h, w - 10 * S, h, 10 * S); g.lineTo(10 * S, h); g.arcTo(0, h, 0, h - 10 * S, 10 * S); g.closePath();
+    g.beginPath(); g.moveTo(4 * S, 0); g.lineTo(w - 4 * S, 0); g.arcTo(w, 0, w, 4 * S, 4 * S); g.lineTo(w, h - 10 * S); g.arcTo(w, h, w - 10 * S, h, 10 * S); g.lineTo(10 * S, h); g.arcTo(0, h, 0, h - 10 * S, 10 * S); g.lineTo(0, 4 * S); g.arcTo(0, 0, 4 * S, 0, 4 * S); g.closePath();
     var met = g.createLinearGradient(0, 0, w, h); met.addColorStop(0, '#f4f6fb'); met.addColorStop(0.25, '#b9c0cc'); met.addColorStop(0.5, '#eef1f6'); met.addColorStop(0.75, '#9aa3b2'); met.addColorStop(1, '#dfe4ec');
     g.fillStyle = met; g.fill(); g.strokeStyle = 'rgba(40,44,60,0.35)'; g.lineWidth = 2 * S; g.stroke();
     for (var r = 0; r < 5; r++) { g.fillStyle = 'rgba(40,44,60,0.22)'; g.fillRect(14 * S, (12 + r * 6) * S, w - 54 * S, 2 * S); }
