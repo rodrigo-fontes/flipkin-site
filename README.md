@@ -2,7 +2,7 @@
 
 Página estática do FlipKin (pt, en, es) com lista de espera. Separada do sistema (`rodrigo-fontes/flipkin`).
 
-- `index.html` e `privacidade.html`: as páginas. Os textos das três línguas estão em `assets/i18n.js`.
+- `index.html`, `privacidade.html` e `licencas.html`: as páginas. Os textos das três línguas estão em `assets/i18n.js`.
 - `assets/pets.js`: desenhos dos pets, copiados do banco de pets do bot (o polvo é um rascunho para a landing).
 - `assets/config.js`: só marcadores (`__SUPABASE_URL__` etc.). Os valores reais entram na publicação, a partir dos Secrets.
 - A lista de espera vive no repositório `flipkin` (Issue #81): a migração `20261205001100_lista_espera.sql` e a função `lista` (`supabase/functions/lista/`), publicadas pela Action Funções. A página chama só a função: pedir (`POST /functions/v1/lista`, resposta sempre igual), confirmar (`confirmar.html`, com o token no fragmento do link) e sair (link assinado em todo e-mail).

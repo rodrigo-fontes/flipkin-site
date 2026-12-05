@@ -26,7 +26,7 @@ jobs:
       - name: Montar a pasta do site
         run: |
           mkdir _site
-          cp -r index.html privacidade.html confirmar.html robots.txt assets _site/
+          cp -r index.html privacidade.html licencas.html confirmar.html robots.txt assets _site/
 
       - name: Preencher a configuração com os Secrets
         env:
