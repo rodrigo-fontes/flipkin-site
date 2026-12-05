@@ -316,69 +316,11 @@
     SFX.book(); bookButtons(); save(); draw();
   }
   function petIt() { if (!s.on || s.sleeping || s.tela !== null) return; s.humor = Math.min(4, s.humor + 1); say(BOOKS[s.book].hi); SFX.hi(); meters(); draw(); }
-  // Easter egg igual ao do app: A A B B A B A B gira o console e mostra o verso. Cartucho: 1º toque tira, 2º encaixa e desvira.
-  var SEQ_VERSO = 'AABBABAB', seqVerso = '', gb = root.querySelector('.gb');
-  function somCartucho(sai) {
-    var a = audio(); if (!a) return;
-    try {
-      var t0 = a.currentTime, sr = a.sampleRate;
-      var ruido = function (t, dur, freq, q, vol, f2) {
-        var n = Math.max(1, Math.floor(sr * dur)), buf = a.createBuffer(1, n, sr), d = buf.getChannelData(0);
-        for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (f2 ? Math.sin(Math.PI * i / n) * (0.6 + 0.4 * Math.random()) : Math.pow(1 - i / n, 3));
-        var src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
-        src.buffer = buf; f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(freq, t0 + t);
-        if (f2) f.frequency.exponentialRampToValueAtTime(f2, t0 + t + dur);
-        g.gain.value = vol; src.connect(f); f.connect(g); g.connect(a.destination); src.start(t0 + t);
-      };
-      var toc = function (t, f1, f2, dur, vol) {
-        var o = a.createOscillator(), g = a.createGain(); o.type = 'sine';
-        o.frequency.setValueAtTime(f1, t0 + t); o.frequency.exponentialRampToValueAtTime(f2, t0 + t + dur);
-        g.gain.setValueAtTime(vol, t0 + t); g.gain.exponentialRampToValueAtTime(0.0001, t0 + t + dur);
-        o.connect(g); g.connect(a.destination); o.start(t0 + t); o.stop(t0 + t + dur + 0.01);
-      };
-      var ping = function (t, f, dur, vol) {
-        var o = a.createOscillator(), g = a.createGain(); o.type = 'triangle'; o.frequency.value = f;
-        g.gain.setValueAtTime(vol, t0 + t); g.gain.exponentialRampToValueAtTime(0.0001, t0 + t + dur);
-        o.connect(g); g.connect(a.destination); o.start(t0 + t); o.stop(t0 + t + dur + 0.01);
-      };
-      var clique = function (t, forte) {
-        ruido(t, 0.0018, 5200, 0.8, forte ? 1.6 : 1.1); ruido(t, 0.0012, 9000, 0.7, forte ? 0.7 : 0.45);
-        ping(t, 4300, 0.018, forte ? 0.05 : 0.035); toc(t, 420, 300, 0.012, forte ? 0.06 : 0.04);
-      };
-      if (sai) { clique(0, false); clique(0.055, true); ruido(0.08, 0.14, 1200, 1.4, 0.1, 2600); }
-      else { ruido(0, 0.12, 2600, 1.4, 0.1, 1200); toc(0.125, 170, 80, 0.07, 0.16); clique(0.13, true); clique(0.165, false); toc(0.17, 260, 140, 0.03, 0.06); }  // o "toc" grave da fita assentando no fundo e o clique da trava, como nos consoles de cartucho
-    } catch (e) { /* sem som */ }
-  }
-  function virarConsole() {
-    if (gb.classList.contains('girando')) return;
-    var costas = document.getElementById('k-costas'), cart = document.getElementById('k-cart');
-    var verso = !gb.classList.contains('verso');
-    gb.style.transition = 'none'; gb.classList.remove('plano'); gb.classList.add('girando'); void gb.offsetWidth; gb.style.transition = '';
-    gb.classList.toggle('verso', verso);
-    if (verso) { s.bubble = ''; draw(); }
-    tone(700, 0.09, 0, 0.03); tone(1100, 0.09, 0.2, 0.03);
-    costas.setAttribute('aria-hidden', String(!verso)); cart.tabIndex = verso ? 0 : -1;
-    setTimeout(function () {
-      gb.style.transition = 'none'; gb.classList.remove('girando');
-      if (verso) { gb.classList.add('plano'); tone(2400, 0.05, 0, 0.03, 'sine'); cart.focus({ preventScroll: true }); }
-      else { costas.classList.remove('solto', 'pondo'); say(BOOKS[s.book].hi, 8); SFX.thanks(); draw(); }
-      void gb.offsetWidth; gb.style.transition = '';
-    }, 980);
-  }
-  function tocarCartucho() {
-    var costas = document.getElementById('k-costas');
-    if (gb.classList.contains('girando') || costas.classList.contains('pondo')) return;
-    if (!costas.classList.contains('solto')) { costas.classList.add('solto'); somCartucho(true); return; }
-    costas.classList.remove('solto'); costas.classList.add('pondo');
-    setTimeout(function () { somCartucho(false); }, 420);
-    setTimeout(function () { costas.classList.remove('pondo'); virarConsole(); }, 900);
-  }
-  document.getElementById('k-cart').addEventListener('click', tocarCartucho);
+  var KONAMI = 'UUDDLRLRBA', kseq = '';
   function press(k) {
-    if (gb.classList.contains('verso') || gb.classList.contains('girando')) return;
     if (!s.on) { SFX.nope(); return; }
-    seqVerso = 'AB'.indexOf(k) >= 0 ? (seqVerso + k).slice(-SEQ_VERSO.length) : '';
-    if (seqVerso === SEQ_VERSO) { seqVerso = ''; setTimeout(virarConsole, 150); }
+    kseq = (kseq + k).slice(-KONAMI.length);
+    if (kseq === KONAMI) { kseq = ''; s.secret = 60; s.tela = null; s.sel = -1; s.msg = tr('k.secret'); s.msgUntil = s.tick + 20; say(tr('k.secretbub'), 14); SFX.evolve(); setTimeout(SFX.thanks, 700); draw(); return; }
     var b = BOOKS[s.book];
     if (s.tela !== null) {
       if (k === 'B') { s.tela = null; SFX.click(); }
@@ -390,9 +332,8 @@
     else if (k === 'L') { s.sel = s.sel < 0 ? 3 : s.sel - s.sel % 4 + (s.sel % 4 + 3) % 4; SFX.move(); }
     else if (k === 'U' || k === 'D') { s.sel = s.sel < 0 ? (k === 'U' ? 0 : 4) : (s.sel + 4) % 8; SFX.move(); }
     else if (k === 'B') { s.sel = -1; s.bubble = ''; SFX.click(); }
-    else if (k === 'A' && s.sel < 0) { SFX.click(); }
-    else if (k === 'A') {
-      if (s.sel === 0) { if (s.sleeping) { say('Zzz…'); SFX.nope(); } else if (s.feed === 0) { s.feed = 9; s.bites = 0; s.bubble = ''; SFX.click(); } else SFX.click(); }
+    else if (k === 'A' && s.sel >= 0) {
+      if (s.sel === 0) { if (s.sleeping) { say('Zzz…'); SFX.nope(); } else if (s.feed === 0) { s.feed = 9; s.bites = 0; s.bubble = ''; SFX.click(); } }
       else if (s.sel === 2) { s.sleeping = !s.sleeping; s.feed = 0; say(s.sleeping ? b.night : b.day); (s.sleeping ? SFX.sleep : SFX.hi)(); }
       else { s.tela = s.sel; s.pag = 0; SFX.click(); }
     }
