@@ -68,14 +68,15 @@
     g.textAlign = 'right'; g.font = '16px ' + FONT_P; g.fillText('Nº ' + (num ? String(num).padStart(4, '0') : '????'), X + W - 30, Y + 52); g.textAlign = 'left';
     ['#ffd23f', '#4fae32', '#3aa6e8', '#fdfaf0'].forEach(function (c, i) { g.fillStyle = c; g.fillRect(X + W - 150 + i * 30, Y + 82, 22, 10); });
     var by = Y + H - 200; g.fillStyle = 'rgba(20,18,58,0.92)'; g.fillRect(X, by, W, 200);
-    var label = name ? name.toUpperCase() : T.you; var sz = fitText(g, label, '{s}px ' + FONT_T, W - 60, 92);
+    var safe = Math.round(W * 0.76);   // o cartucho prateado fica na frente da parte de baixo à direita: o texto termina antes dele
+    var label = name ? name.toUpperCase() : T.you; var sz = fitText(g, label, '{s}px ' + FONT_T, safe - 50, 92);
     var grad = g.createLinearGradient(0, by + 40, 0, by + 40 + sz); grad.addColorStop(0, '#ffffff'); grad.addColorStop(0.48, '#e9e6ff'); grad.addColorStop(0.5, '#8f82ff'); grad.addColorStop(0.75, '#c9c2ff'); grad.addColorStop(1, '#ffffff');
     g.save(); g.translate(X + 30, by + 30); g.transform(1, 0, -0.2, 1, 0, 0); g.font = sz + 'px ' + FONT_T; g.textBaseline = 'top';
     g.fillStyle = '#e85a3c'; g.fillText(label, 8 + 10, 8); g.fillStyle = '#2e2b6e'; g.fillText(label, 5 + 10, 5); g.fillStyle = grad; g.fillText(label, 10, 0); g.restore();
     var fs = 20; g.textBaseline = 'alphabetic';
-    do { g.font = fs + 'px ' + FONT_S; fs -= 1; } while (g.measureText(T.genre[style]).width + g.measureText(T.limited).width + 30 > W - 60 && fs > 10);
+    do { g.font = fs + 'px ' + FONT_S; fs -= 1; } while (g.measureText(T.genre[style]).width + g.measureText(T.limited).width + 30 > safe - 30 && fs > 10);
     g.fillStyle = '#c9c2ff'; g.fillText(T.genre[style], X + 30, by + 170);
-    g.textAlign = 'right'; g.fillStyle = '#ffd23f'; g.fillText(T.limited, X + W - 30, by + 170); g.textAlign = 'left';
+    g.textAlign = 'right'; g.fillStyle = '#ffd23f'; g.fillText(T.limited, X + safe, by + 170); g.textAlign = 'left';
     g.restore();
   }
 
