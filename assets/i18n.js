@@ -1,0 +1,419 @@
+/* Textos da landing nas três línguas. Chave → { pt, en, es }. */
+window.FK_I18N = {
+  'meta.title': {
+    pt: 'FlipKin · sistema portátil de leitura',
+    en: 'FlipKin · portable reading system',
+    es: 'FlipKin · sistema portátil de lectura'
+  },
+  'meta.desc': {
+    pt: 'Um console de leitura retrô onde os livros que você lê alimentam bichinhos de pontos. Entre na lista de espera.',
+    en: 'A retro reading console where the books you read feed little pixel pets. Join the waitlist.',
+    es: 'Una consola de lectura retro donde los libros que lees alimentan mascotas de píxeles. Únete a la lista de espera.'
+  },
+  'skip': { pt: 'Pular para o conteúdo', en: 'Skip to content', es: 'Saltar al contenido' },
+  'nav.lang': { pt: 'Língua', en: 'Language', es: 'Idioma' },
+  'logo.tagline': {
+    pt: 'SISTEMA PORTÁTIL DE LEITURA',
+    en: 'PORTABLE READING SYSTEM',
+    es: 'SISTEMA PORTÁTIL DE LECTURA'
+  },
+  'logo.alt': {
+    pt: 'Emblema do FlipKin: um livro aberto em pixels, com uma estrelinha',
+    en: 'FlipKin emblem: an open pixel book with a little star',
+    es: 'Emblema de FlipKin: un libro abierto en píxeles, con una estrellita'
+  },
+
+  'hero.title': {
+    pt: 'Sua leitura, acompanhada de verdade.',
+    en: 'Your reading, actually tracked.',
+    es: 'Tu lectura, acompañada de verdad.'
+  },
+  'hero.sub': {
+    pt: 'Monte roteiros, registre pelo Telegram ou pelo app e veja seus números crescerem. Se quiser, um bichinho de pontos cresce junto.',
+    en: 'Build reading paths, log from Telegram or the app, and watch your numbers grow. If you like, a little pixel pet grows with them.',
+    es: 'Arma rutas de lectura, registra por Telegram o por la app y mira crecer tus números. Si quieres, una mascota de píxeles crece contigo.'
+  },
+  'hero.cta': { pt: 'Entrar na lista de espera', en: 'Join the waitlist', es: 'Unirme a la lista de espera' },
+  'hero.note': {
+    pt: 'Ainda fechado: a primeira fase é por convite, para família e amigos.',
+    en: 'Not open yet: the first phase is invite-only, for family and friends.',
+    es: 'Todavía cerrado: la primera fase es por invitación, para familia y amigos.'
+  },
+  'shot.note': {
+    pt: "Telas do app atual, com dados de exemplo e o nome provisório do bichinho. As marcadas como ilustração ou em breve mostram recursos que estão chegando.",
+    en: "Screens from the current app, with sample data and the pet’s working name. Those marked as illustration or coming soon show features on the way.",
+    es: "Pantallas de la app actual, con datos de ejemplo y el nombre provisional de la mascota. Las marcadas como ilustración o próximamente muestran funciones que están llegando."
+  },
+  'alt.phone': {
+    pt: 'Painel do FlipKin no celular: progresso do roteiro, páginas do dia, dias seguidos e o livro atual',
+    en: 'FlipKin dashboard on a phone: path progress, pages today, day streak and the current book',
+    es: 'Panel de FlipKin en el celular: progreso de la ruta, páginas del día, racha y el libro actual'
+  },
+
+  'num.kicker': { pt: 'ACOMPANHAMENTO REAL', en: 'REAL TRACKING', es: 'SEGUIMIENTO REAL' },
+  'num.title': { pt: 'Seus números, sem planilha', en: 'Your numbers, no spreadsheet', es: 'Tus números, sin planilla' },
+  'num.body': {
+    pt: 'Páginas por dia, meta de prazo, seções do roteiro, recordes… e um passaporte com os países por onde as suas histórias passam. O resto, a gente mostra quando você entrar.',
+    en: 'Pages per day, deadline goals, path sections, records… and a passport of every country your stories pass through. The rest, we’ll show you once you’re in.',
+    es: 'Páginas por día, meta de plazo, secciones de la ruta, récords… y un pasaporte con los países por donde pasan tus historias. Lo demás, te lo mostramos cuando entres.'
+  },
+  'alt.desk': {
+    pt: 'Painel completo no computador: páginas acumuladas, calendário de leitura, metas e gêneros',
+    en: 'Full dashboard on a computer: cumulative pages, reading calendar, goals and genres',
+    es: 'Panel completo en la computadora: páginas acumuladas, calendario de lectura, metas y géneros'
+  },
+
+  'log.kicker': { pt: 'REGISTRO', en: 'LOGGING', es: 'REGISTRO' },
+  'log.title': { pt: 'Registre do jeito que você lê', en: 'Log it the way you read', es: 'Registra como lees' },
+  'log.body': {
+    pt: 'Mande uma mensagem para o bot no Telegram, como para um amigo. Uma foto da página vira citação no seu mural; um áudio vira nota no livro certo.',
+    en: 'Message the bot on Telegram like you’d text a friend. A photo of a page becomes a quote on your wall; a voice note lands in the right book.',
+    es: 'Escríbele al bot en Telegram como a un amigo. Una foto de la página se vuelve cita en tu mural; un audio se vuelve nota en el libro correcto.'
+  },
+  'any.1': { pt: 'Livro físico', en: 'Paper books', es: 'Libro físico' },
+  'any.2': { pt: 'E-book', en: 'E-books', es: 'E-book' },
+  'any.3': { pt: 'Audiolivro', en: 'Audiobooks', es: 'Audiolibro' },
+  'any.4': { pt: 'Importa do Goodreads', en: 'Goodreads import', es: 'Importa de Goodreads' },
+  'any.5': { pt: 'Português, inglês e espanhol', en: 'Portuguese, English and Spanish', es: 'Portugués, inglés y español' },
+  'alt.chat': {
+    pt: 'Conversa com o bot do FlipKin: registro de página, foto de um trecho virando citação e um áudio virando nota',
+    en: 'Chat with the FlipKin bot: logging a page, a photo of a passage becoming a quote, and a voice note becoming a note',
+    es: 'Chat con el bot de FlipKin: registro de página, foto de un pasaje que se vuelve cita y un audio que se vuelve nota'
+  },
+
+  'share.kicker': { pt: 'LER JUNTO', en: 'READ TOGETHER', es: 'LEER JUNTOS' },
+  'share.title': { pt: 'Roteiros para compartilhar', en: 'Reading paths to share', es: 'Rutas para compartir' },
+  'share.body': {
+    pt: 'Monte um roteiro com os livros da sua estante e mande para quem quiser. Copie o roteiro de um amigo, leiam no mesmo ritmo e vejam quem chega primeiro.',
+    en: 'Build a path from the books on your shelf and send it to anyone. Copy a friend’s path, read at the same pace and see who gets there first.',
+    es: 'Arma una ruta con los libros de tu estante y envíala a quien quieras. Copia la ruta de un amigo, lean al mismo ritmo y vean quién llega primero.'
+  },
+  'alt.share': {
+    pt: 'Roteiro compartilhado: lista de livros, quem está lendo junto e o botão para copiar o roteiro',
+    en: 'Shared reading path: book list, who is reading along and a button to copy the path',
+    es: 'Ruta compartida: lista de libros, quién lee contigo y el botón para copiar la ruta'
+  },
+
+  'pet.kicker': { pt: 'OPCIONAL, MAS IRRESISTÍVEL', en: 'OPTIONAL, BUT IRRESISTIBLE', es: 'OPCIONAL, PERO IRRESISTIBLE' },
+  'pet.title': { pt: 'Um bichinho de pontos, se você quiser', en: 'A little pixel pet, if you want one', es: 'Una mascota de píxeles, si quieres' },
+  'pet.body': {
+    pt: 'Ligue o console e cada página lida vira comida. Não quer? Desligue: o FlipKin continua sendo o seu tracker de leitura, sem bichinho nenhum.',
+    en: 'Turn on the console and every page you read becomes food. Not for you? Switch it off: FlipKin stays your reading tracker, no pet at all.',
+    es: 'Enciende la consola y cada página leída se vuelve comida. ¿No es lo tuyo? Apágala: FlipKin sigue siendo tu tracker de lectura, sin mascota.'
+  },
+  'pet.f1': {
+    pt: 'Come as páginas que você lê e mostra fome, energia, humor e sabedoria.',
+    en: 'Eats the pages you read and shows hunger, energy, mood and wisdom.',
+    es: 'Come las páginas que lees y muestra hambre, energía, humor y sabiduría.'
+  },
+  'pet.f2': {
+    pt: 'Evolui em cinco fases: do ovo à lagarta, do girino ao sapo leitor. São 20 espécies.',
+    en: 'Grows through five stages: egg to caterpillar, tadpole to reading toad. There are 20 species.',
+    es: 'Evoluciona en cinco fases: del huevo a la oruga, del renacuajo al sapo lector. Son 20 especies.'
+  },
+  'pet.f3': {
+    pt: 'Conversa por áudio sobre o livro que você está lendo, e às vezes cita você mesmo.',
+    en: 'Talks with you by voice about the book you’re reading, and sometimes quotes you back.',
+    es: 'Conversa por audio sobre el libro que estás leyendo, y a veces te cita a ti.'
+  },
+  'pet.f4': {
+    pt: 'Dorme à noite e nunca morre. Aqui não tem culpa, só um convite para ler um pouco todo dia.',
+    en: 'Sleeps at night and never dies. No guilt here, just an invitation to read a little every day.',
+    es: 'Duerme de noche y nunca muere. Aquí no hay culpa, solo una invitación a leer un poco cada día.'
+  },
+  'pet.f5': {
+    pt: 'Terminou o roteiro? O cartucho vira edição especial, que dá para dar de presente.',
+    en: 'Finished a path? The cartridge becomes a special edition you can give as a gift.',
+    es: '¿Terminaste la ruta? El cartucho se vuelve edición especial, que puedes regalar.'
+  },
+  'alt.console': {
+    pt: 'Console do app com a tela de pontos: a lagarta leitora no cenário do país do livro',
+    en: 'The app’s console with its dot screen: the reading caterpillar in the setting of the book’s country',
+    es: 'Consola de la app con la pantalla de puntos: la oruga lectora en el escenario del país del libro'
+  },
+  'alt.pet': {
+    pt: 'Card do bichinho: fome, energia, humor e sabedoria, o livro atual e a jornada no roteiro',
+    en: 'Pet card: hunger, energy, mood and wisdom, the current book and the path journey',
+    es: 'Ficha de la mascota: hambre, energía, humor y sabiduría, el libro actual y el recorrido de la ruta'
+  },
+
+  'alt.painel': {
+    pt: 'Aba Painel do app: páginas por dia, meta de prazo, seções do roteiro e recordes, com dados de exemplo',
+    en: 'Dashboard tab of the app: pages per day, deadline goal, path sections and records, with sample data',
+    es: 'Pestaña Panel de la app: páginas por día, meta de plazo, secciones de la ruta y récords, con datos de ejemplo'
+  },
+  'alt.mapa': {
+    pt: 'Aba Mapa do app: passaporte de leitura com os países visitados no mapa-múndi',
+    en: 'Map tab of the app: reading passport with the countries visited on a world map',
+    es: 'Pestaña Mapa de la app: pasaporte de lectura con los países visitados en el mapamundi'
+  },
+  'tag.illus': {
+    pt: 'ILUSTRAÇÃO',
+    en: 'ILLUSTRATION',
+    es: 'ILUSTRACIÓN'
+  },
+  'tag.soon': {
+    pt: 'EM BREVE',
+    en: 'COMING SOON',
+    es: 'PRÓXIMAMENTE'
+  },
+  'apps.kicker': {
+    pt: 'ONDE VOCÊ ESTIVER',
+    en: 'WHEREVER YOU ARE',
+    es: 'DONDE ESTÉS'
+  },
+  'apps.title': {
+    pt: 'No bolso, no navegador e no chat',
+    en: 'In your pocket, your browser and your chat',
+    es: 'En el bolsillo, el navegador y el chat'
+  },
+  'apps.body': {
+    pt: 'Apps para iOS e Android estão a caminho. Enquanto isso, o FlipKin funciona no navegador do celular ou do computador, e o bot do Telegram registra tudo numa mensagem.',
+    en: 'iOS and Android apps are on the way. Meanwhile, FlipKin works in your phone or computer browser, and the Telegram bot logs everything in one message.',
+    es: 'Las apps para iOS y Android están en camino. Mientras tanto, FlipKin funciona en el navegador del celular o la computadora, y el bot de Telegram registra todo en un mensaje.'
+  },
+  'apps.soon': {
+    pt: 'EM BREVE',
+    en: 'COMING SOON',
+    es: 'PRÓXIMAMENTE'
+  },
+  'apps.web': {
+    pt: 'CELULAR E COMPUTADOR',
+    en: 'PHONE AND COMPUTER',
+    es: 'CELULAR Y COMPUTADORA'
+  },
+  'apps.bot': {
+    pt: 'REGISTRO RÁPIDO',
+    en: 'QUICK LOGGING',
+    es: 'REGISTRO RÁPIDO'
+  },
+  'story.kicker': {
+    pt: 'COMO COMEÇOU',
+    en: 'HOW IT STARTED',
+    es: 'CÓMO EMPEZÓ'
+  },
+  'story.title': {
+    pt: 'Nasceu de um roteiro de 40 livros',
+    en: 'Born from a 40-book reading path',
+    es: 'Nació de una ruta de 40 libros'
+  },
+  'story.body': {
+    pt: 'O FlipKin começou como um projeto pessoal: um bot do Telegram e um bichinho de pontos para acompanhar um roteiro de 40 livros, todo dia. Funcionou tão bem que agora vai ganhar espaço para mais leitores, começando por família e amigos.',
+    en: 'FlipKin started as a personal project: a Telegram bot and a little pixel pet to keep up with a 40-book reading path, every day. It worked so well that it’s now making room for more readers, starting with family and friends.',
+    es: 'FlipKin empezó como un proyecto personal: un bot de Telegram y una mascota de píxeles para acompañar una ruta de 40 libros, todos los días. Funcionó tan bien que ahora se abre a más lectores, empezando por familia y amigos.'
+  },
+  'story.sig': {
+    pt: '— RODRIGO, CRIADOR DO FLIPKIN',
+    en: '— RODRIGO, FLIPKIN’S CREATOR',
+    es: '— RODRIGO, CREADOR DE FLIPKIN'
+  },
+  'faq.kicker': {
+    pt: 'PERGUNTAS',
+    en: 'QUESTIONS',
+    es: 'PREGUNTAS'
+  },
+  'faq.title': {
+    pt: 'Antes de você perguntar',
+    en: 'Before you ask',
+    es: 'Antes de que preguntes'
+  },
+  'faq.q1': {
+    pt: 'Quando abre?',
+    en: 'When does it open?',
+    es: '¿Cuándo abre?'
+  },
+  'faq.a1': {
+    pt: 'Ainda sem data. A primeira fase é por convite, para família e amigos; depois, as vagas abrem aos poucos pela lista de espera.',
+    en: 'No date yet. The first phase is invite-only, for family and friends; after that, spots open gradually through the waitlist.',
+    es: 'Todavía sin fecha. La primera fase es por invitación, para familia y amigos; después, los lugares se abren poco a poco por la lista de espera.'
+  },
+  'faq.q2': {
+    pt: 'Quanto vai custar?',
+    en: 'How much will it cost?',
+    es: '¿Cuánto va a costar?'
+  },
+  'faq.a2': {
+    pt: 'Ainda estamos definindo. Entrar na lista de espera é grátis e não cria compromisso nenhum.',
+    en: 'We’re still working that out. Joining the waitlist is free and commits you to nothing.',
+    es: 'Todavía lo estamos definiendo. Unirse a la lista de espera es gratis y no te compromete a nada.'
+  },
+  'faq.q3': {
+    pt: 'Preciso usar o Telegram?',
+    en: 'Do I need Telegram?',
+    es: '¿Necesito usar Telegram?'
+  },
+  'faq.a3': {
+    pt: 'Não. O Telegram é só um jeito rápido de registrar. Você também pode usar o app ou importar sua estante do Goodreads.',
+    en: 'No. Telegram is just a quick way to log. You can also use the app or import your Goodreads shelf.',
+    es: 'No. Telegram es solo una forma rápida de registrar. También puedes usar la app o importar tu estante de Goodreads.'
+  },
+  'faq.q4': {
+    pt: 'E se eu não quiser o bichinho?',
+    en: 'What if I don’t want the pet?',
+    es: '¿Y si no quiero la mascota?'
+  },
+  'faq.a4': {
+    pt: 'É só desligar. O FlipKin continua acompanhando sua leitura normalmente, e o bichinho fica guardado para quando você quiser.',
+    en: 'Just switch it off. FlipKin keeps tracking your reading as usual, and the pet waits for whenever you want it.',
+    es: 'Solo apágala. FlipKin sigue acompañando tu lectura normalmente, y la mascota queda guardada para cuando quieras.'
+  },
+  'faq.q5': {
+    pt: 'O que vocês fazem com meu e-mail?',
+    en: 'What do you do with my email?',
+    es: '¿Qué hacen con mi correo?'
+  },
+  'faq.a5': {
+    pt: 'Só usamos para avisar quando houver vaga e sobre o lançamento. Nada de venda de dados. Você sai da lista quando quiser.',
+    en: 'We only use it to tell you when a spot opens and about the launch. We never sell data. You can leave the list anytime.',
+    es: 'Solo lo usamos para avisarte cuando haya lugar y sobre el lanzamiento. Nunca vendemos datos. Sales de la lista cuando quieras.'
+  },
+  'alt.video': {
+    pt: "Vídeo curto do console: o bichinho come as páginas, agradece e evolui para o casulo",
+    en: "Short console video: the pet eats the pages, says thanks and evolves into a cocoon",
+    es: "Video corto de la consola: la mascota come las páginas, agradece y evoluciona a capullo"
+  },
+  'ref.kicker': {
+    pt: "FURE A FILA",
+    en: "SKIP THE LINE",
+    es: "SÁLTATE LA FILA"
+  },
+  'ref.title': {
+    pt: "Chame seus amigos de leitura",
+    en: "Bring your reading friends",
+    es: "Invita a tus amigos lectores"
+  },
+  'ref.body': {
+    pt: "Cada amigo que entrar pelo seu link deixa você mais perto do começo da fila. E ler junto é melhor.",
+    en: "Every friend who joins through your link moves you closer to the front of the line. And reading together is better.",
+    es: "Cada amigo que entre con tu enlace te acerca al principio de la fila. Y leer juntos es mejor."
+  },
+  'ref.label': {
+    pt: "Seu link de convite",
+    en: "Your invite link",
+    es: "Tu enlace de invitación"
+  },
+  'ref.copy': {
+    pt: "Copiar",
+    en: "Copy",
+    es: "Copiar"
+  },
+  'ref.copied': {
+    pt: "Copiado!",
+    en: "Copied!",
+    es: "¡Copiado!"
+  },
+  'ref.wa': {
+    pt: "Mandar no WhatsApp",
+    en: "Send on WhatsApp",
+    es: "Enviar por WhatsApp"
+  },
+  'ref.share': {
+    pt: "Compartilhar",
+    en: "Share",
+    es: "Compartir"
+  },
+  'ref.one': {
+    pt: "1 amigo já entrou pelo seu link.",
+    en: "1 friend has joined through your link.",
+    es: "1 amigo ya entró con tu enlace."
+  },
+  'ref.many': {
+    pt: "{n} amigos já entraram pelo seu link.",
+    en: "{n} friends have joined through your link.",
+    es: "{n} amigos ya entraron con tu enlace."
+  },
+  'ref.msg': {
+    pt: "Entrei na lista de espera do FlipKin, um app de leitura com um bichinho de pontos. Entra comigo:",
+    en: "I joined the FlipKin waitlist, a reading app with a little pixel pet. Join me:",
+    es: "Me uní a la lista de espera de FlipKin, una app de lectura con una mascota de píxeles. Únete conmigo:"
+  },
+  'wait.kicker': { pt: 'LISTA DE ESPERA', en: 'WAITLIST', es: 'LISTA DE ESPERA' },
+  'wait.title': { pt: 'Guarde um lugar no console', en: 'Save a spot on the console', es: 'Guarda un lugar en la consola' },
+  'wait.body': {
+    pt: 'Avisamos quando abrir mais vagas. Sem data e sem spam: só um e-mail quando for a sua vez.',
+    en: 'We’ll let you know when more spots open. No dates, no spam: just one email when it’s your turn.',
+    es: 'Te avisamos cuando haya más lugares. Sin fechas y sin spam: solo un correo cuando sea tu turno.'
+  },
+  'wait.email': { pt: 'Seu e-mail', en: 'Your email', es: 'Tu correo' },
+  'wait.ph': { pt: 'voce@exemplo.com', en: 'you@example.com', es: 'tu@ejemplo.com' },
+  'wait.lang': { pt: 'Língua dos avisos', en: 'Language for updates', es: 'Idioma de los avisos' },
+  'wait.submit': { pt: 'Quero entrar', en: 'Count me in', es: 'Quiero entrar' },
+  'wait.sending': { pt: 'Enviando…', en: 'Sending…', es: 'Enviando…' },
+  'wait.legal': {
+    pt: "Guardamos seu e-mail, a língua escolhida e um código de convite, para avisar sobre o FlipKin. Para sair da lista, é só pedir em ",
+    en: "We store your email, chosen language and an invite code, to tell you about FlipKin. To leave the list, just ask at ",
+    es: "Guardamos tu correo, el idioma elegido y un código de invitación, para avisarte sobre FlipKin. Para salir de la lista, basta pedirlo en "
+  },
+  'wait.legal2': { pt: '. Detalhes na ', en: '. Details in our ', es: '. Detalles en la ' },
+  'wait.privacy': { pt: 'política de privacidade', en: 'privacy policy', es: 'política de privacidad' },
+  'wait.ok': {
+    pt: 'Pronto! Seu lugar está guardado. Até logo, leitor.',
+    en: 'Done! Your spot is saved. See you soon, reader.',
+    es: '¡Listo! Tu lugar está guardado. Hasta pronto, lector.'
+  },
+  'wait.invalid': { pt: 'Esse e-mail parece incompleto.', en: 'That email looks incomplete.', es: 'Ese correo parece incompleto.' },
+  'wait.error': {
+    pt: 'Ops, o cartucho travou. Tente de novo daqui a pouco.',
+    en: 'Oops, the cartridge got stuck. Please try again in a moment.',
+    es: 'Uy, el cartucho se trabó. Inténtalo de nuevo en un momento.'
+  },
+  'wait.off': {
+    pt: 'A lista abre em breve. Volte daqui a pouco!',
+    en: 'The list opens soon. Check back shortly!',
+    es: 'La lista abre pronto. ¡Vuelve en un rato!'
+  },
+
+  'foot.contact': { pt: 'Contato', en: 'Contact', es: 'Contacto' },
+  'foot.privacy': { pt: 'Privacidade', en: 'Privacy', es: 'Privacidad' },
+  'foot.made': {
+    pt: 'Feito com carinho para quem quer ler um pouco todo dia.',
+    en: 'Made with care for anyone who wants to read a little every day.',
+    es: 'Hecho con cariño para quien quiere leer un poco cada día.'
+  },
+  'foot.home': { pt: 'Voltar ao início', en: 'Back to home', es: 'Volver al inicio' },
+
+  /* Política de privacidade */
+  'priv.title': { pt: 'Política de privacidade', en: 'Privacy policy', es: 'Política de privacidad' },
+  'priv.updated': { pt: 'Atualizada em 4 de dezembro de 2026.', en: 'Updated December 4, 2026.', es: 'Actualizada el 4 de diciembre de 2026.' },
+  'priv.who.t': { pt: 'Quem cuida dos seus dados', en: 'Who handles your data', es: 'Quién cuida tus datos' },
+  'priv.who.d': {
+    pt: 'O FlipKin é um projeto de __CONTROLADOR__, responsável (controlador) pelos dados da lista de espera, nos termos da Lei Geral de Proteção de Dados (Lei 13.709/2018).',
+    en: 'FlipKin is a project by __CONTROLADOR__, the party responsible (controller) for waitlist data under Brazil’s General Data Protection Law (LGPD, Law 13.709/2018).',
+    es: 'FlipKin es un proyecto de __CONTROLADOR__, responsable (controlador) de los datos de la lista de espera, según la Ley General de Protección de Datos de Brasil (LGPD, Ley 13.709/2018).'
+  },
+  'priv.what.t': { pt: 'O que coletamos', en: 'What we collect', es: 'Qué recopilamos' },
+  'priv.what.d': {
+    pt: "O e-mail que você digita, a língua que você escolhe, a data do cadastro, o seu código de convite e, se você chegou pelo link de alguém, o código dessa pessoa. Não usamos cookies de rastreamento nem ferramentas de análise nesta página.",
+    en: "The email you type, the language you choose, the sign-up date, your invite code and, if you came through someone’s link, that person’s code. This page uses no tracking cookies or analytics tools.",
+    es: "El correo que escribes, el idioma que eliges, la fecha de registro, tu código de invitación y, si llegaste por el enlace de alguien, el código de esa persona. Esta página no usa cookies de rastreo ni herramientas de análisis."
+  },
+  'priv.why.t': { pt: 'Para que usamos', en: 'Why we use it', es: 'Para qué lo usamos' },
+  'priv.why.d': {
+    pt: "Para avisar você, na língua escolhida, quando houver vaga no FlipKin e sobre novidades do lançamento, e para contar quantos amigos entraram pelo seu convite. A base legal é o seu consentimento, que você pode retirar quando quiser. Não vendemos nem compartilhamos seus dados para publicidade.",
+    en: "To tell you, in your chosen language, when a spot opens on FlipKin and about launch news, and to count how many friends joined through your invite. The legal basis is your consent, which you can withdraw at any time. We never sell or share your data for advertising.",
+    es: "Para avisarte, en el idioma elegido, cuando haya lugar en FlipKin y sobre novedades del lanzamiento, y para contar cuántos amigos entraron con tu invitación. La base legal es tu consentimiento, que puedes retirar cuando quieras. No vendemos ni compartimos tus datos para publicidad."
+  },
+  'priv.where.t': { pt: 'Onde ficam', en: 'Where it is stored', es: 'Dónde se guardan' },
+  'priv.where.d': {
+    pt: 'Num banco de dados do FlipKin hospedado no Supabase, com acesso restrito. A página em si é servida pelo GitHub Pages. Esses serviços podem processar dados fora do Brasil, com as salvaguardas previstas na LGPD.',
+    en: 'In a FlipKin database hosted on Supabase, with restricted access. The page itself is served by GitHub Pages. These services may process data outside Brazil, with the safeguards required by the LGPD.',
+    es: 'En una base de datos de FlipKin alojada en Supabase, con acceso restringido. La página en sí la sirve GitHub Pages. Estos servicios pueden procesar datos fuera de Brasil, con las salvaguardas previstas en la LGPD.'
+  },
+  'priv.keep.t': { pt: 'Por quanto tempo', en: 'How long we keep it', es: 'Por cuánto tiempo' },
+  'priv.keep.d': {
+    pt: 'Enquanto a lista de espera existir ou até você pedir para sair, o que vier primeiro.',
+    en: 'For as long as the waitlist exists or until you ask to leave, whichever comes first.',
+    es: 'Mientras exista la lista de espera o hasta que pidas salir, lo que ocurra primero.'
+  },
+  'priv.rights.t': { pt: 'Seus direitos', en: 'Your rights', es: 'Tus derechos' },
+  'priv.rights.d': {
+    pt: 'Você pode pedir para ver, corrigir ou apagar seus dados, ou sair da lista, a qualquer momento, escrevendo para ',
+    en: 'You can ask to see, correct or delete your data, or leave the list, at any time, by writing to ',
+    es: 'Puedes pedir ver, corregir o borrar tus datos, o salir de la lista, en cualquier momento, escribiendo a '
+  },
+  'priv.rights.d2': {
+    pt: '. Respondemos em até 15 dias.',
+    en: '. We reply within 15 days.',
+    es: '. Respondemos en un plazo de 15 días.'
+  }
+};
