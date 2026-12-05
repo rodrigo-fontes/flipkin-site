@@ -479,3 +479,20 @@ h1 .ln,h2 .ln{text-wrap:balance}
  .ctas .btn{flex:1 1 100%;justify-content:center;text-align:center}
  .sstrip,.fstrip{font-size:14px}
 }
+
+/* Topo enxuto: um botão principal; o convite do bichinho vira link e o cartucho, uma linha de incentivo */
+.hero .ctas{align-items:center;gap:12px 24px}
+.hero .ctas .btn.ghost{order:2;min-height:auto;padding:8px 2px;border:0;border-bottom:2px solid rgba(255,255,255,.45);border-radius:0;background:none;color:#fff;font-size:12px}
+.hero .ctas .btn.ghost:hover{background:none;color:var(--am);border-bottom-color:var(--am)}
+.hero .ctas .fstrip{order:3;flex:1 1 100%;margin:2px 0 0;padding:0;border:0;border-radius:0;background:none;color:var(--tx2);font-size:15px;max-width:none;gap:10px}
+.hero .ctas .fstrip:hover{color:#fff}
+.hero .fstrip .minicart{width:22px;height:27px}
+.hero .fstrip .minicart i{left:4px;right:4px;top:6px;bottom:6px}
+@media (max-width:700px){
+ .hero .sstrip{display:none}
+ .hero .ctas{justify-content:center}
+ .hero .ctas .btn{flex:1 1 100%}
+ .hero .ctas .btn.ghost{flex:0 0 auto;order:2}
+ .hero .ctas .fstrip{order:1;justify-content:center;font-size:14px}
+ .hero .note{text-align:center}
+}

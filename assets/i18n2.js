@@ -12,7 +12,7 @@
 
   add('h.kicker', 'LEITURA E ESTUDO · iOS · ANDROID · WEB', 'READING & STUDY · iOS · ANDROID · WEB', 'LECTURA Y ESTUDIO · iOS · ANDROID · WEB');
   add('h.title', 'Leia mais.\nDivirta-se enquanto lê.', 'Read more.\nHave fun while you do.', 'Lee más.\nDiviértete mientras lees.');
-  add('h.sub', 'Monte um plano com seus livros, registre pelo app ou pelo Telegram e veja sua evolução.\nQuer mais graça? Ligue o bichinho virtual.', 'Build a plan with your books, log from the app or Telegram and watch your progress.\nWant more fun? Turn on the virtual pet.', 'Arma un plan con tus libros, registra desde la app o por Telegram y mira tu evolución.\n¿Quieres más diversión? Enciende la mascota virtual.');
+  add('h.sub', 'Monte um plano de leitura ou de estudo, registre pelo app ou pelo Telegram e veja sua evolução.', 'Build a reading or study plan, log from the app or Telegram and watch your progress.', 'Arma un plan de lectura o de estudio, registra desde la app o por Telegram y mira tu evolución.');
   add('h.cta', 'ENTRAR NA LISTA', 'JOIN THE WAITLIST', 'UNIRME A LA LISTA');
   add('h.play', 'JOGAR COM O BICHINHO', 'PLAY WITH THE PET', 'JUGAR CON LA MASCOTA');
   add('h.note', 'Começamos por família e amigos; depois, as vagas abrem aos poucos pela lista.', 'We start with family and friends; then spots open gradually from the list.', 'Empezamos por familia y amigos; después, los lugares se abren poco a poco desde la lista.');
