@@ -426,3 +426,24 @@ h1 .ln,h2 .ln{text-wrap:balance}
  .sec{padding:60px 0}
  .screens--one{--pw:min(280px,calc(100vw - 36px - 2 * var(--bs) - 20px));--bs:46px}
 }
+
+/* ===== Respiro: mais espaço entre os elementos no celular ===== */
+@media (max-width:700px){
+ .top{padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:18px}
+ .langs{gap:8px}
+ .hero{padding:44px 0 64px}
+ .hero .logo{margin-bottom:18px}
+ .hero .lema{margin:0 0 40px}
+ .hero h1{margin:0 0 24px}
+ .hero .sub{margin:0 0 36px}
+ .hero .ctas{gap:20px 24px;margin-top:0}
+ .hero .ctas .fstrip{margin-top:4px;line-height:1.45}
+ .hero .ctas .btn.ghost{margin-top:6px}
+ .hero .note{margin-top:32px;line-height:1.55}
+ .sec{padding:76px 0}
+ .b-head{margin-bottom:36px}
+ .b-head h2,.sec h2{margin-bottom:18px}
+ .lead{margin-bottom:36px}
+ .steps{gap:36px}
+ .chips{gap:12px;margin-top:24px}
+}
