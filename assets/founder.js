@@ -172,6 +172,9 @@
     g.save(); var gx0 = ox + a.x * scl, gx1 = ox + e.x * scl, gy = oy + H * maxK * scl / 2;
     g.shadowColor = 'rgba(8,6,28,0.6)'; g.shadowBlur = 40; g.shadowOffsetX = 26; g.shadowOffsetY = 10;
     g.beginPath(); g.moveTo(gx0 + 10, oy - H * a.k * scl / 2 + 20); g.lineTo(gx1 - 4, oy - H * e.k * scl / 2 + 20); g.lineTo(gx1 - 4, oy + H * e.k * scl / 2 - 4); g.lineTo(gx0 + 10, oy + H * a.k * scl / 2 - 4); g.closePath(); g.fillStyle = '#1d1b3a'; g.fill(); g.restore();
+    // sombra de contato: faixa escura e estreita sob a base, mais forte onde o estojo encosta na superfície
+    g.save(); var cy = gy + 2, cw0 = (gx1 - gx0);
+    g.translate(gx0 + cw0 / 2, cy); g.scale(1, 0.05); var cgr = g.createRadialGradient(0, 0, 0, 0, 0, cw0 * 0.62); cgr.addColorStop(0, 'rgba(10,6,30,0.75)'); cgr.addColorStop(0.7, 'rgba(10,6,30,0.35)'); cgr.addColorStop(1, 'rgba(10,6,30,0)'); g.fillStyle = cgr; g.beginPath(); g.arc(0, 0, cw0 * 0.62, 0, 7); g.fill(); g.restore();
     var G = g, L = document.createElement('canvas'); L.width = G.canvas.width; L.height = G.canvas.height; g = L.getContext('2d');
     // lombada
     face(so, D, function (u) { return P(-W / 2, -D / 2 + u * D); });
@@ -197,6 +200,16 @@
     if (plastic) {   // filme plástico por cima: reflexo largo, brilho na borda e cantos arredondados do estojo
       g.save(); frontPath(); g.clip();
       var rf = g.createLinearGradient(x0, oy - 420, x1, oy + 420); rf.addColorStop(0, 'rgba(255,255,255,0.22)'); rf.addColorStop(0.28, 'rgba(255,255,255,0.05)'); rf.addColorStop(0.3, 'rgba(255,255,255,0)'); rf.addColorStop(0.7, 'rgba(255,255,255,0)'); rf.addColorStop(0.72, 'rgba(255,255,255,0.08)'); rf.addColorStop(1, 'rgba(255,255,255,0.02)'); g.fillStyle = rf; g.fillRect(x0, 0, x1 - x0, g.canvas.height);
+      g.restore();
+      // textura fina do plástico (leve granulado) e bisel: luz no alto e na esquerda, sombra embaixo e na direita
+      g.save(); frontPath(); g.clip(); g.globalAlpha = 0.5; g.globalCompositeOperation = 'soft-light'; g.fillStyle = noise(g); g.fillRect(x0, 0, x1 - x0, g.canvas.height); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+      var fh2 = H * f0.k * scl, bt = oy - fh2 / 2, bb = oy + fh2 / 2;
+      var tg = g.createLinearGradient(0, bt, 0, bt + 16); tg.addColorStop(0, 'rgba(255,255,255,0.32)'); tg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = tg; g.fillRect(x0, bt, x1 - x0, 16);
+      var bg2 = g.createLinearGradient(0, bb - 20, 0, bb); bg2.addColorStop(0, 'rgba(0,0,0,0)'); bg2.addColorStop(1, 'rgba(0,0,0,0.32)'); g.fillStyle = bg2; g.fillRect(x0, bb - 20, x1 - x0, 20);
+      var rg = g.createLinearGradient(x1 - 14, 0, x1, 0); rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(0,0,0,0.3)'); g.fillStyle = rg; g.fillRect(x1 - 14, bt, 14, fh2);
+      var lg2 = g.createLinearGradient(x0, 0, x0 + 12, 0); lg2.addColorStop(0, 'rgba(255,255,255,0.22)'); lg2.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = lg2; g.fillRect(x0, bt, 12, fh2);
+      // segundo reflexo, faixa estreita na diagonal, como luz de janela
+      g.save(); g.translate(x0 + (x1 - x0) * 0.55, bt); g.transform(1, 0, -0.5, 1, 0, 0); var sg3 = g.createLinearGradient(0, 0, 38, 0); sg3.addColorStop(0, 'rgba(255,255,255,0)'); sg3.addColorStop(0.5, 'rgba(255,255,255,0.10)'); sg3.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sg3; g.fillRect(0, 0, 38, fh2); g.restore();
       g.restore();
     }
     g = G; g.save(); g.beginPath();   // cantos arredondados do estojo
