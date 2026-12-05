@@ -11,6 +11,9 @@
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/c2.css">
 <style>
+/* Página curta: o degradê do c2.css é feito para a página longa e se repetia em faixas. Aqui ele cobre a tela uma vez. */
+html{background:#1d1b3a}
+body{min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,#14122e 0%,#2a2270 26%,#5b3fc4 58%,#3a2a8c 78%,#c2456a 93%,#ff8a4c 100%) no-repeat}
 .conf{max-width:1040px;margin:0 auto;padding:28px 20px 80px}
 .conf-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}
 .conf-top .brand span{font:24px var(--titulo)}
