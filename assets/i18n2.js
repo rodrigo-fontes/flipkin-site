@@ -113,7 +113,10 @@
   add('p.l5b', 'MIC', 'MIC', 'MIC'); add('p.l5', 'conversa por voz, só no app', 'voice chat, in the app only', 'conversación por voz, solo en la app');
 
   add('k.book', 'LIVRO ATUAL · O CENÁRIO MUDA COM O PAÍS', 'CURRENT BOOK · THE SCENERY CHANGES WITH THE COUNTRY', 'LIBRO ACTUAL · EL ESCENARIO CAMBIA CON EL PAÍS');
-  add('k.screen', 'TELA DE PONTOS · 44×32', 'DOT SCREEN · 44×32', 'PANTALLA DE PUNTOS · 44×32');
+  add('k.screen', 'TELA LCD · 44×24', 'LCD SCREEN · 44×24', 'PANTALLA LCD · 44×24');
+  add('k.tag', 'Bichinho de leitura', 'Reading pet', 'Mascota lectora');
+  add('k.ld', 'Direcional', 'D-pad', 'Cruceta');
+  add('k.lb', 'Voltar', 'Back', 'Volver');
   add('k.sound', 'SOM', 'SOUND', 'SONIDO');
   add('k.hint', 'O direcional anda pelos ícones de cima e de baixo · A abre · B volta · toque na tela para fazer carinho · OFF·ON desliga o bichinho', 'The D-pad moves across the top and bottom icons · A opens · B goes back · tap the screen to pet it · OFF·ON turns the pet off', 'La cruceta recorre los íconos de arriba y de abajo · A abre · B vuelve · toca la pantalla para acariciar · OFF·ON apaga la mascota');
   add('k.fome', 'FOME', 'HUNGER', 'HAMBRE'); add('k.energia', 'ENERGIA', 'ENERGY', 'ENERGÍA'); add('k.humor', 'HUMOR', 'MOOD', 'HUMOR'); add('k.sab', 'SABEDORIA', 'WISDOM', 'SABIDURÍA');
