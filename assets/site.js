@@ -41,6 +41,7 @@
   function applyLang(l) {
     lang = l;
     document.documentElement.lang = HTML_LANG[l];
+    var sel = document.getElementById('lingua'); if (sel) sel.value = l;
     document.querySelectorAll('[data-i18n]').forEach(function (el) { setText(el, t(el.getAttribute('data-i18n'))); });
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
     document.querySelectorAll('[data-i18n-title]').forEach(function (el) { el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });

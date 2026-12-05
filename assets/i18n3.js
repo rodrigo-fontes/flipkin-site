@@ -3,7 +3,7 @@
   var T = window.FK_I18N = window.FK_I18N || {};
   var add = function (k, pt, en, es) { T[k] = { pt: pt, en: en, es: es }; };
 
-  add('h.title', 'Leia mais.\nDivirta-se enquanto lê.', 'Read more.\nHave fun while you do.', 'Lee más.\nDiviértete mientras lees.');
+  add('h.title', 'Leia e estude mais,\nse divertindo.', 'Read and study more,\nhaving fun.', 'Lee y estudia más,\ndivirtiéndote.');
   add('h.cta', 'ENTRAR NA LISTA', 'JOIN THE LIST', 'ENTRAR EN LA LISTA');
   add('h.founder', 'Quem entra agora ganha um cartucho prateado com o próprio nome.', 'Join now and get a silver cartridge with your own name on it.', 'Quien entra ahora recibe un cartucho plateado con su propio nombre.');
 

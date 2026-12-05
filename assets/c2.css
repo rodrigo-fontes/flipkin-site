@@ -447,3 +447,7 @@ h1 .ln,h2 .ln{text-wrap:balance}
  .steps{gap:36px}
  .chips{gap:12px;margin-top:24px}
 }
+
+/* Formulário do fundador mais curto: o idioma segue o do site */
+.field[hidden]{display:none}
+.fd .form .row{display:block}
