@@ -88,3 +88,47 @@
   add('w.title2', 'Garanta o seu lugar', 'Save your spot', 'Asegura tu lugar');
 })();
 (function () { var T = window.FK_I18N; T['k.back'] = { pt: 'BEM-VINDO DE VOLTA', en: 'WELCOME BACK', es: 'BIENVENIDO DE VUELTA' }; })();
+
+/* Roteiros de estudo (05/12): o FlipKin também é para estudar, com livros técnicos. */
+(function () {
+  var T = window.FK_I18N, add = function (k, pt, en, es) { T[k] = { pt: pt, en: en, es: es }; };
+  add('h.kicker', 'APP DE LEITURA E ESTUDO · iOS · ANDROID · WEB', 'READING & STUDY APP · iOS · ANDROID · WEB', 'APP DE LECTURA Y ESTUDIO · iOS · ANDROID · WEB');
+  add('h.studyb', 'Também para estudar:', 'Made for studying too:', 'También para estudiar:');
+  add('h.study', 'roteiros com os livros técnicos da faculdade, do concurso ou da certificação.', 'paths with the textbooks for your degree, exam or certification.', 'rutas con los libros técnicos de la facultad, la oposición o la certificación.');
+  add('nav.study', 'ESTUDO', 'STUDY', 'ESTUDIO');
+  add('st.kicker', 'NÃO É SÓ FICÇÃO', 'NOT JUST FICTION', 'NO SOLO FICCIÓN');
+  add('st.title', 'Roteiros de estudo, com prazo de prova', 'Study paths, with an exam date', 'Rutas de estudio, con fecha de examen');
+  add('st.body', 'Monte um roteiro com os livros técnicos de uma matéria, coloque a data da prova e divida em unidades. O FlipKin calcula quantas páginas por dia você precisa, avisa quando atrasar e guarda seus trechos marcados para a revisão.', 'Build a path with the textbooks for a course, set the exam date and split it into units. FlipKin works out how many pages a day you need, tells you when you fall behind and keeps your highlights for review.', 'Arma una ruta con los libros técnicos de una materia, pon la fecha del examen y divídela en unidades. FlipKin calcula cuántas páginas por día necesitas, avisa cuando te atrasas y guarda tus fragmentos marcados para repasar.');
+  add('st.c1', 'FACULDADE', 'UNIVERSITY', 'FACULTAD');
+  add('st.c2', 'CONCURSO', 'CIVIL SERVICE EXAM', 'OPOSICIONES');
+  add('st.c3', 'CERTIFICAÇÃO', 'CERTIFICATION', 'CERTIFICACIÓN');
+  add('st.c4', 'PÓS E RESIDÊNCIA', 'GRAD SCHOOL', 'POSGRADO');
+  add('st.l1b', 'Uma matéria, vários livros', 'One course, several books', 'Una materia, varios libros');
+  add('st.l1', 'Junte o livro-texto, o de exercícios e a apostila no mesmo roteiro.', 'Put the textbook, the workbook and the handouts in the same path.', 'Junta el libro de texto, el de ejercicios y los apuntes en la misma ruta.');
+  add('st.l2b', 'Até a data da prova', 'Up to exam day', 'Hasta el día del examen');
+  add('st.l2', 'O ritmo se ajusta sozinho: leu menos hoje, a meta dos próximos dias muda.', 'The pace adjusts on its own: read less today and the next days\' goal changes.', 'El ritmo se ajusta solo: si hoy lees menos, cambia la meta de los próximos días.');
+  add('st.l3b', 'Unidades da matéria', 'Course units', 'Unidades de la materia');
+  add('st.l3', 'Divida o roteiro como o professor divide o semestre.', 'Split the path the way your teacher splits the term.', 'Divide la ruta como el profesor divide el semestre.');
+  add('st.l4b', 'Trechos viram revisão', 'Highlights become review', 'Los fragmentos se vuelven repaso');
+  add('st.l4', 'Fotografe um trecho ou mande uma nota de voz: tudo fica no mural, pronto para revisar na véspera.', 'Snap a passage or send a voice note: it all goes to the board, ready for the night before.', 'Fotografía un fragmento o manda una nota de voz: todo queda en el mural, listo para la víspera.');
+  add('st.card', 'Exemplo de roteiro de estudo: Cálculo I', 'Study path example: Calculus I', 'Ejemplo de ruta de estudio: Cálculo I');
+  add('st.ck', 'ROTEIRO DE ESTUDO', 'STUDY PATH', 'RUTA DE ESTUDIO');
+  add('st.ct', 'Cálculo I', 'Calculus I', 'Cálculo I');
+  add('st.cs', 'Engenharia · 1º semestre', 'Engineering · 1st term', 'Ingeniería · 1.er semestre');
+  add('st.m1k', 'PROVA', 'EXAM', 'EXAMEN'); add('st.m1', '30/06', 'Jun 30', '30/06');
+  add('st.m2k', 'LIVROS', 'BOOKS', 'LIBROS');
+  add('st.m3k', 'POR DIA', 'PER DAY', 'POR DÍA'); add('st.m3', '22 pág.', '22 pp.', '22 pág.');
+  add('st.prog', '412 de 1.084 páginas', '412 of 1,084 pages', '412 de 1.084 páginas');
+  add('st.ok', 'no ritmo · 3 dias adiantado', 'on pace · 3 days ahead', 'al ritmo · 3 días adelantado');
+  add('st.u1', 'I · Limites e continuidade', 'I · Limits and continuity', 'I · Límites y continuidad');
+  add('st.u2', 'II · Derivadas', 'II · Derivatives', 'II · Derivadas');
+  add('st.u3', 'III · Integrais', 'III · Integrals', 'III · Integrales');
+  add('st.b1', 'Stewart · Cálculo, vol. 1 · cap. 1–2', 'Stewart · Calculus · ch. 1–2', 'Stewart · Cálculo, vol. 1 · cap. 1–2');
+  add('st.b2', 'Guidorizzi · Um Curso de Cálculo · cap. 7–9', 'Spivak · Calculus · ch. 9–11', 'Guidorizzi · Um Curso de Cálculo · cap. 7–9');
+  add('st.b3', 'Lista de exercícios da disciplina', 'Course problem sets', 'Lista de ejercicios de la materia');
+  add('st.b4', 'Stewart · Cálculo, vol. 1 · cap. 5', 'Stewart · Calculus · ch. 5', 'Stewart · Cálculo, vol. 1 · cap. 5');
+  add('st.d1', 'lido', 'done', 'leído'); add('st.d2', 'lendo', 'reading', 'leyendo'); add('st.d3', 'a partir de 02/06', 'from Jun 2', 'desde el 02/06');
+  add('st.revb', '23 trechos', '23 highlights', '23 fragmentos'); add('st.rev', 'marcados para a revisão', 'saved for review', 'guardados para repasar');
+  add('faq.q6', 'Serve para livros técnicos e de faculdade?', 'Does it work for textbooks and coursework?', '¿Sirve para libros técnicos y de la facultad?');
+  add('faq.a6', 'Sim. Um roteiro pode ser de estudo: os livros de uma matéria, de um concurso ou de uma certificação, com a data da prova como prazo e o ritmo calculado até lá. Os trechos que você marcar ficam no mural para revisar.', 'Yes. A path can be for studying: the books for a course, an exam or a certification, with the exam date as the deadline and the pace worked out up to it. The passages you mark stay on the board for review.', 'Sí. Una ruta puede ser de estudio: los libros de una materia, unas oposiciones o una certificación, con la fecha del examen como plazo y el ritmo calculado hasta entonces. Los fragmentos que marques quedan en el mural para repasar.');
+})();
