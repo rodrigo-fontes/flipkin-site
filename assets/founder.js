@@ -116,6 +116,67 @@
     g.beginPath(); g.moveTo(X + W, Y + 2); g.lineTo(X + W, Y + H - 2); g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 1.2; g.stroke(); g.restore();
   }
 
+
+  /* ---- caixa em perspectiva (3/4), como foto de caixa de console: frente impressa + lombada com os nomes ---- */
+  function spineArt(o, D, H, name, style, num, T) {
+    o.fillStyle = '#14123a'; o.fillRect(0, 0, D, H);
+    o.fillStyle = '#e85a3c'; o.fillRect(0, 0, D, 104);
+    o.save(); o.translate(D / 2, 52); o.rotate(-Math.PI / 2); o.fillStyle = '#fdfaf0'; o.font = '22px ' + FONT_S; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillText('FLIPKIN', 0, 0); o.restore();
+    ['#ffd23f', '#4fae32', '#3aa6e8', '#fdfaf0'].forEach(function (c, i) { o.fillStyle = c; o.fillRect(D / 2 - 26 + i * 14, 118, 10, 6); });
+    var label = (name ? name.toUpperCase() : T.you);
+    o.save(); o.translate(D / 2 + 4, H * 0.47); o.rotate(-Math.PI / 2);
+    var sz = fitText(o, label, '{s}px ' + FONT_T, H * 0.42, Math.min(52, D * 0.62));
+    o.font = sz + 'px ' + FONT_T; o.textAlign = 'center'; o.textBaseline = 'middle';
+    o.fillStyle = '#e85a3c'; o.fillText(label, 3, 3); o.fillStyle = '#ffffff'; o.fillText(label, 0, 0);
+    o.font = '13px ' + FONT_S; o.fillStyle = '#c9c2ff'; o.fillText(T.sleeveTop, 0, -sz * 0.5 - 16 > -D / 2 ? sz * 0.5 + 16 : 0);
+    o.restore();
+    o.save(); o.translate(D / 2, H * 0.47 + H * 0.26 + 30); o.rotate(-Math.PI / 2); o.font = '12px ' + FONT_S; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillStyle = '#c9c2ff'; o.fillText(T.genre[style], 0, 0); o.restore();
+    o.fillStyle = '#fdfaf0'; o.fillRect(8, H - 120, D - 16, 58); o.fillStyle = '#14123a'; o.font = '11px ' + FONT_S; o.textAlign = 'center'; o.textBaseline = 'middle';
+    o.fillText('FK', D / 2, H - 103); o.fillText(num ? String(num).padStart(4, '0') : '????', D / 2, H - 80);
+    sprite(o, ['..#..', '.###.', '#####', '.###.', '..#..'], D / 2 - 10, H - 46, 4, '#ffd23f');
+  }
+  function box3d(g, X, Y, MW, MH, W, D, H, front, spine) {
+    var th = 0.5, f = 2200, c = Math.cos(th), sn = Math.sin(th);
+    function P(x, z) { var X1 = x * c + z * sn, Z1 = -x * sn + z * c, k = f / (f - Z1); return { x: X1 * k, k: k }; }
+    var a = P(-W / 2, -D / 2), b = P(-W / 2, D / 2), e = P(W / 2, D / 2);
+    var minX = a.x, maxX = e.x, maxK = Math.max(a.k, b.k, e.k), scl = Math.min(MW / (maxX - minX), MH / (H * maxK));
+    var ox = X - minX * scl, oy = Y + MH / 2;
+    var fo = document.createElement('canvas'); fo.width = W; fo.height = H; front(fo.getContext('2d'));
+    var so = document.createElement('canvas'); so.width = D; so.height = H; spine(so.getContext('2d'));
+    function face(src, n, pt, shade) {
+      var prev = null;
+      for (var i = 0; i <= n; i++) {
+        var q = pt(i / n), sx = ox + q.x * scl, hh = H * q.k * scl;
+        if (prev) { var w = sx - prev.sx; if (w > 0) { g.drawImage(src, (i - 1) * src.width / n, 0, src.width / n, H, prev.sx, oy - prev.hh / 2, w + 0.6, Math.max(prev.hh, hh)); } }
+        prev = { sx: sx, hh: hh };
+      }
+      return prev;
+    }
+    // sombra no chão
+    g.save(); var gx0 = ox + a.x * scl, gx1 = ox + e.x * scl, gy = oy + H * maxK * scl / 2;
+    g.shadowColor = 'rgba(8,6,28,0.6)'; g.shadowBlur = 40; g.shadowOffsetX = 26; g.shadowOffsetY = 10;
+    g.beginPath(); g.moveTo(gx0 + 10, oy - H * a.k * scl / 2 + 20); g.lineTo(gx1 - 4, oy - H * e.k * scl / 2 + 20); g.lineTo(gx1 - 4, oy + H * e.k * scl / 2 - 4); g.lineTo(gx0 + 10, oy + H * a.k * scl / 2 - 4); g.closePath(); g.fillStyle = '#1d1b3a'; g.fill(); g.restore();
+    // lombada
+    face(so, D, function (u) { return P(-W / 2, -D / 2 + u * D); });
+    g.save(); g.beginPath(); var s0 = P(-W / 2, -D / 2), s1 = P(-W / 2, D / 2);
+    g.moveTo(ox + s0.x * scl, oy - H * s0.k * scl / 2); g.lineTo(ox + s1.x * scl, oy - H * s1.k * scl / 2); g.lineTo(ox + s1.x * scl, oy + H * s1.k * scl / 2); g.lineTo(ox + s0.x * scl, oy + H * s0.k * scl / 2); g.closePath(); g.clip();
+    var sg = g.createLinearGradient(ox + s0.x * scl, 0, ox + s1.x * scl, 0); sg.addColorStop(0, 'rgba(0,0,0,0.38)'); sg.addColorStop(1, 'rgba(0,0,0,0.16)'); g.fillStyle = sg; g.fillRect(0, 0, g.canvas.width, g.canvas.height);
+    g.globalCompositeOperation = 'overlay'; g.fillStyle = noise(g); g.fillRect(0, 0, g.canvas.width, g.canvas.height); g.restore();
+    // frente
+    face(fo, Math.round(W / 2), function (u) { return P(-W / 2 + u * W, D / 2); });
+    var f0 = P(-W / 2, D / 2), f1 = P(W / 2, D / 2);
+    function frontPath() { g.beginPath(); g.moveTo(ox + f0.x * scl, oy - H * f0.k * scl / 2); g.lineTo(ox + f1.x * scl, oy - H * f1.k * scl / 2); g.lineTo(ox + f1.x * scl, oy + H * f1.k * scl / 2); g.lineTo(ox + f0.x * scl, oy + H * f0.k * scl / 2); g.closePath(); }
+    g.save(); frontPath(); g.clip();
+    g.globalCompositeOperation = 'overlay'; g.fillStyle = noise(g); g.fillRect(0, 0, g.canvas.width, g.canvas.height); g.globalCompositeOperation = 'source-over';
+    var x0 = ox + f0.x * scl, x1 = ox + f1.x * scl;
+    var lg = g.createLinearGradient(x0, 0, x1, 0); lg.addColorStop(0, 'rgba(255,255,255,0.14)'); lg.addColorStop(0.55, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(0,0,0,0.2)'); g.fillStyle = lg; g.fillRect(x0, 0, x1 - x0, g.canvas.height);
+    var sp = g.createLinearGradient(x0 + (x1 - x0) * 0.15, oy - 300, x0 + (x1 - x0) * 0.55, oy + 300); sp.addColorStop(0, 'rgba(255,255,255,0)'); sp.addColorStop(0.5, 'rgba(255,255,255,0.12)'); sp.addColorStop(0.62, 'rgba(255,255,255,0.03)'); sp.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sp; g.fillRect(x0, 0, x1 - x0, g.canvas.height);
+    g.restore();
+    // arestas: a dobra entre lombada e frente pega luz; contorno levemente gasto
+    g.save(); g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x0, oy - H * f0.k * scl / 2 + 1); g.lineTo(x0, oy + H * f0.k * scl / 2 - 1); g.stroke();
+    frontPath(); g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 1.2; g.stroke(); g.restore();
+  }
+
   function silverCart(g, X, Y, S, name, num, T) {
     // Mesma forma do cartucho do console (app): faixa de estrias com "FLIPKIN" em relevo, rótulo rebaixado e seta; só o material é prata.
     var w = 250 * S, h = 289 * S, rt = 2.4 * S, rb = 5.6 * S;
@@ -156,11 +217,11 @@
       for (var y = 0; y < H; y += 6) { g.fillStyle = 'rgba(255,255,255,0.03)'; g.fillRect(0, y, W, 2); }
       g.fillStyle = '#fff'; g.font = '64px ' + FONT_T; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText('FlipKin', W / 2, 50);
       g.font = '28px ' + FONT_C; g.fillStyle = '#e2deff'; g.fillText(T.shareLine, W / 2, 132); g.textAlign = 'left';
-      boxed(g, 100, 196, 590, 850, 22, function (o) { sleeve(o, 0, 0, 590, 850, name, style, num, T); });
+      box3d(g, 70, 190, 640, 880, 560, 120, 860, function (o) { sleeve(o, 0, 0, 560, 860, name, style, num, T); }, function (o) { spineArt(o, 120, 860, name, style, num, T); });
       silverCart(g, 560, 330, 1.2, name, num, T);
       g.fillStyle = '#1d1b3a'; g.font = '26px ' + FONT_S; g.textAlign = 'center'; g.fillText(T.shareCta, W / 2, H - 70); g.textAlign = 'left';
     } else {
-      boxed(g, 16, 14, 486, 830, 20, function (o) { sleeve(o, 0, 0, 486, 830, name, style, num, T); });
+      box3d(g, 10, 10, 520, 860, 500, 110, 830, function (o) { sleeve(o, 0, 0, 500, 830, name, style, num, T); }, function (o) { spineArt(o, 110, 830, name, style, num, T); });
       silverCart(g, 360, 210, 1.04, name, num, T);
     }
   }
