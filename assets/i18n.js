@@ -29,9 +29,9 @@ window.FK_I18N = {
     es: 'Tu lectura, acompañada de verdad.'
   },
   'hero.sub': {
-    pt: 'Monte roteiros, registre pelo Telegram ou pelo app e veja seus números crescerem. Se quiser, um bichinho de pontos cresce junto.',
-    en: 'Build reading paths, log from Telegram or the app, and watch your numbers grow. If you like, a little pixel pet grows with them.',
-    es: 'Arma rutas de lectura, registra por Telegram o por la app y mira crecer tus números. Si quieres, una mascota de píxeles crece contigo.'
+    pt: 'Monte roteiros, registre pelo Telegram ou pelo app e veja seus números crescerem. Se quiser, um bichinho virtual cresce junto.',
+    en: 'Build reading paths, log from Telegram or the app, and watch your numbers grow. If you like, a virtual pet grows with them.',
+    es: 'Arma rutas de lectura, registra por Telegram o por la app y mira crecer tus números. Si quieres, una mascota virtual crece contigo.'
   },
   'hero.cta': { pt: 'Entrar na lista de espera', en: 'Join the waitlist', es: 'Unirme a la lista de espera' },
   'hero.note': {
@@ -198,9 +198,9 @@ window.FK_I18N = {
     es: 'Nació de una ruta de 40 libros'
   },
   'story.body': {
-    pt: 'O FlipKin começou como um projeto pessoal: um bot do Telegram e um bichinho de pontos para acompanhar um roteiro de 40 livros, todo dia. Funcionou tão bem que agora vai ganhar espaço para mais leitores, começando por família e amigos.',
-    en: 'FlipKin started as a personal project: a Telegram bot and a little pixel pet to keep up with a 40-book reading path, every day. It worked so well that it’s now making room for more readers, starting with family and friends.',
-    es: 'FlipKin empezó como un proyecto personal: un bot de Telegram y una mascota de píxeles para acompañar una ruta de 40 libros, todos los días. Funcionó tan bien que ahora se abre a más lectores, empezando por familia y amigos.'
+    pt: 'O FlipKin começou como um projeto pessoal: um bot do Telegram e um bichinho virtual para acompanhar um roteiro de 40 livros, todo dia. Funcionou tão bem que agora vai ganhar espaço para mais leitores, começando por família e amigos.',
+    en: 'FlipKin started as a personal project: a Telegram bot and a virtual pet to keep up with a 40-book reading path, every day. It worked so well that it’s now making room for more readers, starting with family and friends.',
+    es: 'FlipKin empezó como un proyecto personal: un bot de Telegram y una mascota virtual para acompañar una ruta de 40 libros, todos los días. Funcionó tan bien que ahora se abre a más lectores, empezando por familia y amigos.'
   },
   'story.sig': {
     pt: '— RODRIGO, CRIADOR DO FLIPKIN',
@@ -248,9 +248,9 @@ window.FK_I18N = {
     es: 'No. Telegram es solo una forma rápida de registrar. También puedes usar la app o importar tu estante de Goodreads.'
   },
   'faq.q4': {
-    pt: 'E se eu não quiser o bichinho?',
-    en: 'What if I don’t want the pet?',
-    es: '¿Y si no quiero la mascota?'
+    pt: 'E se eu não quiser o bichinho virtual?',
+    en: 'What if I don’t want the virtual pet?',
+    es: '¿Y si no quiero la mascota virtual?'
   },
   'faq.a4': {
     pt: 'É só desligar. O FlipKin continua acompanhando sua leitura normalmente, e o bichinho fica guardado para quando você quiser.',
@@ -323,9 +323,9 @@ window.FK_I18N = {
     es: "{n} amigos ya entraron con tu enlace."
   },
   'ref.msg': {
-    pt: "Entrei na lista de espera do FlipKin, um app de leitura com um bichinho de pontos. Entra comigo:",
-    en: "I joined the FlipKin waitlist, a reading app with a little pixel pet. Join me:",
-    es: "Me uní a la lista de espera de FlipKin, una app de lectura con una mascota de píxeles. Únete conmigo:"
+    pt: "Entrei na lista de espera do FlipKin, um app de leitura com um bichinho virtual. Entra comigo:",
+    en: "I joined the FlipKin waitlist, a reading app with a virtual pet. Join me:",
+    es: "Me uní a la lista de espera de FlipKin, una app de lectura con una mascota virtual. Únete conmigo:"
   },
   'wait.kicker': { pt: 'LISTA DE ESPERA', en: 'WAITLIST', es: 'LISTA DE ESPERA' },
   'wait.title': { pt: 'Guarde um lugar no console', en: 'Save a spot on the console', es: 'Guarda un lugar en la consola' },

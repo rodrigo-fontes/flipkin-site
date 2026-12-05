@@ -13,9 +13,9 @@
   add('h.kicker', 'APP DE LEITURA · iOS · ANDROID · WEB', 'READING APP · iOS · ANDROID · WEB', 'APP DE LECTURA · iOS · ANDROID · WEB');
   add('h.title', 'Toda a sua leitura num app só.', 'All your reading in one app.', 'Toda tu lectura en una sola app.');
   add('h.sub',
-    'Monte um roteiro com seus livros, registre pelo app ou pelo Telegram e acompanhe ritmo, metas e mapa-múndi crescendo. Quer mais graça? Ligue o bichinho.',
-    'Build a reading path from your books, log from the app or Telegram, and watch your pace, goals and world map grow. Want more fun? Turn on the pet.',
-    'Arma una ruta con tus libros, registra desde la app o por Telegram y mira crecer tu ritmo, tus metas y tu mapamundi. ¿Quieres más diversión? Enciende la mascota.');
+    'Monte um roteiro com seus livros, registre pelo app ou pelo Telegram e acompanhe ritmo, metas e mapa-múndi crescendo. Quer mais graça? Ligue o bichinho virtual.',
+    'Build a reading path from your books, log from the app or Telegram, and watch your pace, goals and world map grow. Want more fun? Turn on the virtual pet.',
+    'Arma una ruta con tus libros, registra desde la app o por Telegram y mira crecer tu ritmo, tus metas y tu mapamundi. ¿Quieres más diversión? Enciende la mascota virtual.');
   add('h.cta', 'ENTRAR NA LISTA', 'JOIN THE WAITLIST', 'UNIRME A LA LISTA');
   add('h.play', 'JOGAR COM O BICHINHO', 'PLAY WITH THE PET', 'JUGAR CON LA MASCOTA');
   add('h.note', 'Começamos por família e amigos; depois, as vagas abrem aos poucos pela lista.', 'We start with family and friends; then spots open gradually from the list.', 'Empezamos por familia y amigos; después, los lugares se abren poco a poco desde la lista.');
@@ -64,7 +64,7 @@
     ['Conquistas', 'Quase 50 conquistas de ritmo, constância e volume. Algumas secretas.', 'Achievements', 'Nearly 50 achievements for pace, consistency and volume. Some are secret.', 'Logros', 'Casi 50 logros de ritmo, constancia y volumen. Algunos secretos.'],
     ['Ler junto', 'Compartilhe roteiros, copie o de um amigo e leiam no mesmo ritmo.', 'Read together', 'Share paths, copy a friend’s and read at the same pace.', 'Leer juntos', 'Comparte rutas, copia la de un amigo y lean al mismo ritmo.'],
     ['Importar', 'Traga sua estante do Goodreads e comece de onde parou.', 'Import', 'Bring your Goodreads shelf and pick up where you left off.', 'Importar', 'Trae tu estante de Goodreads y sigue donde lo dejaste.'],
-    ['Bichinho virtual', 'Opcional: um pet de pontos que come as páginas que você lê.', 'Virtual pet', 'Optional: a pixel pet that eats the pages you read.', 'Mascota virtual', 'Opcional: una mascota de píxeles que come las páginas que lees.']
+    ['Bichinho virtual', 'Opcional: um bichinho virtual que come as páginas que você lê.', 'Virtual pet', 'Optional: a virtual pet that eats the pages you read.', 'Mascota virtual', 'Opcional: una mascota virtual que come las páginas que lees.']
   ];
   feats.forEach(function (f, i) { add('f' + i + 't', f[0], f[2], f[4]); add('f' + i + 'd', f[1], f[3], f[5]); });
 
@@ -104,7 +104,7 @@
   add('alt.b2', 'Conversa com o bot: foto de trecho vira citação e áudio vira nota', 'Bot chat: a photo becomes a quote and a voice note becomes a note', 'Chat con el bot: una foto se vuelve cita y un audio se vuelve nota');
 
   add('p.kicker', 'OPCIONAL · EXPERIMENTE AQUI', 'OPTIONAL · TRY IT HERE', 'OPCIONAL · PRUÉBALO AQUÍ');
-  add('p.title', 'Um bichinho que mora onde a história se passa', 'A pet that lives where the story happens', 'Una mascota que vive donde ocurre la historia');
+  add('p.title', 'Um bichinho virtual que mora onde a história se passa', 'A virtual pet that lives where the story happens', 'Una mascota virtual que vive donde ocurre la historia');
   add('p.body',
     'Escolha um livro e use os botões do console. O cenário muda com o país do livro, o bichinho agradece no idioma da obra e cresce a cada página que come. Não quer bichinho? É só desligar: o app continua sendo seu tracker.',
     'Pick a book and use the console buttons. The scenery changes with the book’s country, the pet says thanks in the book’s language and grows with every page it eats. Don’t want a pet? Switch it off: the app stays your tracker.',
