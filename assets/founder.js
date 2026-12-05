@@ -138,13 +138,11 @@
 
   function caseInsert(o, W, H, name, style, num, T) {
     // estojo plástico (o encarte fica dentro, com borda do estojo em volta)
-    o.fillStyle = '#e9e9ee'; o.fillRect(0, 0, W, H);
-    var m = 9; sleeve(o, m, m, W - 2 * m, H - 2 * m, name, style, num, T);
+    sleeve(o, 0, 0, W, H, name, style, num, T);
   }
   function thinSpine(o, D, H, name, style, num, T) {
-    o.fillStyle = '#e9e9ee'; o.fillRect(0, 0, D, H);
-    o.fillStyle = '#14123a'; o.fillRect(4, 9, D - 8, H - 18);
-    o.fillStyle = '#e85a3c'; o.fillRect(4, 9, D - 8, 92);
+    o.fillStyle = '#14123a'; o.fillRect(0, 0, D, H);
+    o.fillStyle = '#e85a3c'; o.fillRect(0, 0, D, 101);
     o.save(); o.translate(D / 2, 55); o.rotate(-Math.PI / 2); o.fillStyle = '#fdfaf0'; o.font = '17px ' + FONT_S; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillText('FLIPKIN', 0, 0); o.restore();
     var label = (name ? name.toUpperCase() : T.you);
     o.save(); o.translate(D / 2 + 1, H * 0.46); o.rotate(-Math.PI / 2);
@@ -154,7 +152,7 @@
     sprite(o, ['..#..', '.###.', '#####', '.###.', '..#..'], D / 2 - 10, H - 50, 4, '#ffd23f');
   }
   function box3d(g, X, Y, MW, MH, W, D, H, front, spine, plastic) {
-    var th = 0.5, f = 2200, c = Math.cos(th), sn = Math.sin(th);
+    var th = 0.26, f = 1e6, c = Math.cos(th), sn = Math.sin(th);
     function P(x, z) { var X1 = x * c + z * sn, Z1 = -x * sn + z * c, k = f / (f - Z1); return { x: X1 * k, k: k }; }
     var a = P(-W / 2, -D / 2), b = P(-W / 2, D / 2), e = P(W / 2, D / 2);
     var minX = a.x, maxX = e.x, maxK = Math.max(a.k, b.k, e.k), scl = Math.min(MW / (maxX - minX), MH / (H * maxK));
@@ -192,10 +190,10 @@
     var sp = g.createLinearGradient(x0 + (x1 - x0) * 0.15, oy - 300, x0 + (x1 - x0) * 0.55, oy + 300); sp.addColorStop(0, 'rgba(255,255,255,0)'); sp.addColorStop(0.5, 'rgba(255,255,255,0.12)'); sp.addColorStop(0.62, 'rgba(255,255,255,0.03)'); sp.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sp; g.fillRect(x0, 0, x1 - x0, g.canvas.height);
     g.restore();
     // arestas: a dobra entre lombada e frente pega luz; contorno levemente gasto
-    g.save(); g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x0, oy - H * f0.k * scl / 2 + 1); g.lineTo(x0, oy + H * f0.k * scl / 2 - 1); g.stroke();
-    frontPath(); g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 1.2; g.stroke(); g.restore();
+    g.save(); g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x0, oy - H * f0.k * scl / 2); g.lineTo(x0, oy + H * f0.k * scl / 2); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0 + 1.4, oy - H * f0.k * scl / 2); g.lineTo(x0 + 1.4, oy + H * f0.k * scl / 2); g.stroke(); g.restore();
     var out = { scl: scl, x1: x1, bottom: oy + H * f1.k * scl / 2, kf: (f0.k + f1.k) / 2 };
-    var rad = 0, pts = [[ox + s0.x * scl, oy - H * s0.k * scl / 2], [x1, oy - H * f1.k * scl / 2], [x1, oy + H * f1.k * scl / 2], [ox + s0.x * scl, oy + H * s0.k * scl / 2]];
+    var rad = W * 0.04 * scl, pts = [[ox + s0.x * scl, oy - H * s0.k * scl / 2], [x1, oy - H * f1.k * scl / 2], [x1, oy + H * f1.k * scl / 2], [ox + s0.x * scl, oy + H * s0.k * scl / 2]];
     if (plastic) {   // filme plástico por cima: reflexo largo, brilho na borda e cantos arredondados do estojo
       g.save(); frontPath(); g.clip();
       var rf = g.createLinearGradient(x0, oy - 420, x1, oy + 420); rf.addColorStop(0, 'rgba(255,255,255,0.22)'); rf.addColorStop(0.28, 'rgba(255,255,255,0.05)'); rf.addColorStop(0.3, 'rgba(255,255,255,0)'); rf.addColorStop(0.7, 'rgba(255,255,255,0)'); rf.addColorStop(0.72, 'rgba(255,255,255,0.08)'); rf.addColorStop(1, 'rgba(255,255,255,0.02)'); g.fillStyle = rf; g.fillRect(x0, 0, x1 - x0, g.canvas.height);
@@ -248,13 +246,13 @@
       g.fillStyle = '#fff'; g.font = '64px ' + FONT_T; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText('FlipKin', W / 2, 50);
       g.font = '28px ' + FONT_C; g.fillStyle = '#e2deff'; g.fillText(T.shareLine, W / 2, 132); g.textAlign = 'left';
       var bs = box3d(g, 90, 190, 600, 880, 531, 56, 860, function (o) { caseInsert(o, 531, 860, name, style, num, T); }, function (o) { thinSpine(o, 56, 860, name, style, num, T); }, true);
-      var cws = 531 * (57 / 105) * bs.scl * bs.kf; silverCart(g, 590, 700, cws / 250, name, num, T);
+      var cws = 531 * (57 / 105) * bs.scl * bs.kf; silverCart(g, 556, 700, cws / 250, name, num, T);
       g.fillStyle = '#1d1b3a'; g.font = '26px ' + FONT_S; g.textAlign = 'center'; g.fillText(T.shareCta, W / 2, H - 70); g.textAlign = 'left';
     } else {
       // escala real: estojo 105 × 170 × 11 mm e cartucho 57 × 66 mm
-      var bx = box3d(g, 8, 30, 430, 820, 500, 52, 810, function (o) { caseInsert(o, 500, 810, name, style, num, T); }, function (o) { thinSpine(o, 52, 810, name, style, num, T); }, true);
+      var bx = box3d(g, 8, 30, 430, 745, 500, 52, 810, function (o) { caseInsert(o, 500, 810, name, style, num, T); }, function (o) { thinSpine(o, 52, 810, name, style, num, T); }, true);
       var cw = 500 * (57 / 105) * bx.scl * bx.kf, S = cw / 250;
-      silverCart(g, 377, 505, S, name, num, T);
+      silverCart(g, 378, 462, S, name, num, T);
     }
   }
   window.FK_FOUNDER = { draw: draw, styles: STYLES, hash: hash };
