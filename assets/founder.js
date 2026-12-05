@@ -81,14 +81,20 @@
   }
 
   function silverCart(g, X, Y, S, name, num, T) {
-    var w = 250 * S, h = 300 * S;
+    // Mesma forma do cartucho do console (app): faixa de estrias com "FLIPKIN" em relevo, rótulo rebaixado e seta; só o material é prata.
+    var w = 250 * S, h = 289 * S, rt = 2.4 * S, rb = 5.6 * S;
     g.save(); g.translate(X, Y);
-    g.beginPath(); g.moveTo(4 * S, 0); g.lineTo(w - 4 * S, 0); g.arcTo(w, 0, w, 4 * S, 4 * S); g.lineTo(w, h - 10 * S); g.arcTo(w, h, w - 10 * S, h, 10 * S); g.lineTo(10 * S, h); g.arcTo(0, h, 0, h - 10 * S, 10 * S); g.lineTo(0, 4 * S); g.arcTo(0, 0, 4 * S, 0, 4 * S); g.closePath();
+    g.beginPath(); g.moveTo(rt, 0); g.lineTo(w - rt, 0); g.arcTo(w, 0, w, rt, rt); g.lineTo(w, h - rb); g.arcTo(w, h, w - rb, h, rb); g.lineTo(rb, h); g.arcTo(0, h, 0, h - rb, rb); g.lineTo(0, rt); g.arcTo(0, 0, rt, 0, rt); g.closePath();
     var met = g.createLinearGradient(0, 0, w, h); met.addColorStop(0, '#f4f6fb'); met.addColorStop(0.25, '#b9c0cc'); met.addColorStop(0.5, '#eef1f6'); met.addColorStop(0.75, '#9aa3b2'); met.addColorStop(1, '#dfe4ec');
     g.fillStyle = met; g.fill(); g.strokeStyle = 'rgba(40,44,60,0.35)'; g.lineWidth = 2 * S; g.stroke();
-    for (var r = 0; r < 5; r++) { g.fillStyle = 'rgba(40,44,60,0.22)'; g.fillRect(14 * S, (12 + r * 6) * S, w - 54 * S, 2 * S); }
-    var lx = 14 * S, ly = 52 * S, lw = w - 28 * S, lh = 196 * S;
-    rr(g, lx, ly, lw, lh, 5 * S); g.fillStyle = '#7d8696'; g.fill();
+    var rh = h * 0.24;
+    for (var r = rh * 0.22; r < rh * 0.82; r += 8 * S) { g.fillStyle = 'rgba(40,44,60,0.2)'; g.fillRect(w * 0.03, r, w * 0.94, 2.2 * S); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(w * 0.03, r + 2.2 * S, w * 0.94, 1 * S); }
+    g.font = (12.8 * S) + 'px ' + FONT_S; var pw = g.measureText('FLIPKIN').width + 40 * S, ph = 12.8 * S + 12 * S;
+    rr(g, w / 2 - pw / 2 - 5.6 * S, rh / 2 - ph / 2 - 5.6 * S, pw + 11.2 * S, ph + 11.2 * S, (ph + 11.2 * S) / 2); g.fillStyle = '#c3c9d4'; g.fill();
+    rr(g, w / 2 - pw / 2, rh / 2 - ph / 2, pw, ph, ph / 2); g.fillStyle = '#b3bac6'; g.fill(); g.strokeStyle = 'rgba(40,44,60,0.25)'; g.lineWidth = 1.5 * S; g.stroke();
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(255,255,255,0.6)'; g.fillText('FLIPKIN', w / 2 + 1 * S, rh / 2 + 1 * S); g.fillStyle = '#8a94a8'; g.fillText('FLIPKIN', w / 2, rh / 2); g.textAlign = 'left';
+    var lx = w * 0.08, ly = rh + 4 * S, lw = w * 0.84, lh = h - ly - 29 * S;
+    rr(g, lx, ly, lw, lh, 3 * S); g.fillStyle = '#7d8696'; g.fill();
     var ix = lx + 5 * S, iy = ly + 5 * S, iw = lw - 10 * S, ih = lh - 10 * S;
     var bg = g.createLinearGradient(0, iy, 0, iy + ih); bg.addColorStop(0, '#1d1b3a'); bg.addColorStop(1, '#4a3aa8'); g.fillStyle = bg; g.fillRect(ix, iy, iw, ih);
     g.save(); g.beginPath(); g.rect(ix, iy, iw, ih); g.clip();
@@ -102,7 +108,7 @@
     g.font = (8 * S) + 'px ' + FONT_S; g.fillStyle = '#c9c2ff'; g.fillText(T.founder, ix + iw / 2, iy + 120 * S);
     sprite(g, ['..#..', '.###.', '#####', '.###.', '..#..'], ix + iw / 2 - 10 * S, iy + 140 * S, 4 * S, '#ffd23f');
     g.restore(); g.textAlign = 'left';
-    g.fillStyle = 'rgba(40,44,60,0.3)'; g.beginPath(); g.moveTo(w / 2 - 10 * S, h - 38 * S); g.lineTo(w / 2 + 10 * S, h - 38 * S); g.lineTo(w / 2, h - 27 * S); g.fill();
+    g.fillStyle = '#8a94a8'; g.beginPath(); g.moveTo(w / 2 - 13.6 * S, h - 21 * S); g.lineTo(w / 2 + 13.6 * S, h - 21 * S); g.lineTo(w / 2, h - 9 * S); g.fill();
     g.restore();
   }
 
