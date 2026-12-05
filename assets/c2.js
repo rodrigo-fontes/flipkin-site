@@ -1,6 +1,7 @@
 /* FlipKin · landing conceito 2: imagens por língua, carrosséis e o console jogável com som. */
 (function () {
   'use strict';
+  var FKV = '__V__';  // trocado pela versão na publicação
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var lang = 'pt', tr = function (k) { return k; };
 
@@ -446,7 +447,7 @@
   /* ---------- troca de língua ---------- */
   function onLang(l, t) {
     lang = l; tr = t || tr;
-    document.querySelectorAll('img[data-c2]').forEach(function (el) { var b = 'assets/img/c2/' + el.dataset.c2 + '-' + l; el.srcset = b + '-sm.webp ' + el.width + 'w, ' + b + '.webp ' + (el.width * 2) + 'w'; el.src = b + '.webp'; });
+    document.querySelectorAll('img[data-c2]').forEach(function (el) { var b = 'assets/img/c2/' + el.dataset.c2 + '-' + l, q = '?v=' + FKV; el.srcset = b + '-sm.webp' + q + ' ' + el.width + 'w, ' + b + '.webp' + q + ' ' + (el.width * 2) + 'w'; el.src = b + '.webp' + q; });
     cars.forEach(function (c) { if (c.__update) c.__update(); });
     if (root) { bookButtons(); meters(); draw(); }
     if (window.__fkDrawLang) window.__fkDrawLang();
