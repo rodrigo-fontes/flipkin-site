@@ -42,6 +42,10 @@ jobs:
           def js(v): return v.replace('\\', '\\\\').replace("'", "\\'").replace('\n', ' ')
           for key in ('SUPABASE_URL', 'SUPABASE_ANON_KEY', 'CONTROLADOR', 'CF_BEACON'):
               v = os.environ.get(key, '').strip()
+              if key == 'CF_BEACON' and 'token' in v:
+                  import re
+                  m = re.search(r'token["\']?\s*:\s*["\']([0-9a-fA-F]+)', v)
+                  v = m.group(1) if m else ''
               if v:
                   s = s.replace('__%s__' % key, js(v))
               else:
