@@ -195,7 +195,7 @@
     g.save(); g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x0, oy - H * f0.k * scl / 2 + 1); g.lineTo(x0, oy + H * f0.k * scl / 2 - 1); g.stroke();
     frontPath(); g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 1.2; g.stroke(); g.restore();
     var out = { scl: scl, x1: x1, bottom: oy + H * f1.k * scl / 2, kf: (f0.k + f1.k) / 2 };
-    var rad = W * 0.045 * scl, pts = [[ox + s0.x * scl, oy - H * s0.k * scl / 2], [x1, oy - H * f1.k * scl / 2], [x1, oy + H * f1.k * scl / 2], [ox + s0.x * scl, oy + H * s0.k * scl / 2]];
+    var rad = 0, pts = [[ox + s0.x * scl, oy - H * s0.k * scl / 2], [x1, oy - H * f1.k * scl / 2], [x1, oy + H * f1.k * scl / 2], [ox + s0.x * scl, oy + H * s0.k * scl / 2]];
     if (plastic) {   // filme plástico por cima: reflexo largo, brilho na borda e cantos arredondados do estojo
       g.save(); frontPath(); g.clip();
       var rf = g.createLinearGradient(x0, oy - 420, x1, oy + 420); rf.addColorStop(0, 'rgba(255,255,255,0.22)'); rf.addColorStop(0.28, 'rgba(255,255,255,0.05)'); rf.addColorStop(0.3, 'rgba(255,255,255,0)'); rf.addColorStop(0.7, 'rgba(255,255,255,0)'); rf.addColorStop(0.72, 'rgba(255,255,255,0.08)'); rf.addColorStop(1, 'rgba(255,255,255,0.02)'); g.fillStyle = rf; g.fillRect(x0, 0, x1 - x0, g.canvas.height);
