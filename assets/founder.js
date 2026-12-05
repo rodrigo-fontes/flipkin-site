@@ -138,21 +138,13 @@
 
   function caseInsert(o, W, H, name, style, num, T) {
     // estojo plástico (o encarte fica dentro, com borda do estojo em volta)
-    var cg = o.createLinearGradient(0, 0, W, H); cg.addColorStop(0, '#f6f6fa'); cg.addColorStop(0.5, '#e9e9ee'); cg.addColorStop(1, '#d3d3dc');
-    o.fillStyle = cg; o.fillRect(0, 0, W, H);
-    var m = 12, R = 26;
-    // sombra curva no vão onde o encarte entra
-    o.save(); o.shadowColor = 'rgba(0,0,0,0.35)'; o.shadowBlur = 8; o.shadowOffsetX = 1; o.shadowOffsetY = 2; rr(o, m, m, W - 2 * m, H - 2 * m, R); o.fillStyle = '#14123a'; o.fill(); o.restore();
-    o.save(); rr(o, m, m, W - 2 * m, H - 2 * m, R); o.clip(); sleeve(o, m, m, W - 2 * m, H - 2 * m, name, style, num, T); o.restore();
-    // aro interno curvo, com brilho
-    o.save(); rr(o, m - 1, m - 1, W - 2 * m + 2, H - 2 * m + 2, R + 1); o.strokeStyle = 'rgba(255,255,255,0.8)'; o.lineWidth = 1.5; o.stroke(); o.restore();
+    o.fillStyle = '#e9e9ee'; o.fillRect(0, 0, W, H);
+    var m = 9; sleeve(o, m, m, W - 2 * m, H - 2 * m, name, style, num, T);
   }
   function thinSpine(o, D, H, name, style, num, T) {
-    var sg = o.createLinearGradient(0, 0, D, 0); sg.addColorStop(0, '#d9d9e2'); sg.addColorStop(0.5, '#f1f1f6'); sg.addColorStop(1, '#d3d3dc');
-    o.fillStyle = sg; o.fillRect(0, 0, D, H);
-    o.save(); rr(o, 4, 12, D - 8, H - 24, 6); o.clip();
-    o.fillStyle = '#14123a'; o.fillRect(4, 12, D - 8, H - 24);
-    o.fillStyle = '#e85a3c'; o.fillRect(4, 12, D - 8, 89); o.restore();
+    o.fillStyle = '#e9e9ee'; o.fillRect(0, 0, D, H);
+    o.fillStyle = '#14123a'; o.fillRect(4, 9, D - 8, H - 18);
+    o.fillStyle = '#e85a3c'; o.fillRect(4, 9, D - 8, 92);
     o.save(); o.translate(D / 2, 55); o.rotate(-Math.PI / 2); o.fillStyle = '#fdfaf0'; o.font = '17px ' + FONT_S; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillText('FLIPKIN', 0, 0); o.restore();
     var label = (name ? name.toUpperCase() : T.you);
     o.save(); o.translate(D / 2 + 1, H * 0.46); o.rotate(-Math.PI / 2);
@@ -203,7 +195,7 @@
     g.save(); g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x0, oy - H * f0.k * scl / 2 + 1); g.lineTo(x0, oy + H * f0.k * scl / 2 - 1); g.stroke();
     frontPath(); g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 1.2; g.stroke(); g.restore();
     var out = { scl: scl, x1: x1, bottom: oy + H * f1.k * scl / 2, kf: (f0.k + f1.k) / 2 };
-    var rad = W * 0.07 * scl, pts = [[ox + s0.x * scl, oy - H * s0.k * scl / 2], [x1, oy - H * f1.k * scl / 2], [x1, oy + H * f1.k * scl / 2], [ox + s0.x * scl, oy + H * s0.k * scl / 2]];
+    var rad = W * 0.045 * scl, pts = [[ox + s0.x * scl, oy - H * s0.k * scl / 2], [x1, oy - H * f1.k * scl / 2], [x1, oy + H * f1.k * scl / 2], [ox + s0.x * scl, oy + H * s0.k * scl / 2]];
     if (plastic) {   // filme plástico por cima: reflexo largo, brilho na borda e cantos arredondados do estojo
       g.save(); frontPath(); g.clip();
       var rf = g.createLinearGradient(x0, oy - 420, x1, oy + 420); rf.addColorStop(0, 'rgba(255,255,255,0.22)'); rf.addColorStop(0.28, 'rgba(255,255,255,0.05)'); rf.addColorStop(0.3, 'rgba(255,255,255,0)'); rf.addColorStop(0.7, 'rgba(255,255,255,0)'); rf.addColorStop(0.72, 'rgba(255,255,255,0.08)'); rf.addColorStop(1, 'rgba(255,255,255,0.02)'); g.fillStyle = rf; g.fillRect(x0, 0, x1 - x0, g.canvas.height);
