@@ -1,14 +1,14 @@
 /* Textos da landing nas três línguas. Chave → { pt, en, es }. */
 window.FK_I18N = {
   'meta.title': {
-    pt: 'FlipKin · o app que te incentiva a ler mais',
-    en: 'FlipKin · the app that gets you reading more',
-    es: 'FlipKin · la app que te anima a leer más'
+    pt: 'FlipKin · leia e estude mais, se divertindo',
+    en: 'FlipKin · read and study more, having fun',
+    es: 'FlipKin · lee y estudia más, divirtiéndote'
   },
   'meta.desc': {
-    pt: 'O app que te incentiva a ler mais e se divertir enquanto lê. Entre na lista e ganhe um cartucho prateado de fundador com o seu nome.',
-    en: 'The app that gets you reading more, and having fun while you read. Join the list and get a silver founder cartridge with your name.',
-    es: 'La app que te anima a leer más y a divertirte mientras lees. Únete a la lista y recibe un cartucho plateado de fundador con tu nombre.'
+    pt: 'Monte um plano de leitura ou de estudo, registre pelo app ou pelo Telegram e veja sua evolução. Entre na lista e ganhe um cartucho prateado de fundador com o seu nome.',
+    en: 'Build a reading or study plan, log from the app or Telegram and watch your progress. Join the list and get a silver founder cartridge with your name.',
+    es: 'Arma un plan de lectura o de estudio, registra desde la app o por Telegram y mira tu evolución. Únete a la lista y recibe un cartucho plateado de fundador con tu nombre.'
   },
   'skip': { pt: 'Pular para o conteúdo', en: 'Skip to content', es: 'Saltar al contenido' },
   'nav.lang': { pt: 'Língua', en: 'Language', es: 'Idioma' },
