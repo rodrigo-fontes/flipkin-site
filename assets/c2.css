@@ -460,3 +460,22 @@ footer{padding:40px 0 56px;border-top:2px solid rgba(29,27,58,.25)}
 .r-row{display:block}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 @media (max-width:899px){.steps{grid-template-columns:1fr;gap:24px}.ph2{width:min(260px,70vw)}.hero-ph{aspect-ratio:auto}}
+
+/* Leitura mais confortável: quebras controladas, linhas curtas, botões fáceis de tocar */
+h1,h2,h3{text-wrap:balance}
+p,.lead,.sub,.sd{text-wrap:pretty}
+.ln{display:block}
+.ln+.ln{margin-top:.6em}
+h1 .ln+.ln{margin-top:0}
+h1 .ln,h2 .ln{text-wrap:balance}
+.sub .ln,.lead .ln,.story-mini .ln{text-wrap:pretty}
+.sub{max-width:40ch}
+@media (max-width:700px){
+ .pill{font-size:10px;letter-spacing:.05em;padding:8px 12px}
+ h1{max-width:none}
+ .sub,.lead{font-size:16px;line-height:1.55}
+ .lead{margin-bottom:28px}
+ .sec{padding:60px 0}
+ .ctas .btn{flex:1 1 100%;justify-content:center;text-align:center}
+ .sstrip,.fstrip{font-size:14px}
+}

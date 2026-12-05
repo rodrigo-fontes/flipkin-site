@@ -197,11 +197,7 @@ window.FK_I18N = {
     en: 'Born from a 40-book reading path',
     es: 'Nació de una ruta de 40 libros'
   },
-  'story.body': {
-    pt: 'O FlipKin começou como um projeto pessoal: um bot do Telegram e um bichinho virtual para acompanhar um roteiro de 40 livros, todo dia. Funcionou tão bem que agora vai ganhar espaço para mais leitores, começando por família e amigos.',
-    en: 'FlipKin started as a personal project: a Telegram bot and a virtual pet to keep up with a 40-book reading path, every day. It worked so well that it’s now making room for more readers, starting with family and friends.',
-    es: 'FlipKin empezó como un proyecto personal: un bot de Telegram y una mascota virtual para acompañar una ruta de 40 libros, todos los días. Funcionó tan bien que ahora se abre a más lectores, empezando por familia y amigos.'
-  },
+  'story.body': { pt: 'O FlipKin começou como um projeto pessoal: um bot do Telegram e um bichinho virtual para acompanhar um roteiro de 40 livros.\nFuncionou tão bem que agora abre espaço para mais leitores, começando por família e amigos.', en: 'FlipKin started as a personal project: a Telegram bot and a virtual pet to keep up with a 40-book reading path.\nIt worked so well that it’s now making room for more readers, starting with family and friends.', es: 'FlipKin empezó como un proyecto personal: un bot de Telegram y una mascota virtual para acompañar una ruta de 40 libros.\nFuncionó tan bien que ahora se abre a más lectores, empezando por familia y amigos.' },
   'story.sig': {
     pt: '— RODRIGO, CRIADOR DO FLIPKIN',
     en: '— RODRIGO, FLIPKIN’S CREATOR',

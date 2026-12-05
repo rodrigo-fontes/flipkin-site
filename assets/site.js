@@ -29,10 +29,19 @@
   var CTRL = CFG.controller && CFG.controller.indexOf('__') === -1 ? CFG.controller : 'Rodrigo Fontes';
   function t(key) { var e = T[key]; return e ? (e[lang] || e.pt).replace('__CONTROLADOR__', CTRL) : ''; }
 
+  // Texto com quebra de linha (\n): cada linha vira um bloco próprio, para o navegador equilibrar cada uma.
+  function setText(el, s) {
+    if (s.indexOf('\n') < 0) { el.textContent = s; return; }
+    el.textContent = '';
+    s.split('\n').forEach(function (line) {
+      var sp = document.createElement('span'); sp.className = 'ln'; sp.textContent = line; el.appendChild(sp);
+    });
+  }
+
   function applyLang(l) {
     lang = l;
     document.documentElement.lang = HTML_LANG[l];
-    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { setText(el, t(el.getAttribute('data-i18n'))); });
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
     document.querySelectorAll('[data-i18n-title]').forEach(function (el) { el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
     document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { el.setAttribute('alt', t(el.getAttribute('data-i18n-alt'))); });

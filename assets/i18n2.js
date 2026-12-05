@@ -10,12 +10,9 @@
   add('nav.play', 'JOGAR', 'PLAY', 'JUGAR');
   add('nav.cta', 'LISTA DE ESPERA', 'WAITLIST', 'LISTA DE ESPERA');
 
-  add('h.kicker', 'APP DE LEITURA · iOS · ANDROID · WEB', 'READING APP · iOS · ANDROID · WEB', 'APP DE LECTURA · iOS · ANDROID · WEB');
-  add('h.title', 'Toda a sua leitura num app só.', 'All your reading in one app.', 'Toda tu lectura en una sola app.');
-  add('h.sub',
-    'Monte um roteiro com seus livros, registre pelo app ou pelo Telegram e acompanhe ritmo, metas e mapa-múndi crescendo. Quer mais graça? Ligue o bichinho virtual.',
-    'Build a reading path from your books, log from the app or Telegram, and watch your pace, goals and world map grow. Want more fun? Turn on the virtual pet.',
-    'Arma una ruta con tus libros, registra desde la app o por Telegram y mira crecer tu ritmo, tus metas y tu mapamundi. ¿Quieres más diversión? Enciende la mascota virtual.');
+  add('h.kicker', 'LEITURA E ESTUDO · iOS · ANDROID · WEB', 'READING & STUDY · iOS · ANDROID · WEB', 'LECTURA Y ESTUDIO · iOS · ANDROID · WEB');
+  add('h.title', 'Leia mais.\nDivirta-se enquanto lê.', 'Read more.\nHave fun while you do.', 'Lee más.\nDiviértete mientras lees.');
+  add('h.sub', 'Monte um plano com seus livros, registre pelo app ou pelo Telegram e veja sua evolução.\nQuer mais graça? Ligue o bichinho virtual.', 'Build a plan with your books, log from the app or Telegram and watch your progress.\nWant more fun? Turn on the virtual pet.', 'Arma un plan con tus libros, registra desde la app o por Telegram y mira tu evolución.\n¿Quieres más diversión? Enciende la mascota virtual.');
   add('h.cta', 'ENTRAR NA LISTA', 'JOIN THE WAITLIST', 'UNIRME A LA LISTA');
   add('h.play', 'JOGAR COM O BICHINHO', 'PLAY WITH THE PET', 'JUGAR CON LA MASCOTA');
   add('h.note', 'Começamos por família e amigos; depois, as vagas abrem aos poucos pela lista.', 'We start with family and friends; then spots open gradually from the list.', 'Empezamos por familia y amigos; después, los lugares se abren poco a poco desde la lista.');
@@ -31,13 +28,13 @@
     'Cada ruta que creas se vuelve un cartucho: una mascota que nace con ella, crece con cada página y acaba como trofeo en tu estante.');
   add('r.s1k', 'PASSO 1', 'STEP 1', 'PASO 1');
   add('r.s1t', 'Monte o roteiro', 'Build your path', 'Arma la ruta');
-  add('r.s1d', 'Escolha livros da estante, defina o prazo e divida em seções. O app calcula o ritmo que você precisa.', 'Pick books from your shelf, set a deadline and split it into sections. The app works out the pace you need.', 'Elige libros de la estante, define el plazo y divídela en secciones. La app calcula el ritmo que necesitas.');
+  add('r.s1d', 'Escolha os livros, defina o prazo e divida em seções. O app calcula o ritmo.', 'Pick your books, set a deadline and split it into sections. The app works out your pace.', 'Elige los libros, define el plazo y divídelo en secciones. La app calcula tu ritmo.');
   add('r.s2k', 'PASSO 2', 'STEP 2', 'PASO 2');
   add('r.s2t', 'Ganhe um cartucho', 'Get a cartridge', 'Recibe un cartucho');
-  add('r.s2d', 'Cada roteiro choca um ovo, de uma espécie sorteada entre 20. Ele cresce a cada página do roteiro.', 'Each path hatches an egg of a species drawn from 20. It grows with every page of the path.', 'Cada ruta hace nacer un huevo de una especie sorteada entre 20. Crece con cada página de la ruta.');
+  add('r.s2d', 'Cada roteiro choca um ovo de uma espécie sorteada entre 20. Ele cresce a cada página.', 'Each path hatches an egg of a species drawn from 20. It grows with every page.', 'Cada ruta incuba un huevo de una especie sorteada entre 20. Crece con cada página.');
   add('r.s3k', 'PASSO 3', 'STEP 3', 'PASO 3');
   add('r.s3t', 'Termine e guarde', 'Finish and keep it', 'Termina y guárdalo');
-  add('r.s3d', 'No fim, o cartucho vira edição especial: nome, datas, citação favorita e seus números. Dá para presentear.', 'At the end the cartridge becomes a special edition: name, dates, favorite quote and your numbers. You can give it as a gift.', 'Al final el cartucho se vuelve edición especial: nombre, fechas, cita favorita y tus números. Se puede regalar.');
+  add('r.s3d', 'No fim, vira edição especial: nome, datas, citação favorita e seus números. Dá para presentear.', 'At the end it becomes a special edition: name, dates, favorite quote and your numbers. You can give it as a gift.', 'Al final se vuelve edición especial: nombre, fechas, cita favorita y tus números. Se puede regalar.');
   add('c.k1', 'VAZIO', 'EMPTY', 'VACÍO');
   add('c.d1', 'Roteiro pronto, rótulo lacrado com a silhueta do bichinho. Abre no primeiro livro.', 'Path ready, label sealed with the pet’s silhouette. Opens on the first book.', 'Ruta lista, etiqueta sellada con la silueta de la mascota. Se abre en el primer libro.');
   add('c.k2', 'EM ANDAMENTO', 'IN PROGRESS', 'EN CURSO');
@@ -105,10 +102,7 @@
 
   add('p.kicker', 'OPCIONAL · EXPERIMENTE AQUI', 'OPTIONAL · TRY IT HERE', 'OPCIONAL · PRUÉBALO AQUÍ');
   add('p.title', 'Um bichinho virtual que mora onde a história se passa', 'A virtual pet that lives where the story happens', 'Una mascota virtual que vive donde ocurre la historia');
-  add('p.body',
-    'Escolha um livro e use os botões do console. O cenário muda com o país do livro, o bichinho agradece no idioma da obra e cresce a cada página que come. Não quer bichinho? É só desligar: o app continua sendo seu tracker.',
-    'Pick a book and use the console buttons. The scenery changes with the book’s country, the pet says thanks in the book’s language and grows with every page it eats. Don’t want a pet? Switch it off: the app stays your tracker.',
-    'Elige un libro y usa los botones de la consola. El escenario cambia con el país del libro, la mascota agradece en el idioma de la obra y crece con cada página que come. ¿No quieres mascota? Apágala: la app sigue siendo tu tracker.');
+  add('p.body', 'Escolha um livro e use os botões do console.\nO cenário muda com o país do livro e o bichinho agradece no idioma da obra. Não quer? Desligue: o app segue sendo seu tracker.', 'Pick a book and use the console buttons.\nThe scenery changes with the book’s country and the pet says thanks in its language. Don’t want one? Switch it off: the app stays your tracker.', 'Elige un libro y usa los botones de la consola.\nEl escenario cambia con el país del libro y la mascota agradece en su idioma. ¿No la quieres? Apágala: la app sigue siendo tu tracker.');
   add('p.l1b', 'Refeições', 'Meals', 'Comidas'); add('p.l1', 'ele devora 10 páginas do livro', 'it devours 10 pages of the book', 'devora 10 páginas del libro');
   add('p.l2b', 'Medidor', 'Meter', 'Medidor'); add('p.l2', 'fome, energia, humor e saber, página a página', 'hunger, energy, mood and wisdom, page by page', 'hambre, energía, humor y saber, página a página');
   add('p.l3b', 'Luz', 'Light', 'Luz'); add('p.l3', 'apaga a tela e ele dorme', 'turns off the screen and it sleeps', 'apaga la pantalla y duerme');
