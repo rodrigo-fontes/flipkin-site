@@ -114,6 +114,7 @@
 
   add('k.book', 'LIVRO ATUAL · O CENÁRIO MUDA COM O PAÍS', 'CURRENT BOOK · THE SCENERY CHANGES WITH THE COUNTRY', 'LIBRO ACTUAL · EL ESCENARIO CAMBIA CON EL PAÍS');
   add('k.screen', 'TELA LCD · 44×24', 'LCD SCREEN · 44×24', 'PANTALLA LCD · 44×24');
+  add('k.pick', '◀ ▶ ESCOLHA UM ÍCONE', '◀ ▶ PICK AN ICON', '◀ ▶ ELIGE UN ÍCONO');
   add('k.tag', 'Bichinho de leitura', 'Reading pet', 'Mascota lectora');
   add('k.ld', 'Direcional', 'D-pad', 'Cruceta');
   add('k.lb', 'Voltar', 'Back', 'Volver');
