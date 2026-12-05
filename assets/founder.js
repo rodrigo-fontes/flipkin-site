@@ -59,7 +59,7 @@
   function sleeve(g, X, Y, W, H, name, style, num, T) {
     var R = rng(hash(name + style));
     g.save();
-    rr(g, X, Y, W, H, 22); g.fillStyle = '#14123a'; g.fill(); g.clip();
+    rr(g, X, Y, W, H, 6); g.fillStyle = '#14123a'; g.fill(); g.clip();
     var ax = X + 26, ay = Y + 130, aw = W - 52, ah = H - 330;
     g.save(); g.beginPath(); g.rect(ax, ay, aw, ah); g.clip(); ART[style](g, ax, ay, aw, ah, R); g.restore();
     g.fillStyle = '#e85a3c'; g.fillRect(X, Y, W, 104);
@@ -77,7 +77,43 @@
     g.fillStyle = '#c9c2ff'; g.fillText(T.genre[style], X + 30, by + 170);
     g.textAlign = 'right'; g.fillStyle = '#ffd23f'; g.fillText(T.limited, X + W - 30, by + 170); g.textAlign = 'left';
     g.restore();
-    rr(g, X, Y, W, H, 22); g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 4; g.stroke();
+  }
+
+
+  /* ---- a capinha como objeto de verdade: caixa de papelão impressa, com espessura, textura, luz e sombra suave ---- */
+  var NOISE = null;
+  function noise(g) {
+    if (NOISE) return NOISE;
+    var c = document.createElement('canvas'); c.width = c.height = 160; var x = c.getContext('2d'), d = x.createImageData(160, 160), R = rng(7);
+    for (var i = 0; i < d.data.length; i += 4) { var v = 110 + R() * 140 | 0; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 26 + R() * 30 | 0; }
+    x.putImageData(d, 0, 0);
+    for (var f = 0; f < 260; f++) { x.fillStyle = 'rgba(' + (R() > 0.5 ? '255,255,255' : '0,0,0') + ',' + (0.05 + R() * 0.07) + ')'; x.fillRect(R() * 160, R() * 160, 1 + R() * 9, 1); }
+    NOISE = g.createPattern(c, 'repeat'); return NOISE;
+  }
+  function boxed(g, X, Y, W, H, D, paint) {
+    var off = document.createElement('canvas'); off.width = W; off.height = H; var o = off.getContext('2d'); paint(o, 0, 0);
+    var dy = D * 0.55;
+    g.save();
+    g.shadowColor = 'rgba(8,6,28,0.55)'; g.shadowBlur = 34; g.shadowOffsetX = 18; g.shadowOffsetY = 24;
+    g.beginPath(); g.moveTo(X + 6, Y); g.lineTo(X + W, Y); g.lineTo(X + W + D, Y + dy); g.lineTo(X + W + D, Y + H + dy); g.lineTo(X + D, Y + H + dy); g.lineTo(X, Y + H); g.closePath(); g.fillStyle = '#2a2650'; g.fill();
+    g.restore();
+    // lateral: a impressão continua na dobra, mais escura
+    g.save(); g.beginPath(); g.moveTo(X + W, Y + 3); g.lineTo(X + W + D, Y + dy + 3); g.lineTo(X + W + D, Y + H + dy - 3); g.lineTo(X + W, Y + H - 3); g.closePath(); g.clip();
+    g.drawImage(off, W - 2, 0, 2, H, X + W, Y, D, H + dy); var sd = g.createLinearGradient(X + W, 0, X + W + D, 0); sd.addColorStop(0, 'rgba(0,0,0,0.42)'); sd.addColorStop(1, 'rgba(0,0,0,0.62)'); g.fillStyle = sd; g.fillRect(X + W, Y, D, H + dy);
+    g.fillStyle = noise(g); g.fillRect(X + W, Y, D, H + dy); g.restore();
+    // base: a borda do papelão
+    g.save(); g.beginPath(); g.moveTo(X + 3, Y + H); g.lineTo(X + W, Y + H); g.lineTo(X + W + D, Y + H + dy); g.lineTo(X + D + 3, Y + H + dy); g.closePath(); g.clip();
+    g.drawImage(off, 0, H - 2, W, 2, X, Y + H, W + D, dy); g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillRect(X, Y + H, W + D, dy); g.restore();
+    // frente impressa
+    g.save(); rr(g, X, Y, W, H, 6); g.clip(); g.drawImage(off, X, Y);
+    g.globalCompositeOperation = 'overlay'; g.fillStyle = noise(g); g.fillRect(X, Y, W, H); g.globalCompositeOperation = 'source-over';
+    var lg = g.createLinearGradient(X, Y, X + W, Y + H); lg.addColorStop(0, 'rgba(255,255,255,0.16)'); lg.addColorStop(0.45, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(0,0,0,0.26)'); g.fillStyle = lg; g.fillRect(X, Y, W, H);
+    g.save(); g.translate(X + W * 0.22, Y); g.transform(1, 0, -0.42, 1, 0, 0); var sp = g.createLinearGradient(0, 0, W * 0.34, 0); sp.addColorStop(0, 'rgba(255,255,255,0)'); sp.addColorStop(0.5, 'rgba(255,255,255,0.11)'); sp.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sp; g.fillRect(0, 0, W * 0.34, H); g.restore();
+    var vg = g.createRadialGradient(X + W * 0.4, Y + H * 0.35, W * 0.2, X + W * 0.5, Y + H * 0.5, H * 0.75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.22)'); g.fillStyle = vg; g.fillRect(X, Y, W, H);
+    g.restore();
+    // quinas gastas e o vinco da dobra
+    g.save(); rr(g, X + 1, Y + 1, W - 2, H - 2, 6); g.strokeStyle = 'rgba(255,255,255,0.28)'; g.lineWidth = 1.5; g.stroke();
+    g.beginPath(); g.moveTo(X + W, Y + 2); g.lineTo(X + W, Y + H - 2); g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 1.2; g.stroke(); g.restore();
   }
 
   function silverCart(g, X, Y, S, name, num, T) {
@@ -86,7 +122,7 @@
     g.save(); g.translate(X, Y);
     g.beginPath(); g.moveTo(rt, 0); g.lineTo(w - rt, 0); g.arcTo(w, 0, w, rt, rt); g.lineTo(w, h - rb); g.arcTo(w, h, w - rb, h, rb); g.lineTo(rb, h); g.arcTo(0, h, 0, h - rb, rb); g.lineTo(0, rt); g.arcTo(0, 0, rt, 0, rt); g.closePath();
     var met = g.createLinearGradient(0, 0, w, h); met.addColorStop(0, '#f4f6fb'); met.addColorStop(0.25, '#b9c0cc'); met.addColorStop(0.5, '#eef1f6'); met.addColorStop(0.75, '#9aa3b2'); met.addColorStop(1, '#dfe4ec');
-    g.fillStyle = met; g.fill(); g.strokeStyle = 'rgba(40,44,60,0.35)'; g.lineWidth = 2 * S; g.stroke();
+    g.save(); g.shadowColor = 'rgba(8,6,28,0.5)'; g.shadowBlur = 26 * S; g.shadowOffsetX = 12 * S; g.shadowOffsetY = 16 * S; g.fillStyle = met; g.fill(); g.restore(); g.fillStyle = met; g.fill(); g.strokeStyle = 'rgba(40,44,60,0.35)'; g.lineWidth = 2 * S; g.stroke();
     var rh = h * 0.24;
     for (var r = rh * 0.22; r < rh * 0.82; r += 8 * S) { g.fillStyle = 'rgba(40,44,60,0.2)'; g.fillRect(w * 0.03, r, w * 0.94, 2.2 * S); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(w * 0.03, r + 2.2 * S, w * 0.94, 1 * S); }
     g.font = (12.8 * S) + 'px ' + FONT_S; var pw = g.measureText('FLIPKIN').width + 40 * S, ph = 12.8 * S + 12 * S;
@@ -120,11 +156,11 @@
       for (var y = 0; y < H; y += 6) { g.fillStyle = 'rgba(255,255,255,0.03)'; g.fillRect(0, y, W, 2); }
       g.fillStyle = '#fff'; g.font = '64px ' + FONT_T; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText('FlipKin', W / 2, 50);
       g.font = '28px ' + FONT_C; g.fillStyle = '#e2deff'; g.fillText(T.shareLine, W / 2, 132); g.textAlign = 'left';
-      sleeve(g, 110, 200, 600, 860, name, style, num, T);
+      boxed(g, 100, 196, 590, 850, 22, function (o) { sleeve(o, 0, 0, 590, 850, name, style, num, T); });
       silverCart(g, 560, 330, 1.2, name, num, T);
       g.fillStyle = '#1d1b3a'; g.font = '26px ' + FONT_S; g.textAlign = 'center'; g.fillText(T.shareCta, W / 2, H - 70); g.textAlign = 'left';
     } else {
-      sleeve(g, 16, 16, 500, 840, name, style, num, T);
+      boxed(g, 16, 14, 486, 830, 20, function (o) { sleeve(o, 0, 0, 486, 830, name, style, num, T); });
       silverCart(g, 360, 210, 1.04, name, num, T);
     }
   }
