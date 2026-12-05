@@ -189,7 +189,7 @@
       btn.disabled = true; var label = btn.textContent; btn.textContent = t('wait.sending');
       fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/rpc/entrar_lista', {
         method: 'POST',
-        headers: { 'apikey': CFG.supabaseAnonKey, 'Authorization': 'Bearer ' + CFG.supabaseAnonKey, 'Content-Type': 'application/json' },
+        headers: Object.assign({ 'apikey': CFG.supabaseAnonKey, 'Content-Type': 'application/json' }, /^eyJ/.test(CFG.supabaseAnonKey) ? { 'Authorization': 'Bearer ' + CFG.supabaseAnonKey } : {}),
         body: JSON.stringify({ p_email: v, p_lingua: sel.value, p_ref: refIn || null })
       }).then(function (r) {
         if (!r.ok) throw new Error('http ' + r.status);
