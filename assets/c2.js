@@ -108,6 +108,7 @@
     reset: function () { seq([1047, 523], 0.1); },
     nope: function () { tone(110, 0.15, 0, 0.05); }
   };
+  window.FK_SFX = function () { SFX.evolve(); };
 
   /* ---------- sorteio de cartucho: a mesma semente sempre desenha o mesmo rótulo ---------- */
   (function () {
@@ -169,7 +170,11 @@
     es: { hoje: 'HOY', pag: 'PAG', med: ['HAMBRE', 'ENERGIA', 'HUMOR', 'SABER'], idade: 'EDAD', dias: 'DIAS', fase: 'FASE', ph: ['ORUGA', 'CAPULLO', 'POLILLA'], jogo: 'JUEGO', breve: 'PRONTO', roupas: 'ROPA', mapa: 'MAPA', aten: 'ATENCION', ok: 'TODO OK', fome: 'HAMBRE', leia: 'LEE!', ref: 'COM' }
   };
   function initial() { return { tick: 0, book: 0, sel: -1, tela: null, pag: 0, on: true, sleeping: false, feed: 0, bites: 0, bubble: '', bubbleUntil: 0, msg: '', msgUntil: 0, pages: 24, hoje: 24, phase: 0, flash: 0, fome: 2, energia: 3, humor: 2, visited: { br: 1 }, secret: 0 }; }
-  var s = initial();
+  var KEY = 'flipkin.console.v1', SAVED = ['book', 'on', 'sleeping', 'pages', 'hoje', 'phase', 'fome', 'energia', 'humor', 'visited'];
+  function load() { var st = initial(); try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o) SAVED.forEach(function (k) { if (o[k] !== undefined) st[k] = o[k]; }); if (st.book > 2 || st.book < 0) st.book = 0; } catch (e) {} return st; }
+  function save() { try { var o = {}; SAVED.forEach(function (k) { o[k] = s[k]; }); localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  var s = load(), welcomeBack = s.pages > 24;
+  window.FK_CONSOLE = { visit: function (id) { s.visited[id] = 1; save(); draw(); } };
 
   var LAG = [['...........#.#', '............#.', '..##..##..####', '.####.####.#.#', '##############', '#.#..#..#..#..'],
              ['...........#.#', '............#.', '..##..##..####', '.####.####.#.#', '##############', '.#..#..#..#..#']];
@@ -307,7 +312,7 @@
   function pickBook(i) {
     var b = BOOKS[i]; s.book = i; s.sleeping = false; s.feed = 0; s.tela = null; s.visited[b.id] = 1;
     say(b.hi, 10); s.msg = tr('k.bookmsg') + b.title[lang].toUpperCase(); s.msgUntil = s.tick + 12;
-    SFX.book(); bookButtons(); draw();
+    SFX.book(); bookButtons(); save(); draw();
   }
   function petIt() { if (!s.on || s.sleeping || s.tela !== null) return; s.humor = Math.min(4, s.humor + 1); say(BOOKS[s.book].hi); SFX.hi(); meters(); draw(); }
   var KONAMI = 'UUDDLRLRBA', kseq = '';
@@ -336,7 +341,7 @@
   root.querySelectorAll('[data-k]').forEach(function (b) {
     var map = { up: 'U', down: 'D', left: 'L', right: 'R', a: 'A', b: 'B' };
     b.addEventListener('click', function () {
-      if (b.dataset.k === 'reset') { var t = s.tick; s = initial(); s.tick = t; s.msg = 'RESET'; s.msgUntil = t + 8; SFX.reset(); bookButtons(); meters(); setSwitches(); draw(); return; }
+      if (b.dataset.k === 'reset') { var t = s.tick; s = initial(); s.tick = t; s.msg = 'RESET'; s.msgUntil = t + 8; SFX.reset(); bookButtons(); meters(); setSwitches(); save(); draw(); return; }
       press(map[b.dataset.k]);
     });
   });
@@ -349,7 +354,7 @@
     document.getElementById('k-power').setAttribute('aria-pressed', s.on ? 'true' : 'false');
     document.getElementById('k-sound').setAttribute('aria-pressed', soundOn ? 'true' : 'false');
   }
-  document.getElementById('k-power').addEventListener('click', function () { s.on = !s.on; s.feed = 0; s.bubble = ''; s.tela = null; (s.on ? SFX.on : SFX.off)(); setSwitches(); draw(); });
+  document.getElementById('k-power').addEventListener('click', function () { s.on = !s.on; s.feed = 0; s.bubble = ''; s.tela = null; (s.on ? SFX.on : SFX.off)(); setSwitches(); save(); draw(); });
   document.getElementById('k-sound').addEventListener('click', function () { soundOn = !soundOn; setSwitches(); if (soundOn) SFX.click(); });
 
   var visible = true;
@@ -357,6 +362,8 @@
   setInterval(function () {
     if (!visible || document.hidden) return;
     s.tick++;
+    if (welcomeBack && s.tick === 3) { welcomeBack = false; s.msg = tr('k.back'); s.msgUntil = s.tick + 14; say(BOOKS[s.book].hi, 10); }
+    if (s.tick % 40 === 0) save();
     if (s.secret > 0) s.secret--;
     if (s.on) {
       if (s.feed > 0) {
@@ -367,7 +374,7 @@
           var ph = Math.min(2, Math.floor(s.pages / 40));
           if (ph > s.phase) { s.phase = ph; s.flash = 8; s.msg = tr(ph === 1 ? 'k.ev1' : 'k.ev2'); s.msgUntil = s.tick + 16; SFX.evolve(); }
           else { s.msg = '+10 ' + tr('k.pg'); s.msgUntil = s.tick + 8; SFX.thanks(); }
-          say(BOOKS[s.book].thanks, 10); meters();
+          say(BOOKS[s.book].thanks, 10); meters(); save();
         }
       }
       if (s.flash > 0) s.flash--;

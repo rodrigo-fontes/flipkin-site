@@ -166,8 +166,10 @@
     var pos = meu.posicao ? t('ref.pos').replace('{n}', meu.posicao) + ' ' : '';
     document.getElementById('refcount').textContent = pos + (n ? t(n === 1 ? 'ref.one' : 'ref.many').replace('{n}', n) : '');
     var sh = document.getElementById('refshare'); sh.hidden = !navigator.share;
+    try { window.dispatchEvent(new CustomEvent('fk:joined', { detail: { posicao: meu.posicao || 0, link: link } })); } catch (e) {}
   }
   window.__fkRef = showRef;
+  window.__fkT = t;
 
   var form = document.getElementById('waitlist');
   if (form) {
