@@ -1,14 +1,14 @@
 /* Textos da landing nas três línguas. Chave → { pt, en, es }. */
 window.FK_I18N = {
   'meta.title': {
-    pt: 'FlipKin · sistema portátil de leitura',
-    en: 'FlipKin · portable reading system',
-    es: 'FlipKin · sistema portátil de lectura'
+    pt: 'FlipKin · o app que te incentiva a ler mais',
+    en: 'FlipKin · the app that gets you reading more',
+    es: 'FlipKin · la app que te anima a leer más'
   },
   'meta.desc': {
-    pt: 'Um console de leitura retrô onde os livros que você lê alimentam bichinhos de pontos. Entre na lista de espera.',
-    en: 'A retro reading console where the books you read feed little pixel pets. Join the waitlist.',
-    es: 'Una consola de lectura retro donde los libros que lees alimentan mascotas de píxeles. Únete a la lista de espera.'
+    pt: 'O app que te incentiva a ler mais e se divertir enquanto lê. Entre na lista e ganhe um cartucho prateado de fundador com o seu nome.',
+    en: 'The app that gets you reading more, and having fun while you read. Join the list and get a silver founder cartridge with your name.',
+    es: 'La app que te anima a leer más y a divertirte mientras lees. Únete a la lista y recibe un cartucho plateado de fundador con tu nombre.'
   },
   'skip': { pt: 'Pular para o conteúdo', en: 'Skip to content', es: 'Saltar al contenido' },
   'nav.lang': { pt: 'Língua', en: 'Language', es: 'Idioma' },
@@ -374,7 +374,7 @@ window.FK_I18N = {
 
   /* Política de privacidade */
   'priv.title': { pt: 'Política de privacidade', en: 'Privacy policy', es: 'Política de privacidad' },
-  'priv.updated': { pt: 'Atualizada em 4 de dezembro de 2026.', en: 'Updated December 4, 2026.', es: 'Actualizada el 4 de diciembre de 2026.' },
+  'priv.updated': { pt: 'Atualizada em 5 de dezembro de 2026.', en: 'Updated December 5, 2026.', es: 'Actualizada el 5 de diciembre de 2026.' },
   'priv.who.t': { pt: 'Quem cuida dos seus dados', en: 'Who handles your data', es: 'Quién cuida tus datos' },
   'priv.who.d': {
     pt: 'O FlipKin é um projeto de __CONTROLADOR__, responsável (controlador) pelos dados da lista de espera, nos termos da Lei Geral de Proteção de Dados (Lei 13.709/2018).',
@@ -383,9 +383,9 @@ window.FK_I18N = {
   },
   'priv.what.t': { pt: 'O que coletamos', en: 'What we collect', es: 'Qué recopilamos' },
   'priv.what.d': {
-    pt: "O e-mail que você digita, a língua que você escolhe, a data do cadastro, o seu código de convite e, se você chegou pelo link de alguém, o código dessa pessoa. Não usamos cookies de rastreamento nem ferramentas de análise nesta página.",
-    en: "The email you type, the language you choose, the sign-up date, your invite code and, if you came through someone’s link, that person’s code. This page uses no tracking cookies or analytics tools.",
-    es: "El correo que escribes, el idioma que eliges, la fecha de registro, tu código de invitación y, si llegaste por el enlace de alguien, el código de esa persona. Esta página no usa cookies de rastreo ni herramientas de análisis."
+    pt: "O e-mail que você digita, a língua que você escolhe, a data do cadastro, o seu código de convite e, se você chegou pelo link de alguém, o código dessa pessoa. Para saber quantas pessoas visitam a página, usamos o Cloudflare Web Analytics, que conta visitas sem cookies e sem identificar você. O nome que você digita no cartucho, a estante e o progresso do console ficam só no seu navegador: não são enviados a nós.",
+    en: "The email you type, the language you choose, the sign-up date, your invite code and, if you came through someone’s link, that person’s code. To know how many people visit, we use Cloudflare Web Analytics, which counts visits without cookies and without identifying you. The name you type on the cartridge, the shelf and the console progress stay in your browser only: they are not sent to us.",
+    es: "El correo que escribes, el idioma que eliges, la fecha de registro, tu código de invitación y, si llegaste por el enlace de alguien, el código de esa persona. Para saber cuántas personas visitan la página, usamos Cloudflare Web Analytics, que cuenta visitas sin cookies y sin identificarte. El nombre que escribes en el cartucho, la estante y el progreso de la consola se quedan solo en tu navegador: no se nos envían."
   },
   'priv.why.t': { pt: 'Para que usamos', en: 'Why we use it', es: 'Para qué lo usamos' },
   'priv.why.d': {
@@ -395,9 +395,9 @@ window.FK_I18N = {
   },
   'priv.where.t': { pt: 'Onde ficam', en: 'Where it is stored', es: 'Dónde se guardan' },
   'priv.where.d': {
-    pt: 'Num banco de dados do FlipKin hospedado no Supabase, com acesso restrito. A página em si é servida pelo GitHub Pages. Esses serviços podem processar dados fora do Brasil, com as salvaguardas previstas na LGPD.',
-    en: 'In a FlipKin database hosted on Supabase, with restricted access. The page itself is served by GitHub Pages. These services may process data outside Brazil, with the safeguards required by the LGPD.',
-    es: 'En una base de datos de FlipKin alojada en Supabase, con acceso restringido. La página en sí la sirve GitHub Pages. Estos servicios pueden procesar datos fuera de Brasil, con las salvaguardas previstas en la LGPD.'
+    pt: 'Num banco de dados do FlipKin hospedado no Supabase, com acesso restrito. A página em si é servida pelo GitHub Pages, e o domínio e a contagem de visitas ficam na Cloudflare. Esses serviços podem processar dados fora do Brasil, com as salvaguardas previstas na LGPD.',
+    en: 'In a FlipKin database hosted on Supabase, with restricted access. The page itself is served by GitHub Pages, and the domain and visit counts are handled by Cloudflare. These services may process data outside Brazil, with the safeguards required by the LGPD.',
+    es: 'En una base de datos de FlipKin alojada en Supabase, con acceso restringido. La página en sí la sirve GitHub Pages, y el dominio y el conteo de visitas están en Cloudflare. Estos servicios pueden procesar datos fuera de Brasil, con las salvaguardas previstas en la LGPD.'
   },
   'priv.keep.t': { pt: 'Por quanto tempo', en: 'How long we keep it', es: 'Por cuánto tiempo' },
   'priv.keep.d': {

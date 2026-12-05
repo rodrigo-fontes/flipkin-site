@@ -225,4 +225,14 @@
 
   window.__fkApply = function () { applyLang(lang); };
   applyLang(lang);
+
+  /* Contador de visitas sem cookies (Cloudflare Web Analytics). Só liga se o Secret CF_BEACON existir. */
+  (function () {
+    var tk = (window.FK_CONFIG || {}).cfBeacon;
+    if (!tk || /^__/.test(tk)) return;
+    var sc = document.createElement('script');
+    sc.defer = true; sc.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    sc.setAttribute('data-cf-beacon', JSON.stringify({ token: tk, spa: false }));
+    document.head.appendChild(sc);
+  })();
 })();

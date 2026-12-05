@@ -33,13 +33,14 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
           CONTROLADOR: ${{ secrets.CONTROLADOR }}
+          CF_BEACON: ${{ secrets.CF_BEACON }}
         run: |
           python3 - <<'PY'
           import os
           p = '_site/assets/config.js'
           s = open(p, encoding='utf-8').read()
           def js(v): return v.replace('\\', '\\\\').replace("'", "\\'").replace('\n', ' ')
-          for key in ('SUPABASE_URL', 'SUPABASE_ANON_KEY', 'CONTROLADOR'):
+          for key in ('SUPABASE_URL', 'SUPABASE_ANON_KEY', 'CONTROLADOR', 'CF_BEACON'):
               v = os.environ.get(key, '').strip()
               if v:
                   s = s.replace('__%s__' % key, js(v))

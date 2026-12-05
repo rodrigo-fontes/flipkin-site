@@ -72,7 +72,9 @@
     var grad = g.createLinearGradient(0, by + 40, 0, by + 40 + sz); grad.addColorStop(0, '#ffffff'); grad.addColorStop(0.48, '#e9e6ff'); grad.addColorStop(0.5, '#8f82ff'); grad.addColorStop(0.75, '#c9c2ff'); grad.addColorStop(1, '#ffffff');
     g.save(); g.translate(X + 30, by + 30); g.transform(1, 0, -0.2, 1, 0, 0); g.font = sz + 'px ' + FONT_T; g.textBaseline = 'top';
     g.fillStyle = '#e85a3c'; g.fillText(label, 8 + 10, 8); g.fillStyle = '#2e2b6e'; g.fillText(label, 5 + 10, 5); g.fillStyle = grad; g.fillText(label, 10, 0); g.restore();
-    g.fillStyle = '#c9c2ff'; g.font = '20px ' + FONT_S; g.textBaseline = 'alphabetic'; g.fillText(T.genre[style], X + 30, by + 170);
+    var fs = 20; g.textBaseline = 'alphabetic';
+    do { g.font = fs + 'px ' + FONT_S; fs -= 1; } while (g.measureText(T.genre[style]).width + g.measureText(T.limited).width + 30 > W - 60 && fs > 10);
+    g.fillStyle = '#c9c2ff'; g.fillText(T.genre[style], X + 30, by + 170);
     g.textAlign = 'right'; g.fillStyle = '#ffd23f'; g.fillText(T.limited, X + W - 30, by + 170); g.textAlign = 'left';
     g.restore();
     rr(g, X, Y, W, H, 22); g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 4; g.stroke();
