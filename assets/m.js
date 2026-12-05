@@ -1,4 +1,4 @@
-/* FlipKin · celular: botão fixo da lista e blocos recolhidos (só abaixo de 700 px) */
+/* FlipKin · botão fixo da lista (celular) e blocos recolhidos (celular e computador) */
 (function () {
   'use strict';
   var mq = window.matchMedia ? matchMedia('(max-width:700px)') : { matches: false };
@@ -6,8 +6,8 @@
   var bar = document.getElementById('mcta'), opened = { play: false, faq: false };
 
   function fold() {
-    if (play) play.classList.toggle('m-fold', mq.matches && !opened.play);
-    if (faq) faq.classList.toggle('m-fold', mq.matches && !opened.faq);
+    if (play) play.classList.toggle('m-fold', !opened.play);
+    if (faq) faq.classList.toggle('m-fold', !opened.faq);
   }
   fold();
   if (mq.addEventListener) mq.addEventListener('change', fold);
@@ -16,6 +16,10 @@
   if (bp) bp.addEventListener('click', function () {
     opened.play = true; fold(); bp.setAttribute('aria-expanded', 'true');
     var c = document.getElementById('console'); if (c && c.scrollIntoView) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  /* qualquer link para o console abre o bloco antes de rolar */
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="#jogar"]'), function (a) {
+    a.addEventListener('click', function () { opened.play = true; fold(); if (bp) bp.setAttribute('aria-expanded', 'true'); });
   });
   if (bf) bf.addEventListener('click', function () { opened.faq = true; fold(); bf.setAttribute('aria-expanded', 'true'); });
 

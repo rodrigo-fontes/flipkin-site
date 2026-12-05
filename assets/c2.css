@@ -472,3 +472,17 @@ footer{padding:40px 0 56px;border-top:2px solid rgba(29,27,58,.25)}
  .mcta .btn{width:100%;justify-content:center}
  footer{padding-bottom:96px}
 }
+
+/* computador: mesma calma do celular (menos itens, blocos recolhidos, menu curto) */
+@media (min-width:701px){
+ .fstrip{display:none}
+ .nav a[href="#estante"],.nav a[href="#telas"]{display:none}
+ #roteiro .phone.mk{display:none}#roteiro .r-row{grid-template-columns:1fr}
+ .st-chips{display:none}.st-list li:nth-child(n+3){display:none}
+ .fchips li:nth-child(n+7){display:none}
+ .m-open{display:flex;width:100%;max-width:360px;justify-content:center;margin-top:20px}
+ #jogar:not(.m-fold) #m-play,.faq:not(.m-fold) #m-faq{display:none}
+ #jogar.m-fold .console-wrap,#jogar.m-fold .plist,#jogar.m-fold .khint,#jogar.m-fold .meters{display:none}
+ #jogar.m-fold .play{grid-template-columns:minmax(0,1fr);justify-items:start}
+ .faq.m-fold details:nth-of-type(n+4){display:none}
+}
