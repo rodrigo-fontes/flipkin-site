@@ -3,8 +3,8 @@
   var T = window.FK_I18N = window.FK_I18N || {};
   var add = function (k, pt, en, es) { T[k] = { pt: pt, en: en, es: es }; };
 
-  add('h.title', 'O app que te incentiva a ler mais e se divertir enquanto lê.', 'The app that gets you reading more, and having fun while you read.', 'La app que te anima a leer más y a divertirte mientras lees.');
-  add('h.cta', 'QUERO MEU CARTUCHO PRATEADO', 'GET MY SILVER CARTRIDGE', 'QUIERO MI CARTUCHO PLATEADO');
+  add('h.title', 'Leia mais.\nDivirta-se enquanto lê.', 'Read more.\nHave fun while you do.', 'Lee más.\nDiviértete mientras lees.');
+  add('h.cta', 'ENTRAR NA LISTA', 'JOIN THE LIST', 'ENTRAR EN LA LISTA');
   add('h.founder', 'Quem entra agora ganha um cartucho prateado com o próprio nome.', 'Join now and get a silver cartridge with your own name on it.', 'Quien entra ahora recibe un cartucho plateado con su propio nombre.');
 
   add('nav.shelf', 'ESTANTE', 'SHELF', 'ESTANTE');
@@ -14,7 +14,7 @@
   /* estante interativa */
   add('e.kicker', 'EXPERIMENTE · ESTANTE', 'TRY IT · SHELF', 'PRUÉBALO · ESTANTE');
   add('e.title', 'Marque o que já leu e veja o mundo acender', 'Mark what you’ve read and watch the world light up', 'Marca lo que ya leíste y mira cómo se enciende el mundo');
-  add('e.body', 'Três clássicos em domínio público, de três países. Cada livro lido acende o país no mapa-múndi, soma páginas e libera conquistas, como no app.', 'Three public-domain classics from three countries. Each book you finish lights up its country on the world map, adds pages and unlocks achievements, just like in the app.', 'Tres clásicos de dominio público, de tres países. Cada libro leído enciende su país en el mapamundi, suma páginas y desbloquea logros, como en la app.');
+  add('e.body', 'Três clássicos de três países. Cada livro lido acende o país no mapa-múndi, soma páginas e libera conquistas, como no app.', 'Three classics from three countries. Each book you finish lights up its country on the world map, adds pages and unlocks achievements, just like in the app.', 'Tres clásicos de tres países. Cada libro leído enciende su país en el mapamundi, suma páginas y desbloquea logros, como en la app.');
   add('e.mark', 'JÁ LI', 'I’VE READ IT', 'YA LO LEÍ');
   add('e.done', '✓ LIDO', '✓ READ', '✓ LEÍDO');
   add('e.books', 'LIVROS', 'BOOKS', 'LIBROS');
@@ -22,7 +22,7 @@
   add('e.countries', 'PAÍSES', 'COUNTRIES', 'PAÍSES');
   add('e.reset', 'Recomeçar', 'Start over', 'Empezar de nuevo');
   add('e.map', 'Mapa-múndi com os países dos livros lidos acesos', 'World map with the countries of the books you read lit up', 'Mapamundi con los países de los libros leídos encendidos');
-  add('e.cover', 'Capas reais, em domínio público (Wikimedia Commons): 1ª edição de Dom Casmurro (Garnier); revista Hototogisu de abril de 1906, onde Botchan saiu pela primeira vez; e a edição Hetzel de 1871, de Jules Verne.', 'Real covers, public domain (Wikimedia Commons): Dom Casmurro’s first edition (Garnier); the April 1906 issue of Hototogisu magazine, where Botchan first appeared; and Hetzel’s 1871 edition of Jules Verne.', 'Portadas reales, de dominio público (Wikimedia Commons): 1.ª edición de Dom Casmurro (Garnier); la revista Hototogisu de abril de 1906, donde Botchan salió por primera vez; y la edición Hetzel de 1871, de Jules Verne.');
+  add('e.cover', 'Capas em domínio público (Wikimedia Commons): 1ª edição de Dom Casmurro (Garnier); revista Hototogisu, abril de 1906, onde Botchan saiu; edição Hetzel de 1871, de Jules Verne.', 'Public-domain covers (Wikimedia Commons): first edition of Dom Casmurro (Garnier); Hototogisu magazine, April 1906, where Botchan first appeared; Hetzel’s 1871 edition of Jules Verne.', 'Portadas en dominio público (Wikimedia Commons): 1.ª edición de Dom Casmurro (Garnier); revista Hototogisu, abril de 1906, donde salió Botchan; edición Hetzel de 1871, de Jules Verne.');
   add('e.ach', 'CONQUISTA', 'ACHIEVEMENT', 'LOGRO');
   add('e.a1t', 'Primeira página virada', 'First page turned', 'Primera página pasada');
   add('e.a1d', 'Um país aceso no seu mapa.', 'One country lit on your map.', 'Un país encendido en tu mapa.');
@@ -42,12 +42,12 @@
   /* por dentro (telas + bot) */
   add('s.kicker', 'POR DENTRO DO APP E DO BOT', 'INSIDE THE APP AND THE BOT', 'DENTRO DE LA APP Y DEL BOT');
   add('s.title', 'No app ou numa mensagem no Telegram', 'In the app, or in a Telegram message', 'En la app o en un mensaje de Telegram');
-  add('s.body', '“Li metade de Botchan ontem” já basta: o bot entende frases, fotos de trechos e áudios. O app mostra estante, roteiro, mapa, mural e conquistas.', '“Read half of Botchan yesterday” is enough: the bot understands sentences, photos of passages and voice notes. The app shows your shelf, path, map, quote wall and achievements.', '“Ayer leí la mitad de Botchan” basta: el bot entiende frases, fotos de fragmentos y audios. La app muestra estante, ruta, mapa, mural y logros.');
+  add('s.body', '“Li metade de Botchan ontem” já basta: o bot entende frases, fotos de trechos e áudios.', '“Read half of Botchan yesterday” is enough: the bot understands sentences, photos of passages and voice notes.', '“Ayer leí la mitad de Botchan” basta: el bot entiende frases, fotos de fragmentos y audios.');
 
   /* fundador */
   add('fd.kicker', 'SÓ PARA QUEM ENTRA AGORA', 'ONLY FOR EARLY JOINERS', 'SOLO PARA QUIEN ENTRA AHORA');
   add('fd.title', 'Seu cartucho prateado de fundador', 'Your silver founder cartridge', 'Tu cartucho plateado de fundador');
-  add('fd.body', 'Quem entra na lista agora começa no app com um cartucho prateado com o seu nome e uma capinha exclusiva, desenhada pelo próprio app com artes no espírito dos jogos dos anos 80 e 90. Monte a sua aqui.', 'Join the list now and you start in the app with a silver cartridge bearing your name, plus an exclusive sleeve drawn by the app itself, with art in the spirit of 80s and 90s games. Build yours here.', 'Quien entra ahora en la lista empieza en la app con un cartucho plateado con su nombre y una funda exclusiva, dibujada por la propia app con arte al estilo de los juegos de los 80 y 90. Arma la tuya aquí.');
+  add('fd.body', 'Quem entra agora começa com um cartucho prateado com o seu nome e uma capinha exclusiva, no estilo dos jogos dos anos 80 e 90. Monte a sua aqui.', 'Join now and start with a silver cartridge with your name and an exclusive sleeve in 80s and 90s game style. Build yours here.', 'Quien entra ahora empieza con un cartucho plateado con su nombre y una funda exclusiva, al estilo de los juegos de los 80 y 90. Arma la tuya aquí.');
   add('fd.name', 'Nome no cartucho', 'Name on the cartridge', 'Nombre en el cartucho');
   add('fd.ph', 'Seu nome ou apelido', 'Your name or nickname', 'Tu nombre o apodo');
   add('fd.private', 'O nome fica só neste aparelho: não é enviado nem guardado por nós.', 'The name stays on this device only: we don’t send or store it.', 'El nombre se queda solo en este dispositivo: no lo enviamos ni lo guardamos.');
@@ -94,12 +94,12 @@
   var T = window.FK_I18N, add = function (k, pt, en, es) { T[k] = { pt: pt, en: en, es: es }; };
   add('h.kicker', 'APP DE LEITURA E ESTUDO · iOS · ANDROID · WEB', 'READING & STUDY APP · iOS · ANDROID · WEB', 'APP DE LECTURA Y ESTUDIO · iOS · ANDROID · WEB');
   add('h.studyb', 'Também para estudar:', 'Made for studying too:', 'También para estudiar:');
-  add('h.study', 'roteiros com os livros técnicos da faculdade, do concurso ou da certificação.', 'paths with the textbooks for your degree, exam or certification.', 'rutas con los libros técnicos de la facultad, la oposición o la certificación.');
+  add('h.study', 'roteiros para faculdade, concurso ou certificação.', 'paths for your degree, exam or certification.', 'rutas para la facultad, la oposición o la certificación.');
   add('k.carttit', 'Clássicos pelo mundo', 'Classics around the world', 'Clásicos por el mundo');
   add('nav.study', 'ESTUDO', 'STUDY', 'ESTUDIO');
   add('st.kicker', 'NÃO É SÓ FICÇÃO', 'NOT JUST FICTION', 'NO SOLO FICCIÓN');
   add('st.title', 'Roteiros de estudo, com prazo de prova', 'Study paths, with an exam date', 'Rutas de estudio, con fecha de examen');
-  add('st.body', 'Monte um roteiro com os livros técnicos de uma matéria, coloque a data da prova e divida em unidades. O FlipKin calcula quantas páginas por dia você precisa, avisa quando atrasar e guarda seus trechos marcados para a revisão.', 'Build a path with the textbooks for a course, set the exam date and split it into units. FlipKin works out how many pages a day you need, tells you when you fall behind and keeps your highlights for review.', 'Arma una ruta con los libros técnicos de una materia, pon la fecha del examen y divídela en unidades. FlipKin calcula cuántas páginas por día necesitas, avisa cuando te atrasas y guarda tus fragmentos marcados para repasar.');
+  add('st.body', 'Monte um roteiro com os livros da matéria e a data da prova. O FlipKin calcula o ritmo e avisa quando você atrasar.', 'Build a path with the books for a course and the exam date. FlipKin works out your pace and warns you when you fall behind.', 'Arma una ruta con los libros de la materia y la fecha del examen. FlipKin calcula tu ritmo y avisa cuando te atrasas.');
   add('st.c1', 'FACULDADE', 'UNIVERSITY', 'FACULTAD');
   add('st.c2', 'CONCURSO', 'CIVIL SERVICE EXAM', 'OPOSICIONES');
   add('st.c3', 'CERTIFICAÇÃO', 'CERTIFICATION', 'CERTIFICACIÓN');
