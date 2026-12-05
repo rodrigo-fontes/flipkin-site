@@ -361,6 +361,11 @@ window.FK_I18N = {
 
   'foot.contact': { pt: 'Contato', en: 'Contact', es: 'Contacto' },
   'foot.privacy': { pt: 'Privacidade', en: 'Privacy', es: 'Privacidad' },
+  'foot.licenses': { pt: 'Licenças', en: 'Licenses', es: 'Licencias' },
+  'lic.title': { pt: 'Licenças das fontes', en: 'Font licenses', es: 'Licencias de las fuentes' },
+  'lic.intro': { pt: 'O site usa cinco famílias de fonte, todas publicadas sob a SIL Open Font License 1.1, que permite o uso comercial. Abaixo estão os avisos de direito autoral de cada uma e o texto da licença, como ela pede.', en: 'The site uses five font families, all published under the SIL Open Font License 1.1, which allows commercial use. Below are each family\'s copyright notice and the license text, as the license requires.', es: 'El sitio usa cinco familias de fuentes, todas publicadas bajo la SIL Open Font License 1.1, que permite el uso comercial. Abajo están el aviso de derechos de autor de cada una y el texto de la licencia, como esta exige.' },
+  'lic.notices': { pt: 'Avisos de direito autoral', en: 'Copyright notices', es: 'Avisos de derechos de autor' },
+  'lic.text': { pt: 'Texto da licença (em inglês, a versão oficial)', en: 'License text', es: 'Texto de la licencia (en inglés, la versión oficial)' },
   'foot.made': {
     pt: 'Feito com carinho para quem quer ler um pouco todo dia.',
     en: 'Made with care for anyone who wants to read a little every day.',
