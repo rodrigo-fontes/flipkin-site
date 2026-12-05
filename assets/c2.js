@@ -345,7 +345,7 @@
         ping(t, 4300, 0.018, forte ? 0.05 : 0.035); toc(t, 420, 300, 0.012, forte ? 0.06 : 0.04);
       };
       if (sai) { clique(0, false); clique(0.055, true); ruido(0.08, 0.14, 1200, 1.4, 0.1, 2600); }
-      else { ruido(0, 0.12, 2600, 1.4, 0.1, 1200); clique(0.13, true); clique(0.165, false); }
+      else { ruido(0, 0.12, 2600, 1.4, 0.1, 1200); toc(0.125, 170, 80, 0.07, 0.16); clique(0.13, true); clique(0.165, false); toc(0.17, 260, 140, 0.03, 0.06); }  // o "toc" grave da fita assentando no fundo e o clique da trava, como nos consoles de cartucho
     } catch (e) { /* sem som */ }
   }
   function virarConsole() {

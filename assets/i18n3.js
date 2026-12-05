@@ -95,6 +95,7 @@
   add('h.kicker', 'APP DE LEITURA E ESTUDO · iOS · ANDROID · WEB', 'READING & STUDY APP · iOS · ANDROID · WEB', 'APP DE LECTURA Y ESTUDIO · iOS · ANDROID · WEB');
   add('h.studyb', 'Também para estudar:', 'Made for studying too:', 'También para estudiar:');
   add('h.study', 'roteiros com os livros técnicos da faculdade, do concurso ou da certificação.', 'paths with the textbooks for your degree, exam or certification.', 'rutas con los libros técnicos de la facultad, la oposición o la certificación.');
+  add('k.carttit', 'Clássicos pelo mundo', 'Classics around the world', 'Clásicos por el mundo');
   add('nav.study', 'ESTUDO', 'STUDY', 'ESTUDIO');
   add('st.kicker', 'NÃO É SÓ FICÇÃO', 'NOT JUST FICTION', 'NO SOLO FICCIÓN');
   add('st.title', 'Roteiros de estudo, com prazo de prova', 'Study paths, with an exam date', 'Rutas de estudio, con fecha de examen');
