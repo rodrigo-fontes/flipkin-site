@@ -113,7 +113,7 @@
   add('p.l5b', 'MIC', 'MIC', 'MIC'); add('p.l5', 'conversa por voz, só no app', 'voice chat, in the app only', 'conversación por voz, solo en la app');
 
   add('k.book', 'LIVRO ATUAL · O CENÁRIO MUDA COM O PAÍS', 'CURRENT BOOK · THE SCENERY CHANGES WITH THE COUNTRY', 'LIBRO ACTUAL · EL ESCENARIO CAMBIA CON EL PAÍS');
-  add('k.screen', 'TELA DE PONTOS · 44×32', 'DOT SCREEN · 44×32', 'PANTALLA DE PUNTOS · 44×32');
+  add('k.screen', 'TELA LCD · 44×24', 'LCD SCREEN · 44×24', 'PANTALLA LCD · 44×24');
   add('k.cart', 'Cartucho: toque para tirar; toque de novo para encaixar e desvirar o console', 'Cartridge: tap to pull it out; tap again to slot it in and turn the console back', 'Cartucho: toca para sacarlo; toca otra vez para encajarlo y girar la consola');
   add('k.cartdica', 'TOQUE DE NOVO PARA ENCAIXAR', 'TAP AGAIN TO SLOT IT IN', 'TOCA OTRA VEZ PARA ENCAJAR');
   add('k.placa', 'Feito para ler · 1 jogador', 'Made for reading · 1 player', 'Hecho para leer · 1 jugador');
