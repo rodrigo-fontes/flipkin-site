@@ -389,9 +389,9 @@
     else if (k === 'L') { s.sel = s.sel < 0 ? 3 : s.sel - s.sel % 4 + (s.sel % 4 + 3) % 4; SFX.move(); }
     else if (k === 'U' || k === 'D') { s.sel = s.sel < 0 ? (k === 'U' ? 0 : 4) : (s.sel + 4) % 8; SFX.move(); }
     else if (k === 'B') { s.sel = -1; s.bubble = ''; SFX.click(); }
-    else if (k === 'A' && s.sel < 0) { SFX.nope(); s.msg = tr('k.pick'); s.msgUntil = s.tick + 8; }
+    else if (k === 'A' && s.sel < 0) { SFX.click(); }
     else if (k === 'A') {
-      if (s.sel === 0) { if (s.sleeping) { say('Zzz…'); SFX.nope(); } else if (s.feed === 0) { s.feed = 9; s.bites = 0; s.bubble = ''; SFX.click(); } else SFX.nope(); }
+      if (s.sel === 0) { if (s.sleeping) { say('Zzz…'); SFX.nope(); } else if (s.feed === 0) { s.feed = 9; s.bites = 0; s.bubble = ''; SFX.click(); } else SFX.click(); }
       else if (s.sel === 2) { s.sleeping = !s.sleeping; s.feed = 0; say(s.sleeping ? b.night : b.day); (s.sleeping ? SFX.sleep : SFX.hi)(); }
       else { s.tela = s.sel; s.pag = 0; SFX.click(); }
     }
