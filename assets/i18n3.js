@@ -132,4 +132,6 @@
   add('st.revb', '23 trechos', '23 highlights', '23 fragmentos'); add('st.rev', 'marcados para a revisão', 'saved for review', 'guardados para repasar');
   add('faq.q6', 'Serve para livros técnicos e de faculdade?', 'Does it work for textbooks and coursework?', '¿Sirve para libros técnicos y de la facultad?');
   add('faq.a6', 'Sim. Um roteiro pode ser de estudo: os livros de uma matéria, de um concurso ou de uma certificação, com a data da prova como prazo e o ritmo calculado até lá. Os trechos que você marcar ficam no mural para revisar.', 'Yes. A path can be for studying: the books for a course, an exam or a certification, with the exam date as the deadline and the pace worked out up to it. The passages you mark stay on the board for review.', 'Sí. Una ruta puede ser de estudio: los libros de una materia, unas oposiciones o una certificación, con la fecha del examen como plazo y el ritmo calculado hasta entonces. Los fragmentos que marques quedan en el mural para repasar.');
+  add('m.play', 'EXPERIMENTE O CONSOLE', 'TRY THE CONSOLE', 'PRUEBA LA CONSOLA');
+  add('m.more', 'VER TODAS AS PERGUNTAS', 'SEE ALL QUESTIONS', 'VER TODAS LAS PREGUNTAS');
 })();

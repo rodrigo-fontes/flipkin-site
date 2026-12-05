@@ -453,3 +453,22 @@ footer{padding:40px 0 56px;border-top:2px solid rgba(29,27,58,.25)}
 @media (max-width:700px){.st-list{grid-template-columns:1fr}.sstrip{font-size:14px}}
 .gb.verso.plano .costas .miolo{box-shadow:10px 12px 0 rgba(20,18,46,.35),inset 8px -10px 0 rgba(60,55,45,.12),inset -8px 8px 0 rgba(255,255,255,.4)}
 .gb .costas .suporte span{font-size:calc(var(--u,4px) * 1.6)}
+
+/* celular: página mais curta (botão fixo, topo enxuto, blocos recolhidos) */
+.m-open,.mcta{display:none}
+@media (max-width:700px){
+ .hero-ph,.fstrip,.hero .sun,.hero .grid{display:none}
+ .hero{padding:24px 0 48px}
+ #roteiro .phone.mk{display:none}
+ .st-chips,.st-card{display:none}.st-list li:nth-child(n+3){display:none}
+ .fchips li:nth-child(n+7){display:none}
+ .lead{margin-bottom:26px}
+ .m-open{display:flex;width:100%;justify-content:center;margin-top:18px}
+ #jogar:not(.m-fold) #m-play,.faq:not(.m-fold) #m-faq{display:none}
+ #jogar.m-fold .console-wrap,#jogar.m-fold .plist,#jogar.m-fold .khint,#jogar.m-fold .meters{display:none}
+ .faq.m-fold details:nth-of-type(n+4){display:none}
+ .mcta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:rgba(20,18,58,.95);border-top:1px solid #3a3680;visibility:hidden;opacity:0;transform:translateY(100%);transition:transform .25s,opacity .25s,visibility .25s}
+ .mcta.on{visibility:visible;opacity:1;transform:none}
+ .mcta .btn{width:100%;justify-content:center}
+ footer{padding-bottom:96px}
+}
