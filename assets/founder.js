@@ -1,4 +1,4 @@
-/* FlipKin · cartucho prateado de fundador e capinha gerada (estojo nas proporções 105 × 170 × 11 mm, cantos arredondados) (desenho em canvas, também usado para compartilhar). */
+/* FlipKin · cartucho prateado de fundador e capinha gerada (desenho em canvas, também usado para compartilhar). */
 (function () {
   'use strict';
   var FONT_T = "'Russo One', system-ui, sans-serif", FONT_P = "'Press Start 2P', monospace", FONT_S = "Silkscreen, monospace", FONT_C = "Inter, system-ui, sans-serif";
@@ -135,25 +135,7 @@
     o.fillText('FK', D / 2, H - 103); o.fillText(num ? String(num).padStart(4, '0') : '????', D / 2, H - 80);
     sprite(o, ['..#..', '.###.', '#####', '.###.', '..#..'], D / 2 - 10, H - 46, 4, '#ffd23f');
   }
-
-  function caseInsert(o, W, H, name, style, num, T) {
-    // estojo plástico (o encarte fica dentro, com borda do estojo em volta)
-    o.fillStyle = '#e9e9ee'; o.fillRect(0, 0, W, H);
-    var m = 9; sleeve(o, m, m, W - 2 * m, H - 2 * m, name, style, num, T);
-  }
-  function thinSpine(o, D, H, name, style, num, T) {
-    o.fillStyle = '#e9e9ee'; o.fillRect(0, 0, D, H);
-    o.fillStyle = '#14123a'; o.fillRect(4, 9, D - 8, H - 18);
-    o.fillStyle = '#e85a3c'; o.fillRect(4, 9, D - 8, 92);
-    o.save(); o.translate(D / 2, 55); o.rotate(-Math.PI / 2); o.fillStyle = '#fdfaf0'; o.font = '17px ' + FONT_S; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillText('FLIPKIN', 0, 0); o.restore();
-    var label = (name ? name.toUpperCase() : T.you);
-    o.save(); o.translate(D / 2 + 1, H * 0.46); o.rotate(-Math.PI / 2);
-    var sz = fitText(o, label, '{s}px ' + FONT_T, H * 0.5, 30); o.font = sz + 'px ' + FONT_T; o.textAlign = 'center'; o.textBaseline = 'middle';
-    o.fillStyle = '#e85a3c'; o.fillText(label, 2, 2); o.fillStyle = '#fff'; o.fillText(label, 0, 0); o.restore();
-    o.save(); o.translate(D / 2, H - 110); o.rotate(-Math.PI / 2); o.font = '11px ' + FONT_S; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillStyle = '#ffd23f'; o.fillText('FK ' + (num ? String(num).padStart(4, '0') : '????'), 0, 0); o.restore();
-    sprite(o, ['..#..', '.###.', '#####', '.###.', '..#..'], D / 2 - 10, H - 50, 4, '#ffd23f');
-  }
-  function box3d(g, X, Y, MW, MH, W, D, H, front, spine, plastic) {
+  function box3d(g, X, Y, MW, MH, W, D, H, front, spine) {
     var th = 0.5, f = 2200, c = Math.cos(th), sn = Math.sin(th);
     function P(x, z) { var X1 = x * c + z * sn, Z1 = -x * sn + z * c, k = f / (f - Z1); return { x: X1 * k, k: k }; }
     var a = P(-W / 2, -D / 2), b = P(-W / 2, D / 2), e = P(W / 2, D / 2);
@@ -171,10 +153,11 @@
       return prev;
     }
     // sombra no chão
+    var out = g;
     g.save(); var gx0 = ox + a.x * scl, gx1 = ox + e.x * scl, gy = oy + H * maxK * scl / 2;
     g.shadowColor = 'rgba(8,6,28,0.6)'; g.shadowBlur = 40; g.shadowOffsetX = 26; g.shadowOffsetY = 10;
     g.beginPath(); g.moveTo(gx0 + 10, oy - H * a.k * scl / 2 + 20); g.lineTo(gx1 - 4, oy - H * e.k * scl / 2 + 20); g.lineTo(gx1 - 4, oy + H * e.k * scl / 2 - 4); g.lineTo(gx0 + 10, oy + H * a.k * scl / 2 - 4); g.closePath(); g.fillStyle = '#1d1b3a'; g.fill(); g.restore();
-    var G = g, L = document.createElement('canvas'); L.width = G.canvas.width; L.height = G.canvas.height; g = L.getContext('2d');
+    var layer = document.createElement('canvas'); layer.width = g.canvas.width; layer.height = g.canvas.height; g = layer.getContext('2d');
     // lombada
     face(so, D, function (u) { return P(-W / 2, -D / 2 + u * D); });
     g.save(); g.beginPath(); var s0 = P(-W / 2, -D / 2), s1 = P(-W / 2, D / 2);
@@ -191,20 +174,23 @@
     var lg = g.createLinearGradient(x0, 0, x1, 0); lg.addColorStop(0, 'rgba(255,255,255,0.14)'); lg.addColorStop(0.55, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(0,0,0,0.2)'); g.fillStyle = lg; g.fillRect(x0, 0, x1 - x0, g.canvas.height);
     var sp = g.createLinearGradient(x0 + (x1 - x0) * 0.15, oy - 300, x0 + (x1 - x0) * 0.55, oy + 300); sp.addColorStop(0, 'rgba(255,255,255,0)'); sp.addColorStop(0.5, 'rgba(255,255,255,0.12)'); sp.addColorStop(0.62, 'rgba(255,255,255,0.03)'); sp.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sp; g.fillRect(x0, 0, x1 - x0, g.canvas.height);
     g.restore();
-    // arestas: a dobra entre lombada e frente pega luz; contorno levemente gasto
-    g.save(); g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x0, oy - H * f0.k * scl / 2 + 1); g.lineTo(x0, oy + H * f0.k * scl / 2 - 1); g.stroke();
-    frontPath(); g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 1.2; g.stroke(); g.restore();
-    var out = { scl: scl, x1: x1, bottom: oy + H * f1.k * scl / 2, kf: (f0.k + f1.k) / 2 };
-    var rad = W * 0.045 * scl, pts = [[ox + s0.x * scl, oy - H * s0.k * scl / 2], [x1, oy - H * f1.k * scl / 2], [x1, oy + H * f1.k * scl / 2], [ox + s0.x * scl, oy + H * s0.k * scl / 2]];
-    if (plastic) {   // filme plástico por cima: reflexo largo, brilho na borda e cantos arredondados do estojo
-      g.save(); frontPath(); g.clip();
-      var rf = g.createLinearGradient(x0, oy - 420, x1, oy + 420); rf.addColorStop(0, 'rgba(255,255,255,0.22)'); rf.addColorStop(0.28, 'rgba(255,255,255,0.05)'); rf.addColorStop(0.3, 'rgba(255,255,255,0)'); rf.addColorStop(0.7, 'rgba(255,255,255,0)'); rf.addColorStop(0.72, 'rgba(255,255,255,0.08)'); rf.addColorStop(1, 'rgba(255,255,255,0.02)'); g.fillStyle = rf; g.fillRect(x0, 0, x1 - x0, g.canvas.height);
-      g.restore();
+    // a dobra entre lombada e frente: faixa de luz suave (curva), sem linha dura
+    var fh = H * f0.k * scl;
+    var fold = g.createLinearGradient(x0 - 9, 0, x0 + 14, 0); fold.addColorStop(0, 'rgba(255,255,255,0)'); fold.addColorStop(0.4, 'rgba(255,255,255,0.30)'); fold.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = fold; g.fillRect(x0 - 9, oy - fh / 2, 23, fh);
+    // recorte com cantos curvos (a caixa inteira: lombada + frente)
+    var A = { x: ox + s0.x * scl, y: oy - H * s0.k * scl / 2 }, B = { x: ox + s1.x * scl, y: oy - H * s1.k * scl / 2 },
+        C = { x: ox + f1.x * scl, y: oy - H * f1.k * scl / 2 }, Dd = { x: ox + f1.x * scl, y: oy + H * f1.k * scl / 2 },
+        Ee = { x: ox + s1.x * scl, y: oy + H * s1.k * scl / 2 }, Ff = { x: ox + s0.x * scl, y: oy + H * s0.k * scl / 2 };
+    var rad = W * 0.05 * scl;
+    function sil(c, inset) {
+      c.beginPath(); c.moveTo((A.x + B.x) / 2, A.y + inset); c.lineTo(B.x, B.y + inset); c.arcTo(C.x - inset, C.y + inset, Dd.x - inset, Dd.y - inset, rad);
+      c.arcTo(Dd.x - inset, Dd.y - inset, Ee.x, Ee.y - inset, rad); c.lineTo(Ee.x, Ee.y - inset); c.lineTo(Ff.x + inset, Ff.y - inset); c.arcTo(Ff.x + inset, Ff.y - inset, A.x + inset, A.y + inset, rad * 0.6); c.arcTo(A.x + inset, A.y + inset, B.x, B.y + inset, rad * 0.6); c.closePath();
     }
-    g = G; g.save(); g.beginPath();   // cantos arredondados do estojo
-    for (var i = 0; i < 4; i++) { var A = pts[(i + 3) % 4], B = pts[i], C = pts[(i + 1) % 4]; if (i === 0) g.moveTo((A[0] + B[0]) / 2, (A[1] + B[1]) / 2); g.arcTo(B[0], B[1], C[0], C[1], rad); }
-    g.closePath(); g.clip(); g.drawImage(L, 0, 0); g.restore();
-    return out;
+    g.save(); g.globalCompositeOperation = 'destination-in'; sil(g, 0); g.fillStyle = '#000'; g.fill(); g.restore();
+    // brilho de borda que acompanha a curva (luz vinda do alto à esquerda)
+    g.save(); sil(g, 1.5); var eg = g.createLinearGradient(A.x, A.y, Dd.x, Dd.y); eg.addColorStop(0, 'rgba(255,255,255,0.5)'); eg.addColorStop(0.5, 'rgba(255,255,255,0.12)'); eg.addColorStop(1, 'rgba(255,255,255,0.04)'); g.strokeStyle = eg; g.lineWidth = 2.4; g.lineJoin = 'round'; g.stroke(); g.restore();
+    out.drawImage(layer, 0, 0);
   }
 
   function silverCart(g, X, Y, S, name, num, T) {
@@ -247,14 +233,12 @@
       for (var y = 0; y < H; y += 6) { g.fillStyle = 'rgba(255,255,255,0.03)'; g.fillRect(0, y, W, 2); }
       g.fillStyle = '#fff'; g.font = '64px ' + FONT_T; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText('FlipKin', W / 2, 50);
       g.font = '28px ' + FONT_C; g.fillStyle = '#e2deff'; g.fillText(T.shareLine, W / 2, 132); g.textAlign = 'left';
-      var bs = box3d(g, 90, 190, 600, 880, 531, 56, 860, function (o) { caseInsert(o, 531, 860, name, style, num, T); }, function (o) { thinSpine(o, 56, 860, name, style, num, T); }, true);
-      var cws = 531 * (57 / 105) * bs.scl * bs.kf; silverCart(g, 560, 330, cws / 250, name, num, T);
+      box3d(g, 70, 190, 640, 880, 560, 120, 860, function (o) { sleeve(o, 0, 0, 560, 860, name, style, num, T); }, function (o) { spineArt(o, 120, 860, name, style, num, T); });
+      silverCart(g, 560, 330, 1.2, name, num, T);
       g.fillStyle = '#1d1b3a'; g.font = '26px ' + FONT_S; g.textAlign = 'center'; g.fillText(T.shareCta, W / 2, H - 70); g.textAlign = 'left';
     } else {
-      // escala real: estojo 105 × 170 × 11 mm e cartucho 57 × 66 mm
-      var bx = box3d(g, 8, 30, 430, 820, 500, 52, 810, function (o) { caseInsert(o, 500, 810, name, style, num, T); }, function (o) { thinSpine(o, 52, 810, name, style, num, T); }, true);
-      var cw = 500 * (57 / 105) * bx.scl * bx.kf, S = cw / 250;
-      silverCart(g, 360, 210, S, name, num, T);
+      box3d(g, 10, 10, 520, 860, 500, 110, 830, function (o) { sleeve(o, 0, 0, 500, 830, name, style, num, T); }, function (o) { spineArt(o, 110, 830, name, style, num, T); });
+      silverCart(g, 360, 210, 1.04, name, num, T);
     }
   }
   window.FK_FOUNDER = { draw: draw, styles: STYLES, hash: hash };
