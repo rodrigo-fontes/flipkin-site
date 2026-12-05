@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlipKin</title>
+<meta name="theme-color" content="#1d1b3a">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/c2.css">
+<style>
+.conf{max-width:1040px;margin:0 auto;padding:28px 20px 80px}
+.conf-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}
+.conf-top .brand span{font:24px var(--titulo)}
+.conf-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:44px;align-items:start}
+.conf h1{font:400 clamp(30px,4vw,44px)/1.08 var(--titulo);margin:0 0 14px}
+.conf .lead{margin:0 0 22px}
+.conf .pos{font:400 22px var(--titulo);color:var(--am);margin:0 0 6px}
+.conf .ind{margin:0 0 22px;color:var(--tx2)}
+.conf .refbox{margin:0}
+#conf-canvas{display:block;width:100%;height:auto;filter:drop-shadow(10px 14px 0 rgba(10,8,30,.45))}
+.conf .acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+@media (max-width:860px){.conf-grid{grid-template-columns:1fr}.conf-art{order:-1;max-width:360px;margin:0 auto}}
+</style>
+</head>
+<body data-title="conf.title">
+<div class="conf">
+<header class="conf-top">
+<a class="brand" href="index.html" data-keep-lang><span>FlipKin</span><span class="b3" aria-hidden="true"><i></i><i></i><i></i></span></a>
+<div class="langs" role="group" data-i18n-aria="nav.lang">
+<button type="button" data-lang="pt" lang="pt-BR" aria-pressed="false">PT</button>
+<button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+<button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button>
+</div>
+</header>
+<main id="conteudo" class="conf-grid" aria-live="polite">
+<div>
+<h1 id="conf-h" data-i18n="conf.title"></h1>
+<div id="conf-ok" hidden>
+<p class="pos" id="conf-pos"></p>
+<p class="ind" id="conf-ind"></p>
+<p class="lead" data-i18n="conf.invite"></p>
+<div class="refbox">
+<div class="reflink"><label for="reflink" class="sr" data-i18n="ref.label"></label><input id="reflink" type="text" readonly><button type="button" class="btn sm" id="refcopy" data-i18n="ref.copy"></button></div>
+<div class="refacts"><a class="btn ghost" id="refwa" target="_blank" rel="noopener" data-i18n="ref.wa"></a><button type="button" class="btn ghost" id="refshare" hidden data-i18n="ref.share"></button></div>
+</div>
+<div class="acts"><button type="button" class="btn" id="conf-capa" data-i18n="conf.share"></button></div>
+</div>
+<div id="conf-bad" hidden><p class="lead" data-i18n="conf.badd"></p></div>
+<p class="lead" id="conf-err" hidden data-i18n="conf.err"></p>
+<p style="margin-top:28px"><a class="btn ghost" href="index.html#lista" data-keep-lang data-i18n="conf.back"></a></p>
+</div>
+<div class="conf-art" id="conf-art" hidden><canvas id="conf-canvas" width="640" height="880" role="img"></canvas></div>
+</main>
+</div>
+<script src="assets/config.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/i18n2.js"></script>
+<script src="assets/i18n3.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/founder.js"></script>
+<script>
+/* Confirmação da lista (flipkin, Issue #81). O token chega no fragmento (#t=…), que o navegador não manda ao
+   servidor da página; ele vai só para a função lista e some da barra de endereço na hora. */
+(function () {
+  'use strict';
+  var t = function (k) { return window.__fkT ? window.__fkT(k) : k; };
+  var CFG = window.FK_CONFIG || {};
+  var m = /(?:^|[#&])t=([0-9a-f]{64})/i.exec(location.hash || '');
+  var token = m ? m[1].toLowerCase() : '';
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  var h = document.getElementById('conf-h'), dados = null;
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function mostrar() {
+    if (!dados) return;
+    h.textContent = t('conf.ok');
+    document.getElementById('conf-pos').textContent = t('conf.pos').replace('{n}', dados.posicao);
+    var n = dados.indicacoes || 0;
+    document.getElementById('conf-ind').textContent = n ? t(n === 1 ? 'conf.ind1' : 'conf.indn').replace('{n}', n) : '';
+    var link = location.origin + location.pathname.replace(/confirmar\.html$/, '') + '?ref=' + dados.codigo;
+    document.getElementById('reflink').value = link;
+    document.getElementById('refwa').href = 'https://wa.me/?text=' + encodeURIComponent(t('ref.msg') + ' ' + link);
+    document.getElementById('refshare').hidden = !navigator.share;
+    if (window.FK_FOUNDER) {
+      var st = get('flipkin.capa') || 'plataforma', nome = (get('flipkin.nome') || '').trim().slice(0, 18);
+      var TT = { you: t('fd.you'), sleeveTop: t('fd.sleeveTop'), limited: t('fd.limited'), founder: t('fd.founder'), founderTag: t('fd.tag'),
+        shareLine: t('fd.shareLine'), shareCta: t('fd.shareCta'), genre: { plataforma: t('fd.g0'), rpg: t('fd.g1'), corrida: t('fd.g2'), nave: t('fd.g3') } };
+      FK_FOUNDER.draw(document.getElementById('conf-canvas'), nome, st, dados.posicao, TT, 'card');
+      document.getElementById('conf-canvas').setAttribute('aria-label', t('fd.alt').replace('{name}', nome || t('fd.you')).replace('{style}', TT.genre[st]));
+      document.getElementById('conf-art').hidden = false;
+      document.getElementById('conf-capa').onclick = function () {
+        var c = document.createElement('canvas'); c.width = 900; c.height = 1200;
+        FK_FOUNDER.draw(c, nome, st, dados.posicao, TT, 'share');
+        c.toBlob(function (b) {
+          var f = new File([b], 'flipkin-fundador.png', { type: 'image/png' }), text = t('fd.msg') + ' ' + link;
+          if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: 'FlipKin', text: text }).catch(function () {});
+          else { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'flipkin-fundador.png'; document.body.appendChild(a); a.click(); a.remove(); }
+        }, 'image/png');
+      };
+    }
+    document.getElementById('conf-ok').hidden = false;
+  }
+  function ruim(chave) { h.textContent = t(chave); if (chave === 'conf.bad') document.getElementById('conf-bad').hidden = false; }
+  document.getElementById('refcopy').addEventListener('click', function () {
+    var inp = document.getElementById('reflink'), b = this;
+    var feito = function () { b.textContent = t('ref.copied'); setTimeout(function () { b.textContent = t('ref.copy'); }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(feito, function () { inp.select(); });
+    else inp.select();
+  });
+  document.getElementById('refshare').addEventListener('click', function () {
+    if (navigator.share) navigator.share({ title: 'FlipKin', text: t('ref.msg'), url: document.getElementById('reflink').value }).catch(function () {});
+  });
+  var prev = window.__fkOnLang;
+  window.__fkOnLang = function (l) { if (prev) prev(l); if (dados) mostrar(); };
+  if (!token) { ruim('conf.bad'); return; }
+  if (!CFG.supabaseUrl || CFG.supabaseUrl.indexOf('__') === 0) { ruim('conf.err'); document.getElementById('conf-err').hidden = true; return; }
+  fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/functions/v1/lista/confirmar', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: token })
+  }).then(function (r) {
+    if (r.status === 400) { ruim('conf.bad'); return; }
+    if (!r.ok) throw new Error('http ' + r.status);
+    return r.json().then(function (j) {
+      dados = { codigo: String(j.codigo || '').replace(/[^a-z0-9]/g, ''), posicao: +j.posicao || 0, indicacoes: +j.indicacoes || 0 };
+      mostrar();
+    });
+  }).catch(function () { ruim('conf.err'); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlipKin · console próprio (protótipo)</title>
+<meta name="description" content="O app que te incentiva a ler mais e se divertir enquanto lê. Entre na lista e ganhe um cartucho prateado de fundador com o seu nome.">
+<meta name="theme-color" content="#1d1b3a">
+<meta property="og:title" content="FlipKin · o app que te incentiva a ler mais">
+<meta property="og:description" content="Entre na lista de espera e ganhe um cartucho prateado de fundador com o seu nome.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://flipkin.com.br/">
+<meta property="og:image" content="https://flipkin.com.br/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FlipKin: o app que te incentiva a ler mais, com o cartucho prateado de fundador">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://flipkin.com.br/assets/og.jpg">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+
+<link rel="preload" href="assets/fonts/russo-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/c2.css">
+<link rel="stylesheet" href="assets/skins.css">
+<style>.proto{max-width:1180px;margin:0 auto;padding:40px 20px 80px}.skinsel{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 40px}.skinsel button{min-height:46px;padding:0 18px;border-radius:12px;border:2px solid rgba(255,255,255,.4);background:rgba(20,18,46,.5);color:#fff;font:12px var(--pixel);letter-spacing:.08em;cursor:pointer}.skinsel button[aria-pressed=true]{background:#ffd23f;color:#1d1b3a;border-color:#ffd23f;box-shadow:4px 4px 0 #e85a3c}.desc{max-width:620px;margin:0 auto 34px;text-align:center;color:var(--tx2);line-height:1.55;min-height:3.2em}.proto h1{text-align:center;font:400 40px var(--titulo);margin:0 0 8px}.proto .kicker{text-align:center}.stage{display:flex;justify-content:center}</style>
+</head>
+<body>
+<main class="proto">
+<p class="kicker">PROTÓTIPO · ESCOLHA UMA CARCAÇA</p>
+<h1>Console próprio FlipKin</h1>
+<p class="desc" style="margin-bottom:0">Mesmos elementos, mesmas posições e mesmo tamanho do console atual. Só muda a carcaça. Todos funcionam: aperte os botões, troque o livro, alimente o bichinho.</p>
+<div class="skinsel" role="group" aria-label="Carcaça">
+<button type="button" data-skin="skin-lombada" aria-pressed="true">A · LOMBADA</button>
+<button type="button" data-skin="skin-prata" aria-pressed="false">B · PRATA</button>
+<button type="button" data-skin="skin-sol" aria-pressed="false">C · PÔR DO SOL</button>
+<button type="button" data-skin="skin-grafite" aria-pressed="false">D · GRAFITE</button>
+<button type="button" data-skin="skin-riso" aria-pressed="false">E · RISO</button>
+<button type="button" data-skin="skin-vidro" aria-pressed="false">F · VIDRO</button>
+<button type="button" data-skin="skin-tecido" aria-pressed="false">G · ENCADERNADO</button>
+<button type="button" data-skin="" aria-pressed="false">ATUAL</button>
+</div>
+<p class="desc" id="skin-desc"></p>
+<div class="stage"><div class="console-wrap" id="console">
+<div class="books">
+<p class="kicker sm" data-i18n="k.book"></p>
+<div class="book-btns"></div>
+</div>
+<div class="gb">
+<span class="ring" aria-hidden="true"></span><span class="antenna" aria-hidden="true"></span><span class="screw l" aria-hidden="true"></span><span class="screw r" aria-hidden="true"></span>
+<div class="pw"><span>OFF</span><button type="button" class="sw red" id="k-power" aria-pressed="true" data-i18n-aria="k.power"><i></i></button><span>ON</span></div>
+<div class="bezel">
+<div class="bz-top"><span data-i18n="k.screen"></span><span class="leds"><i id="k-led"></i><i></i>BAT</span></div>
+<div class="lcd" id="k-lcd">
+<div class="icons irow-top"><svg class="ic" data-ic="0" viewBox="0 0 24 24" role="img" data-i18n-aria="k.ic0"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 2-2 7 0 8v10"/></svg><svg class="ic" data-ic="1" viewBox="0 0 24 24" role="img" data-i18n-aria="k.ic1"><path d="M3 15a9 9 0 0 1 18 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.5"/></svg><svg class="ic" data-ic="2" viewBox="0 0 24 24" role="img" data-i18n-aria="k.ic2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5V16h8v-2.5A6 6 0 0 0 12 3z"/></svg><svg class="ic" data-ic="3" viewBox="0 0 24 24" role="img" data-i18n-aria="k.ic3"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/></svg></div>
+<canvas id="k-canvas" width="352" height="192" role="img" data-i18n-aria="k.lcd"></canvas>
+<div class="icons irow-bot"><svg class="ic" data-ic="4" viewBox="0 0 24 24" role="img" data-i18n-aria="k.ic4"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/><path d="M4 4v5M2.5 4v3M5.5 4v3M20 4v7"/></svg><svg class="ic" data-ic="5" viewBox="0 0 24 24" role="img" data-i18n-aria="k.ic5"><path d="M12 6a2 2 0 1 1 2 2c-1 .5-2 1-2 2l8 6H4l8-6"/></svg><svg class="ic" data-ic="6" viewBox="0 0 24 24" role="img" data-i18n-aria="k.ic6"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><svg class="ic" data-ic="7" viewBox="0 0 24 24" role="img" data-i18n-aria="k.ic7"><path d="M12 4v10"/><circle cx="12" cy="19" r="1.2"/></svg></div>
+<div class="bubble" id="k-bubble" hidden></div>
+<div class="zz" id="k-z" hidden>Z</div>
+<div class="lmsg" id="k-msg" hidden></div>
+</div>
+</div>
+<div class="gb-brand"><span>FLIPKIN</span><span class="b3" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<div class="ctl">
+<div class="dpad"><span class="v" aria-hidden="true"></span><span class="h" aria-hidden="true"></span>
+<button type="button" class="d up" data-k="up" data-i18n-aria="k.up">▲</button><button type="button" class="d left" data-k="left" data-i18n-aria="k.left">◀</button><button type="button" class="d right" data-k="right" data-i18n-aria="k.right">▶</button><button type="button" class="d down" data-k="down" data-i18n-aria="k.down">▼</button></div>
+<div class="sndw"><button type="button" class="sw" id="k-sound" aria-pressed="true" data-i18n-aria="k.sound"><i></i></button><span data-i18n="k.sound"></span></div>
+<button type="button" class="ab b" data-k="b" data-i18n-aria="k.b"></button><span class="abl bl" aria-hidden="true">B</span>
+<button type="button" class="ab a" data-k="a" data-i18n-aria="k.a"></button><span class="abl al" aria-hidden="true">A</span>
+<button type="button" class="kp mic" disabled aria-disabled="true" data-i18n-aria="k.mic" data-i18n-title="k.mic"></button><span class="pl-l mic-l" aria-hidden="true">MIC</span>
+<button type="button" class="kp reset" data-k="reset" data-i18n-aria="k.reset"></button><span class="pl-l reset-l" aria-hidden="true">RESET</span>
+<span class="micdot" aria-hidden="true"><i></i>MIC</span>
+<span class="grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+</div>
+</div>
+<p class="khint" data-i18n="k.hint"></p>
+<div class="meters" id="k-meters"></div>
+</div>
+</div>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/i18n2.js"></script>
+<script src="assets/i18n3.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/c2.js"></script>
+<script>
+(function(){var D={'skin-lombada':'Corpo índigo como a capa de um livro, com borda de folhas na lateral, fita marcador no lugar da argola e o canto da página dobrado. Direcional nas quatro cores da marca; A amarelo e B coral.','skin-prata':'Metal escovado igual ao cartucho de fundador. A tela tem o chanfro de um cartucho no canto e os controles são azul-noite, com o alto-falante em furinhos.','skin-sol':'O degradê roxo-coral da página no corpo inteiro, com o sol listrado atrás da tela. Controles pretos, A azul e B verde, e o alto-falante em ondas.','skin-grafite':'Plástico escuro em tons de cinza, com um direcional analógico: a alavanca inclina para o lado que você aperta (no toque, no clique ou nas setas do teclado). A e B foscos, com as letras nas cores da marca.','skin-riso':'Impressão em risografia: papel creme com retícula, tinta azul e rosa fluorescente, e cada peça com o registro levemente deslocado, como um zine.','skin-vidro':'Vidro fumê fosco que deixa ver o degradê da página por trás, com borda de luz, brilho na tela e botões que parecem seixos de vidro.','skin-tecido':'Encadernação de livro antigo: tecido verde com trama, cantoneiras de latão, o nome em dourado a quente e botões de tachas douradas.','':'O console atual, usado só como referência de proporção.'};
+var gb=document.querySelector('.gb'),bs=document.querySelectorAll('[data-skin]'),d=document.getElementById('skin-desc');
+function set(s){gb.className='gb'+(s?' '+s:'');bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.skin===s))});d.textContent=D[s];}
+bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.skin)})});
+var pad=document.querySelector('.dpad');function tilt(k){pad.classList.remove('t-up','t-down','t-left','t-right');if(k)pad.classList.add('t-'+k);}
+pad.querySelectorAll('.d').forEach(function(b){b.addEventListener('pointerdown',function(){tilt(b.dataset.k)});});
+['pointerup','pointerleave','pointercancel'].forEach(function(ev){pad.addEventListener(ev,function(){tilt('')});});
+var KM={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};document.addEventListener('keydown',function(e){if(KM[e.key])tilt(KM[e.key]);});document.addEventListener('keyup',function(e){if(KM[e.key])tilt('');});
+var q=new URLSearchParams(location.search).get('skin');set(q!==null?q:'skin-lombada');})();
+</script>
+</body></html>

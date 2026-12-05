@@ -175,7 +175,7 @@
   if (form) {
     var status = document.getElementById('status'), btn = form.querySelector('button[type=submit]');
     var email = document.getElementById('email'), sel = document.getElementById('lingua');
-    var ready = CFG.supabaseUrl && CFG.supabaseAnonKey && CFG.supabaseUrl.indexOf('__') === -1 && CFG.supabaseAnonKey.indexOf('__') === -1;
+    var ready = CFG.supabaseUrl && CFG.supabaseUrl.indexOf('__') === -1;
     sel.addEventListener('change', function () { sel.dataset.touched = '1'; });
     var say = function (key, kind) { status.textContent = t(key); status.className = 'status ' + (kind || ''); };
 
@@ -187,16 +187,17 @@
       email.removeAttribute('aria-invalid');
       if (!ready) { say('wait.off', 'err'); return; }
       btn.disabled = true; var label = btn.textContent; btn.textContent = t('wait.sending');
-      fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/rpc/entrar_lista', {
+      // Lista com confirmação por e-mail (flipkin, Issue #81): a resposta é sempre a mesma e não diz se o e-mail já
+      // estava na lista. O código de convite e a posição chegam só por e-mail ou na página de confirmação.
+      fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/functions/v1/lista', {
         method: 'POST',
-        headers: Object.assign({ 'apikey': CFG.supabaseAnonKey, 'Content-Type': 'application/json' }, /^eyJ/.test(CFG.supabaseAnonKey) ? { 'Authorization': 'Bearer ' + CFG.supabaseAnonKey } : {}),
-        body: JSON.stringify({ p_email: v, p_lingua: sel.value, p_ref: refIn || null })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: v, lingua: sel.value, ref: refIn || null, site: '' })
       }).then(function (r) {
+        if (r.status === 400) { say('wait.invalid', 'err'); email.setAttribute('aria-invalid', 'true'); return; }
         if (!r.ok) throw new Error('http ' + r.status);
-        return r.json();
-      }).then(function (j) {
-        say('wait.ok', 'ok'); form.reset(); sel.value = lang;
-        if (j && j.codigo) { meu = { codigo: String(j.codigo).replace(/[^a-z0-9]/g, ''), indicacoes: +j.indicacoes || 0, posicao: +j.posicao || 0 }; showRef(); document.getElementById('refbox').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); }
+        say('wait.check', 'ok'); form.reset(); sel.value = lang;
+        try { window.dispatchEvent(new CustomEvent('fk:joined', { detail: { posicao: 0, link: '' } })); } catch (e) {}
       }).catch(function () { say('wait.error', 'err'); })
         .then(function () { btn.disabled = false; btn.textContent = label; });
     });

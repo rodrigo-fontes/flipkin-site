@@ -68,7 +68,20 @@
   add('fd.share', 'COMPARTILHAR MINHA CAPINHA', 'SHARE MY SLEEVE', 'COMPARTIR MI FUNDA');
   add('fd.down', 'Baixar imagem', 'Download image', 'Descargar imagen');
   add('fd.msg', 'Garanti meu cartucho prateado de fundador no FlipKin, o app que te incentiva a ler mais. Entra pelo meu link:', 'I got my silver founder cartridge on FlipKin, the app that gets you reading more. Join with my link:', 'Conseguí mi cartucho plateado de fundador en FlipKin, la app que te anima a leer más. Entra con mi enlace:');
-  add('fd.after', 'Pronto! Seu número de fundador já está no cartucho. Compartilhe a capinha com o seu link de convite.', 'Done! Your founder number is on the cartridge. Share the sleeve with your invite link.', '¡Listo! Tu número de fundador ya está en el cartucho. Comparte la funda con tu enlace de invitación.');
+  add('fd.after', 'Falta um passo: confirme pelo e-mail que acabamos de enviar para garantir o cartucho e receber seu número de fundador. Enquanto isso, já dá para compartilhar a capinha.', 'One step left: confirm through the email we just sent to lock in the cartridge and get your founder number. Meanwhile, you can already share the sleeve.', 'Falta un paso: confirma con el correo que acabamos de enviar para asegurar el cartucho y recibir tu número de fundador. Mientras tanto, ya puedes compartir la funda.');
+  add('wait.check', 'Enviamos um e-mail para você confirmar. Abra sua caixa de entrada (e o spam) e clique no link.', 'We sent you an email to confirm. Check your inbox (and spam) and click the link.', 'Te enviamos un correo para confirmar. Revisa tu bandeja de entrada (y el spam) y haz clic en el enlace.');
+  /* página de confirmação */
+  add('conf.title', 'Confirmando seu lugar…', 'Confirming your spot…', 'Confirmando tu lugar…');
+  add('conf.ok', 'Pronto! Seu lugar está confirmado.', 'Done! Your spot is confirmed.', '¡Listo! Tu lugar está confirmado.');
+  add('conf.pos', 'Você é o nº {n} da fila.', 'You are #{n} in line.', 'Eres el n.º {n} de la fila.');
+  add('conf.ind1', '1 amigo confirmou pelo seu convite.', '1 friend confirmed through your invite.', '1 amigo confirmó con tu invitación.');
+  add('conf.indn', '{n} amigos confirmaram pelo seu convite.', '{n} friends confirmed through your invite.', '{n} amigos confirmaron con tu invitación.');
+  add('conf.invite', 'Cada amigo que confirmar pelo seu link deixa você mais perto do começo da fila.', 'Every friend who confirms through your link moves you closer to the front.', 'Cada amigo que confirme con tu enlace te acerca al comienzo de la fila.');
+  add('conf.bad', 'Este link expirou ou já foi usado.', 'This link has expired or was already used.', 'Este enlace expiró o ya se usó.');
+  add('conf.badd', 'Peça outro na página: digite seu e-mail de novo e enviamos um link novo.', 'Ask for a new one on the page: type your email again and we’ll send a fresh link.', 'Pide otro en la página: escribe tu correo de nuevo y te enviamos un enlace nuevo.');
+  add('conf.err', 'Não deu para confirmar agora. Tente de novo em alguns minutos.', 'We couldn’t confirm right now. Try again in a few minutes.', 'No pudimos confirmar ahora. Inténtalo de nuevo en unos minutos.');
+  add('conf.back', 'Voltar para a página', 'Back to the page', 'Volver a la página');
+  add('conf.share', 'COMPARTILHAR MINHA CAPINHA', 'SHARE MY SLEEVE', 'COMPARTIR MI FUNDA');
   add('fd.step1', '1 · Monte', '1 · Build', '1 · Arma');
   add('fd.step2', '2 · Entre na lista', '2 · Join the list', '2 · Únete a la lista');
   add('fd.plats', 'Chega para iOS, Android, web e Telegram.', 'Coming to iOS, Android, web and Telegram.', 'Llega a iOS, Android, web y Telegram.');

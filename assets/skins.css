@@ -1,0 +1,202 @@
+/* FlipKin · carcaças originais do console. Mesmos elementos, posições e proporções do console atual (.gb);
+   muda só o material, as cores e os detalhes de forma. Use <div class="gb skin-lombada|skin-prata|skin-sol">. */
+
+/* ---------- A · LOMBADA: corpo índigo como capa de livro, cantos de página dobrada, controles nas 4 cores ---------- */
+.gb.skin-lombada{background:linear-gradient(180deg,#4a3fb0 0%,#2e2b6e 58%,#241f5c 100%);color:#c9c2ff;
+  border-radius:26px 26px 26px 26px;box-shadow:10px 12px 0 rgba(10,8,30,.45),inset -5px -6px 0 rgba(0,0,0,.25),inset 4px 4px 0 rgba(255,255,255,.18)}
+.gb.skin-lombada::before{content:'';position:absolute;left:0;top:30px;bottom:30px;width:12px;border-radius:0 4px 4px 0;
+  background:repeating-linear-gradient(180deg,#fdfaf0 0 3px,#e2dbc4 3px 4px);opacity:.9}
+.gb.skin-lombada::after{content:'';position:absolute;right:0;bottom:0;width:58px;height:58px;border-radius:0 0 26px 0;
+  background:linear-gradient(135deg,transparent 50%,#fdfaf0 50%,#d9d1b8 100%);filter:drop-shadow(-2px -2px 0 rgba(0,0,0,.2))}
+.skin-lombada .ring{border-color:#e85a3c;border-radius:0;width:20px;height:46px;top:-6px;left:150px;border:0;
+  background:linear-gradient(180deg,#e85a3c,#c2412a);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);z-index:2}
+.skin-lombada .antenna{background:linear-gradient(90deg,#ffd23f,#e0b52f);border-radius:3px 3px 7px 7px}
+.skin-lombada .antenna::after{content:'';position:absolute;left:0;right:0;top:-10px;height:10px;background:#fdfaf0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.skin-lombada .screw{background:#ffd23f;border-radius:2px;transform:rotate(45deg)}
+.skin-lombada .pw{color:#a89ff0}
+.skin-lombada .sw{background:#1d1b3a;border-color:#1d1b3a}.skin-lombada .sw i{background:#c9c2ff}
+.skin-lombada .sw.red i{background:#4fae32}
+.skin-lombada .bezel{background:#14123a;border-radius:16px 16px 16px 16px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.08)}
+.skin-lombada .bz-top{color:#a89ff0}
+.skin-lombada .gb-brand{color:#fdfaf0}
+.skin-lombada .dpad .v,.skin-lombada .dpad .h{background:#14123a}
+.skin-lombada .dpad .up{background:#ffd23f;border-radius:6px 6px 0 0}.skin-lombada .dpad .down{background:#e85a3c;border-radius:0 0 6px 6px}
+.skin-lombada .dpad .left{background:#4fae32;border-radius:6px 0 0 6px}.skin-lombada .dpad .right{background:#3aa6e8;border-radius:0 6px 6px 0}
+.skin-lombada .dpad .d{color:rgba(20,18,58,.55)}
+.skin-lombada .ab.a{background:radial-gradient(circle at 35% 30%,#fff1a8,#ffd23f 62%);box-shadow:0 4px 0 #b88a10}
+.skin-lombada .ab.b{background:radial-gradient(circle at 35% 30%,#ff9a85,#e85a3c 62%);box-shadow:0 4px 0 #a8361f}
+.skin-lombada .abl,.skin-lombada .pl-l,.skin-lombada .micdot,.skin-lombada .sndw{color:#c9c2ff}
+.skin-lombada .kp{transform:none;border-radius:4px}.skin-lombada .kp.reset:active{transform:translateY(2px)}
+.skin-lombada .kp.mic{background:#5a52b8}.skin-lombada .kp.reset{background:#8f82ff;box-shadow:0 2px 0 #4a3fb0}
+.skin-lombada .pl-l{transform:none}.skin-lombada .mic-l{left:128px;top:166px}.skin-lombada .reset-l{left:196px;top:166px}
+.skin-lombada .micdot i{background:#ffd23f}
+.skin-lombada .grille{transform:none;flex-direction:column;gap:5px;right:70px;bottom:26px}
+.skin-lombada .grille i{width:46px;height:3px;border-radius:2px;background:rgba(201,194,255,.45)}
+
+/* ---------- B · PRATA: metal escovado do cartucho de fundador, tela com chanfro de cartucho, controles azul-noite ---------- */
+.gb.skin-prata{background:linear-gradient(115deg,#f4f6fb 0%,#c3c9d4 22%,#eef1f6 42%,#a7afbd 66%,#e3e7ee 100%);color:#3d4459;
+  border-radius:18px 46px 34px 34px;box-shadow:10px 12px 0 rgba(10,8,30,.45),inset -5px -6px 0 rgba(40,44,60,.18),inset 4px 4px 0 rgba(255,255,255,.85)}
+.gb.skin-prata::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px)}
+.skin-prata .ring{border-color:#9aa3b2}
+.skin-prata .antenna{background:linear-gradient(90deg,#2e2b6e,#1d1b3a)}
+.skin-prata .antenna::after{content:'';position:absolute;left:-3px;top:-8px;width:19px;height:10px;border-radius:5px;background:#ffd23f}
+.skin-prata .screw{background:#7d8696;box-shadow:inset 1px 1px 0 rgba(255,255,255,.6)}
+.skin-prata .pw{color:#5c6478}
+.skin-prata .sw{background:#e9ecf2;border-color:#1d1b3a}.skin-prata .sw i{background:#1d1b3a}
+.skin-prata .sw.red{background:#1d1b3a}.skin-prata .sw.red i{background:#ffd23f}
+.skin-prata .bezel{background:linear-gradient(180deg,#24215a,#1d1b3a);border-radius:6px;clip-path:polygon(0 0,94% 0,100% 6%,100% 100%,0 100%)}
+.skin-prata .bz-top{color:#c9c2ff}.skin-prata #k-led{background:#ffd23f;box-shadow:0 0 6px #ffd23f}
+.skin-prata .gb-brand{color:#1d1b3a}
+.skin-prata .dpad::before{content:'';position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(circle,#c3c9d4,#9aa3b2);box-shadow:inset 2px 3px 0 rgba(0,0,0,.18)}
+.skin-prata .dpad .v,.skin-prata .dpad .h{background:#1d1b3a}.skin-prata .dpad .v{box-shadow:0 4px 0 #0b0a22}
+.skin-prata .dpad .d{color:#8f82ff}
+.skin-prata .ab{background:radial-gradient(circle at 35% 30%,#4a4590,#1d1b3a 66%);box-shadow:0 4px 0 #0b0a22}
+.skin-prata .ab:active{box-shadow:0 1px 0 #0b0a22}
+.skin-prata .abl{color:#1d1b3a}
+.skin-prata .kp.mic{background:#7d8696}.skin-prata .kp.reset{background:#1d1b3a;box-shadow:0 2px 0 #0b0a22}
+.skin-prata .micdot i{background:#1d1b3a}
+.skin-prata .grille{transform:none;display:grid;grid-template-columns:repeat(5,5px);gap:5px;bottom:20px}
+.skin-prata .grille i{width:5px;height:5px;border-radius:50%;background:#5c6478;box-shadow:0 10px 0 #5c6478,0 20px 0 #5c6478}
+
+/* ---------- C · PÔR DO SOL: corpo em degradê roxo-coral da página, sol listrado atrás da tela, controles pretos ---------- */
+.gb.skin-sol{background:linear-gradient(180deg,#6b4fd8 0%,#9a4fc4 42%,#e8607a 78%,#ff8a4c 100%);color:#fff1e6;
+  border-radius:40px 40px 40px 40px;box-shadow:10px 12px 0 rgba(10,8,30,.45),inset -5px -6px 0 rgba(0,0,0,.18),inset 4px 4px 0 rgba(255,255,255,.3)}
+.gb.skin-sol::before{content:'';position:absolute;left:50%;top:356px;width:240px;height:120px;margin-left:-120px;border-radius:120px 120px 0 0;
+  background:linear-gradient(180deg,#ffd23f,#ff7a45);-webkit-mask:repeating-linear-gradient(180deg,#000 0 9px,transparent 9px 14px);mask:repeating-linear-gradient(180deg,#000 0 9px,transparent 9px 14px);opacity:.45;pointer-events:none}
+.skin-sol .ring{border-color:#ffd23f}
+.skin-sol .antenna{background:linear-gradient(90deg,#1d1b3a,#0b0a22)}
+.skin-sol .antenna::after{content:'';position:absolute;left:1px;top:-9px;width:11px;height:11px;border-radius:50%;background:#ff4f9a;box-shadow:0 0 8px #ff4f9a}
+.skin-sol .screw{background:#1d1b3a}
+.skin-sol .pw{color:#fff1e6}
+.skin-sol .sw{background:#1d1b3a;border-color:#1d1b3a}.skin-sol .sw i{background:#ffd23f}
+.skin-sol .sw.red i{background:#ff4f9a}
+.skin-sol .bezel{background:#0b0a22;border-radius:22px;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.skin-sol .bz-top{color:#ff9ab8}.skin-sol #k-led{background:#ff4f9a;box-shadow:0 0 6px #ff4f9a}
+.skin-sol .gb-brand{color:#fff}
+.skin-sol .dpad .v,.skin-sol .dpad .h{background:#0b0a22;border-radius:10px}
+.skin-sol .dpad .d{color:#ff9ab8}
+.skin-sol .ab.a{background:radial-gradient(circle at 35% 30%,#7fe0ff,#3aa6e8 62%);box-shadow:0 4px 0 #1f6fa3}
+.skin-sol .ab.b{background:radial-gradient(circle at 35% 30%,#a6ef8a,#4fae32 62%);box-shadow:0 4px 0 #2f7a1c}
+.skin-sol .abl,.skin-sol .pl-l,.skin-sol .micdot,.skin-sol .sndw{color:#fff1e6}
+.skin-sol .kp.mic{background:rgba(11,10,34,.45)}.skin-sol .kp.reset{background:#0b0a22;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.skin-sol .micdot i{background:#0b0a22}
+.skin-sol .grille{transform:none;flex-direction:column;gap:4px;right:22px;bottom:24px}
+.skin-sol .grille i{width:40px;height:4px;border-radius:2px;background:rgba(11,10,34,.55)}
+.skin-sol .grille i:nth-child(1){width:22px;margin-left:9px}.skin-sol .grille i:nth-child(2){width:32px;margin-left:4px}.skin-sol .grille i:nth-child(4){width:32px;margin-left:4px}.skin-sol .grille i:nth-child(5){width:22px;margin-left:9px}
+
+/* ---------- D · GRAFITE: plástico escuro em tons de cinza, direcional analógico com alavanca que inclina ---------- */
+.gb.skin-grafite{background:linear-gradient(180deg,#5b5e67 0%,#44474f 46%,#2f3136 100%);color:#b9bcc6;
+  border-radius:28px 28px 48px 48px;box-shadow:10px 12px 0 rgba(10,8,30,.5),inset -5px -6px 0 rgba(0,0,0,.3),inset 4px 4px 0 rgba(255,255,255,.12)}
+.gb.skin-grafite::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.2px) 0 0/4px 4px}
+.skin-grafite .ring{border-color:#2a2c31}
+.skin-grafite .antenna{background:linear-gradient(90deg,#26282c,#141518)}
+.skin-grafite .antenna::after{content:'';position:absolute;left:1px;top:-8px;width:11px;height:11px;border-radius:50%;background:#7a7e88}
+.skin-grafite .screw{background:#26282c;box-shadow:inset 1px 1px 0 rgba(255,255,255,.12)}
+.skin-grafite .pw{color:#8e929c}
+.skin-grafite .sw{background:#26282c;border-color:#141518}.skin-grafite .sw i{background:#9aa0ab}
+.skin-grafite .sw.red i{background:#4fae32;box-shadow:0 0 6px rgba(79,174,50,.7)}
+.skin-grafite .bezel{background:linear-gradient(180deg,#1c1d21,#141518);border-radius:14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.06)}
+.skin-grafite .bz-top{color:#8e929c}.skin-grafite #k-led{background:#4fae32;box-shadow:0 0 6px #4fae32}
+.skin-grafite .gb-brand{color:#d9dbe1}
+/* alavanca analógica: base funda, anel de borracha e topo côncavo; as setas viram áreas de toque invisíveis */
+.skin-grafite .dpad .v,.skin-grafite .dpad .h{display:none}
+.skin-grafite .dpad::before{content:'';position:absolute;inset:-6px;border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,#141518 0 58%,#26282c 60% 70%,#3a3d44 72%);box-shadow:inset 0 4px 6px rgba(0,0,0,.6),0 2px 0 rgba(255,255,255,.08)}
+.skin-grafite .dpad::after{content:'';position:absolute;left:16px;top:14px;width:64px;height:64px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 50% 42%,#4a4d55 0 34%,#3a3d44 36% 52%,#2a2c31 54%),
+             repeating-conic-gradient(from 0deg,#2a2c31 0 6deg,#33363c 6deg 12deg);
+  box-shadow:0 6px 0 #0d0e10,0 8px 10px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.14);transition:transform .08s}
+.skin-grafite .dpad.t-up::after{transform:translateY(-9px)}.skin-grafite .dpad.t-down::after{transform:translateY(9px)}
+.skin-grafite .dpad.t-left::after{transform:translateX(-9px)}.skin-grafite .dpad.t-right::after{transform:translateX(9px)}
+.skin-grafite .dpad .d{color:transparent;z-index:1}.skin-grafite .dpad .d:active{transform:none}
+.skin-grafite .dpad .d:focus-visible{outline:2px solid #ffd23f;border-radius:50%}
+/* A e B: cinza fosco, côncavos, com as letras nas cores da marca */
+.skin-grafite .ab{background:radial-gradient(circle at 50% 55%,#2a2c31 0 50%,#3a3d44 52%,#26282c 100%);box-shadow:0 4px 0 #0d0e10,inset 0 2px 0 rgba(255,255,255,.12)}
+.skin-grafite .ab:active{box-shadow:0 1px 0 #0d0e10,inset 0 2px 0 rgba(255,255,255,.12)}
+.skin-grafite .ab::after{position:absolute;inset:0;display:grid;place-items:center;font:13px var(--pixel)}
+.skin-grafite .ab.a::after{content:'A';color:#ffd23f}.skin-grafite .ab.b::after{content:'B';color:#e85a3c}
+.skin-grafite .abl{display:none}
+.skin-grafite .pl-l,.skin-grafite .micdot,.skin-grafite .sndw{color:#9aa0ab}
+.skin-grafite .kp{transform:none;width:44px;height:14px;border-radius:7px}.skin-grafite .kp.reset:active{transform:translateY(2px)}
+.skin-grafite .kp.mic{background:#2a2c31;left:122px}.skin-grafite .kp.reset{background:#1c1d21;box-shadow:0 2px 0 #0d0e10;left:188px}
+.skin-grafite .pl-l{transform:none}.skin-grafite .mic-l{left:132px;top:166px}.skin-grafite .reset-l{left:192px;top:166px}
+.skin-grafite .micdot i{background:#4fae32}
+.skin-grafite .grille{transform:none;flex-direction:column;gap:4px;right:24px;bottom:26px}
+.skin-grafite .grille i{width:40px;height:4px;border-radius:2px;background:#1c1d21;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+
+/* =================== Sugestões livres =================== */
+
+/* ---------- E · RISO: impressão em risografia, papel creme, tinta azul e rosa fluorescente com registro deslocado ---------- */
+.gb.skin-riso{background:#f3ecdc;color:#2a3aa0;border-radius:24px 24px 40px 40px;
+  box-shadow:6px 6px 0 #ff5fa2,10px 12px 0 rgba(20,18,46,.35),inset 0 0 0 3px #2a3aa0;
+  background-image:radial-gradient(rgba(42,58,160,.16) 1.1px,transparent 1.4px),radial-gradient(rgba(255,95,162,.14) 1.1px,transparent 1.4px);
+  background-size:7px 7px,7px 7px;background-position:0 0,3px 3px}
+.skin-riso .ring{border-color:#2a3aa0;box-shadow:3px 2px 0 #ff5fa2}
+.skin-riso .antenna{background:#2a3aa0;box-shadow:3px 0 0 #ff5fa2}
+.skin-riso .screw{background:#ff5fa2;box-shadow:inset 0 0 0 2px #2a3aa0}
+.skin-riso .pw,.skin-riso .gb-brand,.skin-riso .abl,.skin-riso .pl-l,.skin-riso .micdot,.skin-riso .sndw{color:#2a3aa0}
+.skin-riso .gb-brand span:first-child{text-shadow:2px 1px 0 #ff5fa2}
+.skin-riso .sw{background:#f3ecdc;border-color:#2a3aa0}.skin-riso .sw i{background:#2a3aa0}.skin-riso .sw.red{background:#2a3aa0}.skin-riso .sw.red i{background:#ff5fa2}
+.skin-riso .bezel{background:#2a3aa0;border-radius:10px;box-shadow:5px 4px 0 #ff5fa2}
+.skin-riso .bz-top{color:#f3ecdc}.skin-riso #k-led{background:#ff5fa2;box-shadow:none}
+.skin-riso .dpad .v,.skin-riso .dpad .h{background:#2a3aa0;border-radius:3px;box-shadow:4px 3px 0 #ff5fa2}
+.skin-riso .dpad .d{color:#f3ecdc}
+.skin-riso .ab{background:#ff5fa2;box-shadow:inset 0 0 0 3px #2a3aa0,4px 4px 0 #2a3aa0}
+.skin-riso .ab:active{box-shadow:inset 0 0 0 3px #2a3aa0,1px 1px 0 #2a3aa0;transform:translate(3px,3px)}
+.skin-riso .kp.mic{background:transparent;box-shadow:inset 0 0 0 2px rgba(42,58,160,.5)}.skin-riso .kp.reset{background:#2a3aa0;box-shadow:3px 2px 0 #ff5fa2}
+.skin-riso .micdot i{background:#ff5fa2;box-shadow:inset 0 0 0 2px #2a3aa0}
+.skin-riso .grille i{background:#2a3aa0;box-shadow:2px 1px 0 #ff5fa2}
+
+/* ---------- F · VIDRO: vidro fumê fosco sobre o degradê da página, borda de luz e botões como seixos de vidro ---------- */
+.gb.skin-vidro{background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 40%,rgba(20,18,46,.35));
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);color:#f1efff;border-radius:34px 34px 50px 50px;
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 0 30px rgba(143,130,255,.35),14px 18px 40px rgba(10,8,30,.45),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -20px 40px rgba(20,18,46,.25)}
+.gb.skin-vidro::before{content:'';position:absolute;left:8%;right:8%;top:6px;height:46%;border-radius:30px 30px 60% 60%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.18),transparent)}
+.skin-vidro .ring{border-color:rgba(255,255,255,.55)}
+.skin-vidro .antenna{background:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,.15));box-shadow:0 0 12px rgba(143,130,255,.6)}
+.skin-vidro .screw{background:rgba(255,255,255,.5)}
+.skin-vidro .pw,.skin-vidro .abl,.skin-vidro .pl-l,.skin-vidro .micdot,.skin-vidro .sndw{color:rgba(241,239,255,.85)}
+.skin-vidro .sw{background:rgba(20,18,46,.45);border-color:rgba(255,255,255,.5)}.skin-vidro .sw i{background:#fff}
+.skin-vidro .sw.red i{background:#7fe0ff;box-shadow:0 0 8px #7fe0ff}
+.skin-vidro .bezel{background:rgba(11,10,34,.78);border-radius:20px;box-shadow:0 0 0 1px rgba(255,255,255,.25),inset 0 0 18px rgba(127,224,255,.12)}
+.skin-vidro .bz-top{color:#b9b2ff}.skin-vidro #k-led{background:#7fe0ff;box-shadow:0 0 8px #7fe0ff}
+.skin-vidro .lcd{box-shadow:inset 3px 3px 0 rgba(0,0,0,.16),0 0 24px rgba(201,207,160,.35)}
+.skin-vidro .gb-brand{color:#fff;text-shadow:0 0 12px rgba(143,130,255,.9)}
+.skin-vidro .dpad .v,.skin-vidro .dpad .h{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.12));border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.4),0 6px 14px rgba(10,8,30,.35)}
+.skin-vidro .dpad .d{color:#fff}
+.skin-vidro .ab{background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.9) 0 8%,rgba(255,255,255,.25) 30%,rgba(143,130,255,.35) 70%);box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 18px rgba(143,130,255,.6),0 6px 14px rgba(10,8,30,.4)}
+.skin-vidro .ab.a{background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.9) 0 8%,rgba(255,210,63,.55) 34%,rgba(255,122,69,.55) 75%)}
+.skin-vidro .ab:active{transform:scale(.94);box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 26px rgba(143,130,255,.9)}
+.skin-vidro .kp{background:rgba(255,255,255,.25)!important;box-shadow:0 0 0 1px rgba(255,255,255,.4)!important}
+.skin-vidro .micdot i{background:#7fe0ff;box-shadow:0 0 6px #7fe0ff}
+.skin-vidro .grille i{background:rgba(255,255,255,.35)}
+
+/* ---------- G · ENCADERNADO: tecido de livro antigo verde, cantoneiras de latão, dourado a quente e botões de tachas ---------- */
+.gb.skin-tecido{color:#e8cf8a;border-radius:16px 16px 24px 24px;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),linear-gradient(170deg,#2f5a45,#1f4433 60%,#173628);
+  box-shadow:10px 12px 0 rgba(10,8,30,.45),inset 0 0 0 6px rgba(0,0,0,.15),inset 0 0 0 7px rgba(232,207,138,.35),inset 0 0 0 9px rgba(0,0,0,.12)}
+.gb.skin-tecido::before,.gb.skin-tecido::after{content:'';position:absolute;width:46px;height:46px;pointer-events:none;
+  background:linear-gradient(135deg,#f0d78f,#b8892e 60%,#8a6420)}
+.gb.skin-tecido::before{left:0;top:0;border-radius:16px 0 0 0;clip-path:polygon(0 0,100% 0,0 100%)}
+.gb.skin-tecido::after{right:0;bottom:0;border-radius:0 0 24px 0;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.skin-tecido .ring{border-color:#c9a24a}
+.skin-tecido .antenna{background:linear-gradient(90deg,#d8b45a,#8a6420)}
+.skin-tecido .screw{background:radial-gradient(circle at 35% 30%,#fff2c2,#c9a24a 60%,#7a581c);z-index:1}
+.skin-tecido .pw,.skin-tecido .abl,.skin-tecido .pl-l,.skin-tecido .micdot,.skin-tecido .sndw{color:#e8cf8a}
+.skin-tecido .sw{background:#173628;border-color:#c9a24a}.skin-tecido .sw i{background:#e8cf8a}.skin-tecido .sw.red i{background:#e85a3c}
+.skin-tecido .bezel{background:#14281e;border-radius:8px;box-shadow:0 0 0 2px #c9a24a,0 0 0 5px #14281e,0 0 0 6px rgba(232,207,138,.5)}
+.skin-tecido .bz-top{color:#e8cf8a}
+.skin-tecido .gb-brand{color:transparent;background:linear-gradient(180deg,#fff2c2,#d8b45a 45%,#a07a28 55%,#f0d78f);-webkit-background-clip:text;background-clip:text;font-family:'Russo One';letter-spacing:.24em;font-size:15px}
+.skin-tecido .gb-brand .b3 i{background:#d8b45a!important}
+.skin-tecido .dpad .v,.skin-tecido .dpad .h{background:linear-gradient(180deg,#5a3a20,#3d2614);border-radius:4px;box-shadow:0 3px 0 #22140a,inset 0 0 0 1.5px rgba(232,207,138,.45)}
+.skin-tecido .dpad .d{color:#e8cf8a}
+.skin-tecido .ab{background:radial-gradient(circle at 35% 30%,#fff2c2,#d8b45a 45%,#8a6420 85%);box-shadow:0 4px 0 #5a4012,0 0 0 3px #14281e}
+.skin-tecido .ab:active{box-shadow:0 1px 0 #5a4012,0 0 0 3px #14281e}
+.skin-tecido .kp{transform:none;border-radius:3px}.skin-tecido .kp.reset:active{transform:translateY(2px)}
+.skin-tecido .kp.mic{background:#2a4a3a}.skin-tecido .kp.reset{background:#5a3a20;box-shadow:0 2px 0 #22140a}
+.skin-tecido .pl-l{transform:none}.skin-tecido .mic-l{left:128px;top:166px}.skin-tecido .reset-l{left:194px;top:166px}
+.skin-tecido .micdot i{background:#d8b45a}
+.skin-tecido .grille{transform:none;gap:6px;right:56px}.skin-tecido .grille i{width:5px;height:5px;border-radius:50%;background:#c9a24a;box-shadow:0 10px 0 #c9a24a}

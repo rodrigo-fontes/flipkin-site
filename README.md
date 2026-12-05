@@ -5,14 +5,14 @@ Página estática do FlipKin (pt, en, es) com lista de espera. Separada do siste
 - `index.html` e `privacidade.html`: as páginas. Os textos das três línguas estão em `assets/i18n.js`.
 - `assets/pets.js`: desenhos dos pets, copiados do banco de pets do bot (o polvo é um rascunho para a landing).
 - `assets/config.js`: só marcadores (`__SUPABASE_URL__` etc.). Os valores reais entram na publicação, a partir dos Secrets.
-- `supabase/lista_espera.sql`: a tabela da lista de espera e a função `entrar_lista`, que cadastra, devolve o código de convite e conta as indicações. O público não lê nem escreve na tabela direto.
+- A lista de espera vive no repositório `flipkin` (Issue #81): a migração `20261205001100_lista_espera.sql` e a função `lista` (`supabase/functions/lista/`), publicadas pela Action Funções. A página chama só a função: pedir (`POST /functions/v1/lista`, resposta sempre igual), confirmar (`confirmar.html`, com o token no fragmento do link) e sair (link assinado em todo e-mail).
 - `assets/img/real/`, `assets/video/`: telas e vídeo do app atual (dados de exemplo), em pt, en e es. Trocar antes do lançamento público, junto com o nome e o visual do console.
 - `assets/og.jpg`: imagem que aparece quando o link é compartilhado.
 - `.github/workflows/publicar.yml`: publica no GitHub Pages a cada push na `main`.
 
 ## Configurar (uma vez)
 
-1. **Supabase:** no projeto do FlipKin, abra o SQL Editor e rode `supabase/lista_espera.sql`.
+1. **Supabase:** a tabela e a função da lista são publicadas pela Action Funções do `flipkin` (nada de SQL Editor).
 2. **Secrets do repositório** (Settings › Secrets and variables › Actions › New repository secret):
    - `SUPABASE_URL`: a URL do projeto (Settings › API no Supabase).
    - `SUPABASE_ANON_KEY`: a chave pública *anon*. Nunca a *service_role*.
@@ -34,7 +34,7 @@ Página estática do FlipKin (pt, en, es) com lista de espera. Separada do siste
 
 ## Convites
 
-Quem entra recebe um link `?ref=CODIGO`. Para ver a fila por indicações, use a consulta comentada no fim de `supabase/lista_espera.sql`.
+Quem confirma recebe um link `?ref=CODIGO`. Só indicações confirmadas contam para a fila.
 
 ## E-mail de contato
 
