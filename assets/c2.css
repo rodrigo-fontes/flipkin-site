@@ -463,3 +463,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .langs button{min-height:44px}@media (min-width:701px){.langs button{min-width:44px}}
 .reveal{transition-duration:.45s,.5s}
 @media print{.reveal{opacity:1!important;transform:none!important}}
+
+/* Depoimento (Issue de prova social): uma citação curta e o nome de quem disse */
+.depo-sec{padding:64px 0}.depo{max-width:760px;margin:0 auto;padding:26px 28px;border-radius:18px;background:rgba(255,255,255,.06);border-left:4px solid var(--am);text-align:left}
+.depo blockquote{margin:0}.depo p{margin:0;font-size:clamp(20px,2.6vw,26px);line-height:1.4;color:var(--tx)}
+.depo p::before{content:"\201C"}.depo p::after{content:"\201D"}
+.depo figcaption{margin-top:14px;font:15px Kalam,cursive;color:var(--am)}
+@media (max-width:640px){.depo-sec{padding:44px 0}.depo{padding:20px 20px}}

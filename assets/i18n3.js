@@ -98,6 +98,9 @@
   add('k.carttit', 'Clássicos pelo mundo', 'Classics around the world', 'Clásicos por el mundo');
   add('nav.study', 'ESTUDO', 'STUDY', 'ESTUDIO');
   add('st.kicker', 'NÃO É SÓ FICÇÃO', 'NOT JUST FICTION', 'NO SOLO FICCIÓN');
+  add('dep.label', 'Depoimento de uma leitora', 'A reader’s words', 'Palabras de una lectora');
+  add('dep.q', 'O FlipKin me ajudou a retomar meu hábito de leitura.', 'FlipKin helped me get back into my reading habit.', 'FlipKin me ayudó a retomar mi hábito de lectura.');
+  add('dep.who', 'Andressa Rospirski', 'Andressa Rospirski', 'Andressa Rospirski');
   add('st.title', 'Roteiros de estudo, com prazo de prova', 'Study paths, with an exam date', 'Rutas de estudio, con fecha de examen');
   add('st.body', 'Monte um roteiro com os livros da matéria e a data da prova. O FlipKin calcula o ritmo e avisa quando você atrasar.', 'Build a path with the books for a course and the exam date. FlipKin works out your pace and warns you when you fall behind.', 'Arma una ruta con los libros de la materia y la fecha del examen. FlipKin calcula tu ritmo y avisa cuando te atrasas.');
   add('st.c1', 'FACULDADE', 'UNIVERSITY', 'FACULTAD');
