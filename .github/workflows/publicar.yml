@@ -53,6 +53,12 @@ jobs:
           open(p, 'w', encoding='utf-8').write(s)
           PY
 
+      - name: Gravar o texto em português no HTML (busca, prévias de link e quem está sem JavaScript)
+        run: |
+          mkdir -p "$RUNNER_TEMP/jsd" && cp ferramentas/prerender_pt.mjs "$RUNNER_TEMP/jsd/"
+          cd "$RUNNER_TEMP/jsd" && npm init -y >/dev/null && npm install --silent jsdom
+          node prerender_pt.mjs "$GITHUB_WORKSPACE/_site" index.html privacidade.html licencas.html
+
       - name: Versionar os arquivos (o navegador não fica com a versão antiga)
         run: |
           python3 - <<'PY'

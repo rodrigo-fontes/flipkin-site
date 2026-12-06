@@ -8,6 +8,7 @@ Página estática do FlipKin (pt, en, es) com lista de espera. Separada do siste
 - A lista de espera vive no repositório `flipkin` (Issue #81): a migração `20261205001100_lista_espera.sql` e a função `lista` (`supabase/functions/lista/`), publicadas pela Action Funções. A página chama só a função: pedir (`POST /functions/v1/lista`, resposta sempre igual), confirmar (`confirmar.html`, com o token no fragmento do link) e sair (link assinado em todo e-mail).
 - `assets/img/real/`, `assets/video/`: telas e vídeo do app atual (dados de exemplo), em pt, en e es. Trocar antes do lançamento público, junto com o nome e o visual do console.
 - `assets/og.jpg`: imagem que aparece quando o link é compartilhado.
+- `ferramentas/prerender_pt.mjs`: na publicação, grava no HTML o texto em português (o `site.js` troca pelo idioma escolhido). Sem isso, robôs e prévias de link veriam a página vazia.
 - `.github/workflows/publicar.yml`: publica no GitHub Pages a cada push na `main`.
 
 ## Configurar (uma vez)
