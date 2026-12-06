@@ -93,8 +93,6 @@
 (function () {
   var T = window.FK_I18N, add = function (k, pt, en, es) { T[k] = { pt: pt, en: en, es: es }; };
   add('h.kicker', 'APP DE LEITURA E ESTUDO · iOS · ANDROID · WEB', 'READING & STUDY APP · iOS · ANDROID · WEB', 'APP DE LECTURA Y ESTUDIO · iOS · ANDROID · WEB');
-  add('mid.a', 'Gostou do que viu? Entre na lista e garanta o seu cartucho prateado.', 'Like what you see? Join the list and get your silver cartridge.', '¿Te gusta lo que ves? Entra en la lista y asegura tu cartucho plateado.');
-  add('mid.b', 'O bichinho já está esperando por você. Entre na lista e seja dos primeiros a jogar.', 'Your pet is already waiting. Join the list and be among the first to play.', 'Tu mascota ya te espera. Entra en la lista y sé de los primeros en jugar.');
   add('h.studyb', 'Também para estudar:', 'Made for studying too:', 'También para estudiar:');
   add('h.study', 'roteiros para faculdade, concurso ou certificação.', 'paths for your degree, exam or certification.', 'rutas para la facultad, la oposición o la certificación.');
   add('k.carttit', 'Clássicos pelo mundo', 'Classics around the world', 'Clásicos por el mundo');
