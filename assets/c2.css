@@ -68,7 +68,7 @@ h1{margin:0 0 16px;font:400 clamp(36px,4.2vw,54px)/1.06 var(--titulo);color:#fff
 .mq{display:flex;width:max-content;padding:16px 0;font:15px 'Press Start 2P',monospace;white-space:nowrap;animation:marquee 38s linear infinite}.mq span{padding-right:40px}
 
 /* seções */
-.sec{position:relative;padding:110px 0}
+.sec{position:relative;padding:110px 0;scroll-margin-top:-86px}
 .sec.alt{background:linear-gradient(180deg,rgba(20,18,46,.28),rgba(20,18,46,.08))}
 .kicker{margin:0 0 10px;font:13px var(--pixel);letter-spacing:.24em;color:var(--am)}.kicker.sm{font-size:10px;letter-spacing:.14em}
 h2{margin:0 0 14px;font:400 clamp(30px,3.6vw,48px)/1.08 var(--titulo);color:#fff;max-width:22ch;text-wrap:balance}
@@ -181,7 +181,7 @@ footer{padding:40px 0 56px;border-top:2px solid rgba(29,27,58,.25)}
 /* celular */
 @media (max-width:700px){
  .wrap{padding:0 18px}
- .sec{padding:72px 0}
+ .sec{padding:72px 0;scroll-margin-top:-48px}
  .top .btn.sm{display:none}
  .brand span{font-size:20px}
  .hero{padding:24px 0 110px}
@@ -423,12 +423,13 @@ h1 .ln,h2 .ln{text-wrap:balance}
  h1{max-width:none}
  .sub,.lead{font-size:16px;line-height:1.55}
  .lead{margin-bottom:28px}
- .sec{padding:60px 0}
+ .sec{padding:60px 0;scroll-margin-top:-36px}
  .screens--one{--pw:min(280px,calc(100vw - 36px - 2 * var(--bs) - 20px));--bs:46px}
 }
 
 /* ===== Respiro: mais espaço entre os elementos no celular ===== */
 @media (max-width:700px){
+ html{scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
  .top{padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:18px}
  .langs{gap:8px}
  .hero{padding:44px 0 64px}
@@ -440,7 +441,7 @@ h1 .ln,h2 .ln{text-wrap:balance}
  .hero .ctas .fstrip{margin-top:4px;line-height:1.45}
  .hero .ctas .btn.ghost{margin-top:6px}
  .hero .note{margin-top:32px;line-height:1.55}
- .sec{padding:76px 0}
+ .sec{padding:76px 0;scroll-margin-top:-52px}
  .b-head{margin-bottom:36px}
  .b-head h2,.sec h2{margin-bottom:18px}
  .lead{margin-bottom:36px}
