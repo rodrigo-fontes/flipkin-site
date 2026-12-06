@@ -6,16 +6,17 @@
   var lang = 'pt', tr = function (k) { return k; };
 
   /* ---------- aparecer ao rolar ---------- */
-  if (!reduce) {
+  if (!reduce && 'IntersectionObserver' in window) {
     var rv = [].slice.call(document.querySelectorAll('.sec .wrap > *'));
     rv.forEach(function (el) { el.classList.add('reveal'); });
-    var check = function () {
-      var lim = window.innerHeight * 0.94;
-      rv = rv.filter(function (el) { if (el.getBoundingClientRect().top < lim) { el.classList.add('in'); return false; } return true; });
-      if (!rv.length) window.removeEventListener('scroll', onS);
-    };
-    var raf = 0, onS = function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; check(); }); };
-    window.addEventListener('scroll', onS, { passive: true }); window.addEventListener('resize', onS); check();
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    rv.forEach(function (el) { io.observe(el); });
+    // rede de segurança: nada fica apagado (impressão, âncora longe, aba em segundo plano)
+    var tudo = function () { rv.forEach(function (el) { el.classList.add('in'); }); };
+    window.addEventListener('beforeprint', tudo);
+    setTimeout(function () { rv.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight * 1.2) el.classList.add('in'); }); }, 2500);
   }
 
   /* ---------- carrosséis ---------- */

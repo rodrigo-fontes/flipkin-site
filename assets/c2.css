@@ -451,3 +451,15 @@ h1 .ln,h2 .ln{text-wrap:balance}
 /* Formulário do fundador mais curto: o idioma segue o do site */
 .field[hidden]{display:none}
 .fd .form .row{display:block}
+
+/* #389: alvos de toque (mínimo 44 px de altura), texto pequeno legível e aparição que não deixa nada apagado */
+.nav a,.brand{display:inline-flex;align-items:center;min-height:44px}.nav a{padding:0}
+.btn.ghost,.hero .ctas .btn.ghost{min-height:44px;display:inline-flex;align-items:center}
+.fstrip{min-height:44px}.hero .ctas .fstrip{min-height:44px}
+.linkbtn{min-height:44px;padding:10px 0}
+.car-dots{gap:10px}.car-dot{position:relative}.car-dot::before{content:'';position:absolute;inset:-15px -5px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.kicker.sm{font-size:12px}.bk .bc{font-size:12px}.bk .c{font-size:11px}
+.langs button{min-height:44px}@media (min-width:701px){.langs button{min-width:44px}}
+.reveal{transition-duration:.45s,.5s}
+@media print{.reveal{opacity:1!important;transform:none!important}}

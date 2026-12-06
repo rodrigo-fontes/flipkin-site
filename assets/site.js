@@ -41,6 +41,8 @@
   function applyLang(l) {
     lang = l;
     document.documentElement.lang = HTML_LANG[l];
+    var cn = document.querySelector('link[rel=canonical]');
+    if (cn) cn.setAttribute('href', 'https://flipkin.com.br/' + (new URLSearchParams(location.search).get('lang') && l !== 'pt' ? '?lang=' + l : ''));
     var sel = document.getElementById('lingua'); if (sel) sel.value = l;
     document.querySelectorAll('[data-i18n]').forEach(function (el) { setText(el, t(el.getAttribute('data-i18n'))); });
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
