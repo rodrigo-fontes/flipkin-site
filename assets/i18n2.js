@@ -8,7 +8,7 @@
   add('nav.screens', 'TELAS', 'SCREENS', 'PANTALLAS');
   add('nav.bot', 'BOT', 'BOT', 'BOT');
   add('nav.play', 'JOGAR', 'PLAY', 'JUGAR');
-  add('nav.cta', 'LISTA DE ESPERA', 'WAITLIST', 'LISTA DE ESPERA');
+  add('nav.cta', 'ENTRAR NA LISTA', 'JOIN THE LIST', 'ENTRAR EN LA LISTA');
 
   add('h.kicker', 'APP DE LEITURA · iOS · ANDROID · WEB', 'READING APP · iOS · ANDROID · WEB', 'APP DE LECTURA · iOS · ANDROID · WEB');
   add('h.title', 'Leia mais.\nDivirta-se enquanto lê.', 'Read more.\nHave fun while you do.', 'Lee más.\nDiviértete mientras lees.');
