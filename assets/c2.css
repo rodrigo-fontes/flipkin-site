@@ -470,3 +470,16 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .depo p::before{content:"\201C"}.depo p::after{content:"\201D"}
 .depo figcaption{margin-top:14px;font:15px Kalam,cursive;color:var(--am)}
 @media (max-width:640px){.depo-sec{padding:44px 0}.depo{padding:20px 20px}}
+
+/* Distribuição da página (Issue da landing, 06/12): botão do bichinho de verdade, convites no meio da página, convite no cabeçalho do celular */
+.hero .ctas .btn.ghost{order:2;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border:2px solid rgba(255,255,255,.9);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:13px;min-height:54px}
+.hero .ctas .btn.ghost:hover{background:#fff;color:#1d1b3a;border-bottom-color:#fff}
+.hero .ctas .btn.ghost .petic{flex:none;color:var(--am)}.hero .ctas .btn.ghost:hover .petic{color:#1d1b3a}
+.midcta{padding-top:8px;padding-bottom:8px}
+.midbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:22px 26px;border:2px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(255,255,255,.06)}
+.midbox p{margin:0;flex:1 1 280px;font-size:18px;line-height:1.4;color:#fff}
+@media (max-width:700px){
+ .top .btn.sm{display:inline-flex;min-height:36px;padding:0 10px;font-size:10px;box-shadow:2px 2px 0 var(--coral)}
+ .top .brand span{display:none}
+ .midbox{padding:18px}.midbox .btn{flex:1 1 100%}
+}
