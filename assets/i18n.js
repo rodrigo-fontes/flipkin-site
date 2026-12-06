@@ -406,6 +406,43 @@ window.FK_I18N = {
     en: 'For as long as the waitlist exists or until you leave, whichever comes first. A sign-up that isn’t confirmed within 7 days is deleted. People who joined before confirmation existed get one confirmation request and leave the list if they don’t confirm within 14 days. The IP hash is deleted after 24 hours.',
     es: 'Mientras exista la lista de espera o hasta que salgas, lo que ocurra primero. Un registro que no se confirma en 7 días se borra. Quien entró antes de que existiera la confirmación recibe un pedido de confirmación y sale de la lista si no confirma en 14 días. El hash de la IP se borra en 24 horas.'
   },
+  'priv.transfer.t': { pt: 'Dados fora do Brasil', en: 'Data outside Brazil', es: 'Datos fuera de Brasil' },
+  'priv.transfer.d': {
+    pt: 'Durante o beta, o banco de dados do FlipKin fica em servidores do Supabase nos Estados Unidos (Oeste dos EUA). Quando você usa o app ou o bot (por convite e só para maiores de 18 anos), parte dos dados também passa por prestadores no exterior: o Telegram, para a conversa com o bot; o Google (Gemini), só se você aceitar a voz ou a IA; e o Resend, para o e-mail. Isso é uma transferência internacional de dados pessoais, feita com as salvaguardas previstas na LGPD. Pretendemos mover o banco para o Brasil antes da abertura geral, e avisaremos quando isso acontecer.',
+    en: 'During the beta, the FlipKin database sits on Supabase servers in the United States (US West). When you use the app or the bot (by invitation and only for people over 18), part of the data also goes through providers abroad: Telegram, for the chat with the bot; Google (Gemini), only if you accept voice or AI; and Resend, for email. This is an international transfer of personal data, made with the safeguards required by the LGPD. We plan to move the database to Brazil before the general opening, and we will tell you when that happens.',
+    es: 'Durante la beta, la base de datos de FlipKin está en servidores de Supabase en Estados Unidos (Oeste de EE. UU.). Cuando usas la app o el bot (por invitación y solo para mayores de 18 años), parte de los datos también pasa por proveedores en el exterior: Telegram, para la conversación con el bot; Google (Gemini), solo si aceptas la voz o la IA; y Resend, para el correo. Esto es una transferencia internacional de datos personales, hecha con las salvaguardas previstas en la LGPD. Pensamos mover la base de datos a Brasil antes de la apertura general, y avisaremos cuando ocurra.'
+  },
+  'priv.providers.t': { pt: 'Quanto tempo os prestadores guardam', en: 'How long our providers keep it', es: 'Cuánto tiempo los guardan los proveedores' },
+  'priv.providers.d': {
+    pt: 'Aceitamos o prazo padrão de cada prestador, que é o publicado por ele e pode mudar:',
+    en: 'We accept each provider’s default period, which is the one it publishes and may change:',
+    es: 'Aceptamos el plazo estándar de cada proveedor, que es el que él publica y puede cambiar:'
+  },
+  'priv.prov.resend': {
+    pt: 'Resend (e-mail): guarda o histórico dos envios por 30 dias.',
+    en: 'Resend (email): keeps the history of sent emails for 30 days.',
+    es: 'Resend (correo): guarda el historial de los envíos durante 30 días.'
+  },
+  'priv.prov.gemini': {
+    pt: 'Google Gemini (só se você usar a voz ou a IA): guarda registros do que é enviado por até 55 dias, só para detectar abuso e cumprir exigências legais, e não usa esse conteúdo para treinar modelos.',
+    en: 'Google Gemini (only if you use voice or AI): keeps logs of what is sent for up to 55 days, only to detect abuse and meet legal requirements, and does not use that content to train models.',
+    es: 'Google Gemini (solo si usas la voz o la IA): guarda registros de lo que se envía hasta 55 días, solo para detectar abusos y cumplir exigencias legales, y no usa ese contenido para entrenar modelos.'
+  },
+  'priv.prov.supabase': {
+    pt: 'Supabase (banco de dados): guarda seus dados enquanto sua conta existir; ao excluir a conta, eles saem do banco.',
+    en: 'Supabase (database): keeps your data while your account exists; when you delete the account, it is removed from the database.',
+    es: 'Supabase (base de datos): guarda tus datos mientras exista tu cuenta; al eliminarla, salen de la base de datos.'
+  },
+  'priv.prov.telegram': {
+    pt: 'Telegram (conversa com o bot): mantém o histórico na sua conta do Telegram até você apagar as mensagens ou a conta, segundo a política do próprio Telegram.',
+    en: 'Telegram (chat with the bot): keeps the history in your Telegram account until you delete the messages or the account, under Telegram’s own policy.',
+    es: 'Telegram (conversación con el bot): mantiene el historial en tu cuenta de Telegram hasta que borres los mensajes o la cuenta, según la política del propio Telegram.'
+  },
+  'priv.prov.cloudflare': {
+    pt: 'Cloudflare (contagem de visitas do site): mede visitas sem cookies.',
+    en: 'Cloudflare (site visit counts): measures visits without cookies.',
+    es: 'Cloudflare (conteo de visitas del sitio): mide las visitas sin cookies.'
+  },
   'priv.rights.t': { pt: 'Seus direitos', en: 'Your rights', es: 'Tus derechos' },
   'priv.rights.d': {
     pt: 'Você pode pedir para ver, corrigir ou apagar seus dados, ou sair da lista, a qualquer momento, escrevendo para ',
