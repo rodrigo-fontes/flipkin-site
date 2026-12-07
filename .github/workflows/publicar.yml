@@ -26,7 +26,7 @@ jobs:
       - name: Montar a pasta do site
         run: |
           mkdir _site
-          cp -r index.html privacidade.html licencas.html confirmar.html robots.txt sitemap.xml assets _site/
+          cp -r index.html privacidade.html termos.html licencas.html confirmar.html robots.txt sitemap.xml assets _site/
 
       - name: Preencher a configuração com os Secrets
         env:
@@ -57,7 +57,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/jsd" && cp ferramentas/prerender_pt.mjs "$RUNNER_TEMP/jsd/"
           cd "$RUNNER_TEMP/jsd" && npm init -y >/dev/null && npm install --silent jsdom
-          node prerender_pt.mjs "$GITHUB_WORKSPACE/_site" index.html privacidade.html licencas.html
+          node prerender_pt.mjs "$GITHUB_WORKSPACE/_site" index.html privacidade.html termos.html licencas.html
 
       - name: Versionar os arquivos (o navegador não fica com a versão antiga)
         run: |
