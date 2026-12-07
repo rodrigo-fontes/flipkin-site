@@ -5,5 +5,5 @@ window.FK_CONFIG = {
   supabaseAnonKey: '__SUPABASE_ANON_KEY__',
   controller: '__CONTROLADOR__',
   cfBeacon: '__CF_BEACON__',
-  contactEmail: 'contato@flipkin.com.br'
+  contactEmail: 'compliance@flipkin.com.br'
 };

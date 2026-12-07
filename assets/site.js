@@ -232,7 +232,7 @@
 
   /* contato */
   document.querySelectorAll('[data-contact]').forEach(function (a) {
-    var m = CFG.contactEmail || 'contato@flipkin.com.br';
+    var m = CFG.contactEmail || 'compliance@flipkin.com.br';
     a.href = 'mailto:' + m; if (a.hasAttribute('data-contact-text')) a.textContent = m;
   });
 

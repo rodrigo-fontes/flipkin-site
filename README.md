@@ -39,4 +39,4 @@ Quem confirma recebe um link `?ref=CODIGO`. Só indicações confirmadas contam 
 
 ## E-mail de contato
 
-A página usa `contato@flipkin.com.br`. Crie um encaminhamento desse endereço para o seu e-mail (Cloudflare Email Routing ou o serviço do registrador), para os pedidos de saída da lista chegarem.
+A página usa `compliance@flipkin.com.br`. Crie um encaminhamento desse endereço para o seu e-mail (Cloudflare Email Routing ou o serviço do registrador), para os pedidos de saída da lista chegarem.
