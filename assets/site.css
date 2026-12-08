@@ -50,7 +50,7 @@ a:hover { color: #fff; }
 }
 .skip:focus { top: 12px; }
 
-.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding-left: 24px; padding-right: 24px; }
 
 /* ---------- topo ---------- */
 .top {
@@ -299,7 +299,7 @@ footer { padding: 48px 0 56px; border-top: 2px solid rgba(201,194,255,0.15); }
 }
 @media (max-width: 520px) {
   body { font-size: 16px; }
-  .wrap { padding: 0 18px; }
+  .wrap { padding-left: 18px; padding-right: 18px; }
   .row { grid-template-columns: 1fr; }
   section { padding: 64px 0; }
   .carts { gap: 14px; }
