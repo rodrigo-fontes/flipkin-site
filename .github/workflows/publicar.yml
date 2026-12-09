@@ -1,6 +1,7 @@
 name: Publicar landing
 
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
@@ -11,17 +12,34 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
   cancel-in-progress: true
 
 jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Conferir chaves i18n em todas as páginas (pt, en, es)
+        run: |
+          node ferramentas/conferir_i18n.mjs
+          node --test ferramentas/conferir_i18n.test.mjs
+
   publicar:
+    needs: conferir
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Montar a pasta do site
         run: |
