@@ -10,6 +10,7 @@
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/c2.css">
+<link rel="stylesheet" href="assets/lista.css">
 <style>
 /* Página curta: o degradê do c2.css é feito para a página longa e se repetia em faixas. Aqui ele cobre a tela uma vez. */
 html{background:#1d1b3a}
@@ -45,9 +46,12 @@ body{min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,#14122
 <p class="pos" id="conf-pos"></p>
 <p class="ind" id="conf-ind"></p>
 <p class="lead" data-i18n="conf.invite"></p>
-<div class="refbox">
-<div class="reflink"><label for="reflink" class="sr" data-i18n="ref.label"></label><input id="reflink" type="text" readonly><button type="button" class="btn sm" id="refcopy" data-i18n="ref.copy"></button></div>
-<div class="refacts"><a class="btn ghost" id="refwa" target="_blank" rel="noopener" data-i18n="ref.wa"></a><button type="button" class="btn ghost" id="refshare" hidden data-i18n="ref.share"></button></div>
+<div class="refbox conv">
+<h3 data-i18n="ref.title"></h3>
+<p data-i18n="ref.body"></p>
+<div class="reflink"><label for="reflink" data-i18n="ref.label"></label><input id="reflink" type="text" readonly></div>
+<div class="redes" id="redes"></div>
+<p class="copiado" id="refmsg" aria-live="polite"></p>
 </div>
 <div class="acts"><button type="button" class="btn" id="conf-capa" data-i18n="conf.share"></button></div>
 </div>
@@ -62,6 +66,7 @@ body{min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,#14122
 <script src="assets/i18n.js"></script>
 <script src="assets/i18n2.js"></script>
 <script src="assets/i18n3.js"></script>
+<script src="assets/convite.js"></script>
 <script src="assets/site.js"></script>
 <script src="assets/founder.js"></script>
 <script>
@@ -84,8 +89,7 @@ body{min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,#14122
     document.getElementById('conf-ind').textContent = n ? t(n === 1 ? 'conf.ind1' : 'conf.indn').replace('{n}', n) : '';
     var link = location.origin + location.pathname.replace(/confirmar\.html$/, '') + '?ref=' + dados.codigo;
     document.getElementById('reflink').value = link;
-    document.getElementById('refwa').href = 'https://wa.me/?text=' + encodeURIComponent(t('ref.msg') + ' ' + link);
-    document.getElementById('refshare').hidden = !navigator.share;
+    FK_CONVITE.montar({ redes: document.getElementById('redes'), aviso: document.getElementById('refmsg'), campo: document.getElementById('reflink'), t: t });
     if (window.FK_FOUNDER) {
       var st = get('flipkin.capa') || 'plataforma', nome = (get('flipkin.nome') || '').trim().slice(0, 18);
       var TT = { you: t('fd.you'), sleeveTop: t('fd.sleeveTop'), limited: t('fd.limited'), founder: t('fd.founder'), founderTag: t('fd.tag'),
@@ -106,15 +110,6 @@ body{min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,#14122
     document.getElementById('conf-ok').hidden = false;
   }
   function ruim(chave) { h.textContent = t(chave); if (chave === 'conf.bad') document.getElementById('conf-bad').hidden = false; }
-  document.getElementById('refcopy').addEventListener('click', function () {
-    var inp = document.getElementById('reflink'), b = this;
-    var feito = function () { b.textContent = t('ref.copied'); setTimeout(function () { b.textContent = t('ref.copy'); }, 2000); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(feito, function () { inp.select(); });
-    else inp.select();
-  });
-  document.getElementById('refshare').addEventListener('click', function () {
-    if (navigator.share) navigator.share({ title: 'FlipKin', text: t('ref.msg'), url: document.getElementById('reflink').value }).catch(function () {});
-  });
   var prev = window.__fkOnLang;
   window.__fkOnLang = function (l) { if (prev) prev(l); if (dados) mostrar(); };
   if (!token) { ruim('conf.bad'); return; }

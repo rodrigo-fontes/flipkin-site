@@ -1,0 +1,33 @@
+/* Lista de espera: aviso de erro, cartão de sucesso, faixa de convite e botões de compartilhar (Issue #1455). */
+.aviso{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:12px 14px;border-radius:10px;font:600 14px/1.4 var(--corpo);text-align:left}
+.aviso[hidden]{display:none}
+.aviso svg{flex:none;width:24px;height:24px}
+.aviso:focus{outline:3px solid var(--am);outline-offset:2px}
+.aviso.erro{background:#8f1d12;color:#fff;border:3px solid #ffd0c4}
+.aviso.invalido{background:#ffe08a;color:#3a2a00;border:3px solid #b45f00}
+.aviso.convite-por{background:#3b3399;color:#fff;border:3px solid var(--lc);margin:0 0 14px}
+.field.inv input{border-color:#b45f00;box-shadow:0 0 0 3px #ffe08a}
+.ok{margin:0;text-align:center;background:#1e5a1c;color:#fff;border:3px solid #9be58a;border-radius:18px;padding:24px 18px}
+.ok[hidden]{display:none}
+.ok:focus{outline:3px solid var(--am);outline-offset:3px}
+.ok .vi{width:56px;height:56px;margin:0 auto 10px;background:#fff;border-radius:50%;display:grid;place-items:center;animation:fkpop .35s ease-out}
+.ok .vi svg{width:32px;height:32px}
+.ok h3{font:400 20px var(--titulo);margin:0 0 6px;color:#fff}
+.ok p{margin:4px 0;font-size:15px;color:#fff}
+.ok a{color:#fff;display:inline-flex;align-items:center;min-height:44px;min-width:44px;text-decoration:underline;font-weight:600}
+@keyframes fkpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.refbox.conv{border:2px solid var(--lilas);background:var(--tinta);color:#fff;padding:18px}
+.refbox.conv h3{font:400 18px var(--titulo);margin:0 0 6px;color:#fff}
+.refbox.conv p{color:#dcd8ff;margin:0 0 10px}
+.refbox.conv label{display:block;font:12px var(--pixel);letter-spacing:.1em;color:var(--lc);margin-bottom:6px}
+.refbox.conv .reflink{display:block;margin:0 0 12px}
+.refbox.conv .reflink input{width:100%}
+.redes{display:flex;flex-wrap:wrap;gap:8px}
+.redes a,.redes button{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 14px;border:2px solid rgba(255,255,255,.35);border-radius:10px;color:#fff;font:600 14px var(--corpo);text-decoration:none;cursor:pointer}
+.redes svg{width:20px;height:20px;flex:none}
+.redes .wa{background:#1b6b32}.redes .tg{background:#1a5f8f}.redes .x{background:#000}.redes .fb{background:#1d4f9c}.redes .em{background:#4a4590}
+.redes .cp,.redes .unico{background:var(--am);color:#1d1b3a;border-color:var(--am)}
+.redes .ig{width:100%;justify-content:center;background:var(--tinta);border-color:var(--lilas)}
+.redes .unico{width:100%;justify-content:center;min-height:48px}
+.copiado{margin:10px 0 0;font:12px var(--pixel);color:#9be58a;min-height:1.4em}
+@media (prefers-reduced-motion:reduce){.ok .vi{animation:none}}

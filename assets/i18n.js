@@ -274,14 +274,14 @@ window.FK_I18N = {
     es: "SÁLTATE LA FILA"
   },
   'ref.title': {
-    pt: "Chame seus amigos de leitura",
-    en: "Bring your reading friends",
-    es: "Invita a tus amigos lectores"
+    pt: "Chame amigos",
+    en: "Invite friends",
+    es: "Invita a tus amigos"
   },
   'ref.body': {
-    pt: "Cada amigo que entrar pelo seu link deixa você mais perto do começo da fila. E ler junto é melhor.",
-    en: "Every friend who joins through your link moves you closer to the front of the line. And reading together is better.",
-    es: "Cada amigo que entre con tu enlace te acerca al principio de la fila. Y leer juntos es mejor."
+    pt: "Quem entra pelo seu link sobe você na fila.",
+    en: "Whoever joins with your link moves you up the line.",
+    es: "Quien entra con tu enlace te sube en la fila."
   },
   'ref.label': {
     pt: "Seu link de convite",
@@ -289,14 +289,14 @@ window.FK_I18N = {
     es: "Tu enlace de invitación"
   },
   'ref.copy': {
-    pt: "Copiar",
-    en: "Copy",
-    es: "Copiar"
+    pt: "Copiar link",
+    en: "Copy link",
+    es: "Copiar enlace"
   },
   'ref.copied': {
-    pt: "Copiado!",
-    en: "Copied!",
-    es: "¡Copiado!"
+    pt: "Link copiado!",
+    en: "Link copied!",
+    es: "¡Enlace copiado!"
   },
   'ref.wa': {
     pt: "Mandar no WhatsApp",
@@ -319,9 +319,9 @@ window.FK_I18N = {
     es: "{n} amigos ya entraron con tu enlace."
   },
   'ref.msg': {
-    pt: "Entrei na lista de espera do FlipKin, um app de leitura com um bichinho virtual. Entra comigo:",
-    en: "I joined the FlipKin waitlist, a reading app with a virtual pet. Join me:",
-    es: "Me uní a la lista de espera de FlipKin, una app de lectura con una mascota virtual. Únete conmigo:"
+    pt: "Entra comigo na lista do FlipKin:",
+    en: "Join me on the FlipKin waitlist:",
+    es: "Únete conmigo a la lista de FlipKin:"
   },
   'wait.kicker': { pt: 'LISTA DE ESPERA', en: 'WAITLIST', es: 'LISTA DE ESPERA' },
   'wait.title': { pt: 'Guarde um lugar no console', en: 'Save a spot on the console', es: 'Guarda un lugar en la consola' },
@@ -347,7 +347,7 @@ window.FK_I18N = {
     en: 'Done! Your spot is saved. See you soon, reader.',
     es: '¡Listo! Tu lugar está guardado. Hasta pronto, lector.'
   },
-  'wait.invalid': { pt: 'Esse e-mail parece incompleto.', en: 'That email looks incomplete.', es: 'Ese correo parece incompleto.' },
+  'wait.invalid': { pt: 'Esse e-mail não parece certo. Confira e tente de novo.', en: 'That email does not look right. Check it and try again.', es: 'Ese correo no parece correcto. Revísalo e inténtalo otra vez.' },
   'wait.error': {
     pt: 'Ops, o cartucho travou. Tente de novo daqui a pouco.',
     en: 'Oops, the cartridge got stuck. Please try again in a moment.',

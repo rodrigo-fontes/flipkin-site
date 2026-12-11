@@ -55,7 +55,6 @@
       v.poster = 'assets/video/' + v.dataset.video + '-' + l + '.webp';
       if (v.getAttribute('src') !== src) { v.setAttribute('src', src); if (!reduce) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     });
-    if (window.__fkRef) window.__fkRef();
     if (window.__fkOnLang) window.__fkOnLang(l, t);
     document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
     var titleKey = document.body.getAttribute('data-title') || 'meta.title';
@@ -165,38 +164,48 @@
   /* ---------- lista de espera + convites ---------- */
   var refIn = (new URLSearchParams(location.search).get('ref') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16);
   if (refIn) store('fk-ref', refIn); else refIn = store('fk-ref') || '';
-  var meu = null; // { codigo, indicacoes }
-
-  function refLink() { return location.origin + location.pathname + '?ref=' + meu.codigo; }
-  function showRef() {
-    var box = document.getElementById('refbox'); if (!box || !meu) return;
-    box.hidden = false;
-    var link = refLink();
-    document.getElementById('reflink').value = link;
-    document.getElementById('refwa').href = 'https://wa.me/?text=' + encodeURIComponent(t('ref.msg') + ' ' + link);
-    var n = meu.indicacoes || 0;
-    var pos = meu.posicao ? t('ref.pos').replace('{n}', meu.posicao) + ' ' : '';
-    document.getElementById('refcount').textContent = pos + (n ? t(n === 1 ? 'ref.one' : 'ref.many').replace('{n}', n) : '');
-    var sh = document.getElementById('refshare'); sh.hidden = !navigator.share;
-    try { window.dispatchEvent(new CustomEvent('fk:joined', { detail: { posicao: meu.posicao || 0, link: link } })); } catch (e) {}
-  }
-  window.__fkRef = showRef;
   window.__fkT = t;
+
+  // Faixa "veio por convite": só com ?ref= na URL em formato plausível; não revela nada sobre o código nem o convidante.
+  var refUrl = new URLSearchParams(location.search).get('ref') || '';
+  var faixa = document.getElementById('refpor');
+  if (faixa && /^[A-Za-z0-9]{4,16}$/.test(refUrl)) faixa.hidden = false;
 
   var form = document.getElementById('waitlist');
   if (form) {
-    var status = document.getElementById('status'), btn = form.querySelector('button[type=submit]');
+    var card = document.getElementById('status'), btn = form.querySelector('button[type=submit]');
     var email = document.getElementById('email'), sel = document.getElementById('lingua');
+    var avErro = document.getElementById('av-erro'), avInv = document.getElementById('av-inv');
     var ready = CFG.supabaseUrl && CFG.supabaseUrl.indexOf('__') === -1;
     sel.addEventListener('change', function () { sel.dataset.touched = '1'; });
-    var say = function (key, kind) { status.textContent = t(key); status.className = 'status ' + (kind || ''); };
+    function irPara(el) {
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    }
+    function limpaAvisos() { avErro.hidden = true; avInv.hidden = true; email.removeAttribute('aria-invalid'); email.setAttribute('aria-describedby', 'legal'); email.parentNode.classList.remove('inv'); }
+    // kind: 'err' (caixa vermelha) ou 'inv' (caixa âmbar, e-mail marcado)
+    var say = function (key, kind) {
+      limpaAvisos();
+      var box = kind === 'inv' ? avInv : avErro;
+      box.querySelector('span').textContent = t(key); box.hidden = false;
+      if (kind === 'inv') { email.setAttribute('aria-invalid', 'true'); email.setAttribute('aria-describedby', 'legal av-inv'); email.parentNode.classList.add('inv'); }
+      irPara(box);
+    };
+    function sucesso() {
+      limpaAvisos(); form.hidden = true; card.hidden = false;
+      irPara(card);
+    }
+    document.getElementById('ok-again').addEventListener('click', function (ev) {
+      ev.preventDefault(); card.hidden = true; form.hidden = false; limpaAvisos();
+      email.focus();
+    });
 
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      if (form.querySelector('[name=site]').value) { say('wait.ok', 'ok'); form.reset(); return; } // robô
+      if (form.querySelector('[name=site]').value) { form.reset(); sucesso(); return; } // robô
       var v = email.value.trim().toLowerCase();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || v.length > 254) { say('wait.invalid', 'err'); email.setAttribute('aria-invalid', 'true'); email.focus(); return; }
-      email.removeAttribute('aria-invalid');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || v.length > 254) { say('wait.invalid', 'inv'); return; }
+      limpaAvisos();
       if (!ready) { say('wait.off', 'err'); return; }
       btn.disabled = true; var label = btn.textContent; btn.textContent = t('wait.sending');
       // Lista com confirmação por e-mail (flipkin, Issue #81): a resposta é sempre a mesma e não diz se o e-mail já
@@ -206,22 +215,12 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: v, lingua: sel.value, ref: refIn || null, site: '' })
       }).then(function (r) {
-        if (r.status === 400) { say('wait.invalid', 'err'); email.setAttribute('aria-invalid', 'true'); return; }
+        if (r.status === 400) { say('wait.invalid', 'inv'); return; }
         if (!r.ok) throw new Error('http ' + r.status);
-        say('wait.check', 'ok'); form.reset(); sel.value = lang;
+        form.reset(); sel.value = lang; sucesso();
         try { window.dispatchEvent(new CustomEvent('fk:joined', { detail: { posicao: 0, link: '' } })); } catch (e) {}
       }).catch(function () { say('wait.error', 'err'); })
         .then(function () { btn.disabled = false; btn.textContent = label; });
-    });
-
-    var copyBtn = document.getElementById('refcopy');
-    copyBtn.addEventListener('click', function () {
-      var inp = document.getElementById('reflink'), done = function () { copyBtn.textContent = t('ref.copied'); setTimeout(function () { copyBtn.textContent = t('ref.copy'); }, 2000); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(done, function () { inp.select(); });
-      else { inp.select(); }
-    });
-    document.getElementById('refshare').addEventListener('click', function () {
-      if (navigator.share) navigator.share({ title: 'FlipKin', text: t('ref.msg'), url: refLink() }).catch(function () {});
     });
   }
 
