@@ -71,6 +71,11 @@ jobs:
           open(p, 'w', encoding='utf-8').write(s)
           PY
 
+      - name: Barrar se o endereço do Supabase não for o da produção
+        env:
+          REF_PRODUCAO: npdvnxhlwbwyffehnqjx
+        run: bash ferramentas/host_config.sh _site/assets/config.js "$REF_PRODUCAO"
+
       - name: Gravar o texto em português no HTML (busca, prévias de link e quem está sem JavaScript)
         run: |
           mkdir -p "$RUNNER_TEMP/jsd" && cp ferramentas/prerender_pt.mjs "$RUNNER_TEMP/jsd/"
@@ -91,6 +96,12 @@ jobs:
           s = open(p, encoding='utf-8').read().replace("'__V__'", "'%s'" % v)
           open(p, 'w', encoding='utf-8').write(s)
           PY
+          # Toda página que carrega o config.js deve pedir com versão do commit
+          for h in _site/*.html; do
+            if grep -q 'assets/config\.js' "$h" && ! grep -q "assets/config\.js?v=${GITHUB_SHA::8}\"" "$h"; then
+              echo "ERRO: $h pede o config.js sem versão; o navegador poderia guardar um endereço antigo." >&2; exit 1
+            fi
+          done
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
@@ -98,3 +109,24 @@ jobs:
           path: _site
       - id: deploy
         uses: actions/deploy-pages@v4
+
+  conferir_publicado:
+    needs: publicar
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Conferir o config.js publicado no ar
+        env:
+          REF_PRODUCAO: npdvnxhlwbwyffehnqjx
+        run: |
+          # Até 4 tentativas (a borda pode demorar a atualizar); sem laço longo.
+          for i in 1 2 3 4; do
+            curl -fsS --max-time 20 "https://flipkin.com.br/assets/config.js?conferir=${GITHUB_SHA::8}-$i" -o "$RUNNER_TEMP/config_no_ar.js" || true
+            if bash ferramentas/host_config.sh "$RUNNER_TEMP/config_no_ar.js" "$REF_PRODUCAO"; then exit 0; fi
+            [ "$i" -lt 4 ] && sleep 20
+          done
+          echo "ERRO: o config.js em flipkin.com.br não aponta para a produção. Avise o Rodrigo: Secret SUPABASE_URL ou cache da borda." >&2
+          exit 1
