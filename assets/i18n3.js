@@ -70,6 +70,14 @@
   add('fd.msg', 'Garanti meu cartucho prateado de fundador no FlipKin, o app que te incentiva a ler mais. Entra pelo meu link:', 'I got my silver founder cartridge on FlipKin, the app that gets you reading more. Join with my link:', 'Conseguí mi cartucho plateado de fundador en FlipKin, la app que te anima a leer más. Entra con mi enlace:');
   add('fd.after', 'Falta um passo: confirme pelo e-mail que acabamos de enviar para garantir o cartucho e receber seu número de fundador. Enquanto isso, já dá para compartilhar a capinha.', 'One step left: confirm through the email we just sent to lock in the cartridge and get your founder number. Meanwhile, you can already share the sleeve.', 'Falta un paso: confirma con el correo que acabamos de enviar para asegurar el cartucho y recibir tu número de fundador. Mientras tanto, ya puedes compartir la funda.');
   add('wait.check', 'Enviamos um e-mail para você confirmar. Abra sua caixa de entrada (e o spam) e clique no link.', 'We sent you an email to confirm. Check your inbox (and spam) and click the link.', 'Te enviamos un correo para confirmar. Revisa tu bandeja de entrada (y el spam) y haz clic en el enlace.');
+  /* lista de espera: sucesso, convite e faixa de convidado (#1455) */
+  add('ok.t', 'Quase lá!', 'Almost there!', '¡Casi listo!');
+  add('ok.b1', 'Confirme pelo e-mail que enviamos.', 'Confirm via the email we sent.', 'Confirma con el correo que te enviamos.');
+  add('ok.b2', 'Não chegou? Olhe o spam.', 'Not there? Check spam.', '¿No llegó? Mira el spam.');
+  add('ok.again', 'Usar outro e-mail', 'Use another email', 'Usar otro correo');
+  add('ref.from', 'Você veio por convite de um amigo', 'You came through a friend’s invite', 'Llegaste por invitación de un amigo');
+  add('ref.mail', 'E-mail', 'Email', 'Correo');
+  add('ref.igok', 'Link copiado. Cole no Instagram.', 'Link copied. Paste it on Instagram.', 'Enlace copiado. Pégalo en Instagram.');
   /* página de confirmação */
   add('conf.title', 'Confirmando seu lugar…', 'Confirming your spot…', 'Confirmando tu lugar…');
   add('conf.ok', 'Pronto! Seu lugar está confirmado.', 'Done! Your spot is confirmed.', '¡Listo! Tu lugar está confirmado.');

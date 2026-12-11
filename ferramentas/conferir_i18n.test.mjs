@@ -59,3 +59,16 @@ test('falha quando uma chave usada no HTML está vazia em uma das línguas', () 
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test('chaves usadas em t(...) por convite.js e site.js (lista de espera, #1455) têm pt, en e es', async () => {
+  const { carregarDicionario, extrairScriptsI18n } = await import('./conferir_i18n.mjs');
+  const dic = carregarDicionario(RAIZ, extrairScriptsI18n(fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8')));
+  const chaves = new Set();
+  for (const arq of ['assets/convite.js', 'assets/site.js']) {
+    const src = fs.readFileSync(path.join(RAIZ, arq), 'utf8');
+    for (const m of src.matchAll(/\bt\('((?:wait|ref|ok)\.[a-zA-Z0-9]+)'/g)) chaves.add(m[1]);
+    for (const m of src.matchAll(/(?:say|avisar)\('((?:wait|ref|ok)\.[a-zA-Z0-9]+)'/g)) chaves.add(m[1]);
+  }
+  assert.ok(chaves.has('ref.igok') && chaves.has('wait.error') && chaves.has('ref.copied'));
+  for (const c of chaves) for (const l of ['pt', 'en', 'es']) assert.ok(dic[c] && dic[c][l], `${c} sem ${l}`);
+});
