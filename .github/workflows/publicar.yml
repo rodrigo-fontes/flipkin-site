@@ -30,6 +30,8 @@ jobs:
         run: |
           node ferramentas/conferir_i18n.mjs
           node --test ferramentas/conferir_i18n.test.mjs
+      - name: Testar a vigia do endereço do Supabase
+        run: bash ferramentas/host_config.test.sh
 
   publicar:
     needs: conferir
