@@ -20,7 +20,7 @@ function copiarSiteParaTemp() {
 test('site atual passa com 0 chaves sem texto em todas as páginas', () => {
   const res = conferirSite(RAIZ);
   assert.equal(res.ok, true);
-  assert.equal(res.resultados.length, 5);
+  assert.equal(res.resultados.length, 6);
   for (const r of res.resultados) {
     assert.equal(r.faltando.length, 0, `${r.pagina} com chaves sem texto`);
     assert.ok(r.total > 0, `${r.pagina} sem chaves lidas`);

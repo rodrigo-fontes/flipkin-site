@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlipKin</title>
+<meta name="theme-color" content="#1d1b3a">
+<meta name="robots" content="noindex">
+<script>
+/* Lê c e t do link de saída (flipkin, Issue #2385) e os tira da barra de endereço antes de carregar o resto. */
+(function () {
+  var q = new URLSearchParams(location.search);
+  window.__fkSair = { c: q.get('c') || '', t: q.get('t') || '' };
+  q.delete('c'); q.delete('t');
+  var s = q.toString();
+  try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '')); } catch (e) {}
+})();
+</script>
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/c2.css">
+<link rel="stylesheet" href="assets/lista.css">
+<style>
+/* Mesmo fundo e topo da confirmar.html, em uma coluna. */
+html{background:#1d1b3a}
+body{min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,#14122e 0%,#2a2270 26%,#5b3fc4 58%,#3a2a8c 78%,#c2456a 93%,#ff8a4c 100%) no-repeat}
+.conf{max-width:600px;margin:0 auto;padding:28px 20px 80px}
+.conf-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}
+.conf-top .brand span{font:24px var(--titulo)}
+.conf h1{font:400 clamp(30px,4vw,44px)/1.08 var(--titulo);margin:0 0 14px}
+.conf .lead{margin:0 0 22px}
+</style>
+</head>
+<body data-title="sair.title">
+<div class="conf">
+<header class="conf-top">
+<a class="brand" href="index.html" data-keep-lang><span>FlipKin</span><span class="b3" aria-hidden="true"><i></i><i></i><i></i></span></a>
+<div class="langs" role="group" data-i18n-aria="nav.lang">
+<button type="button" data-lang="pt" lang="pt-BR" aria-pressed="false">PT</button>
+<button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+<button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button>
+</div>
+</header>
+<main id="conteudo" aria-live="polite">
+<div id="sair-pedir" hidden>
+<h1 data-i18n="sair.title"></h1>
+<p class="lead" data-i18n="sair.ask"></p>
+<p class="lead" id="sair-erro" role="alert" hidden data-i18n="sair.err"></p>
+<p><button type="button" class="btn" id="sair-botao" data-i18n="sair.btn"></button></p>
+</div>
+<div id="sair-ok" hidden><h1 tabindex="-1" data-i18n="sair.ok"></h1></div>
+<div id="sair-ruim" hidden><h1 tabindex="-1" data-i18n="sair.bad"></h1><p class="lead" data-i18n="sair.badd"></p></div>
+<noscript><p class="lead">Ative o JavaScript para sair da lista. · Enable JavaScript to leave the list. · Activa JavaScript para salir de la lista.</p></noscript>
+<p style="margin-top:28px"><a class="btn ghost" href="index.html" data-keep-lang data-i18n="conf.back"></a></p>
+</main>
+</div>
+<script src="assets/config.js"></script>
+<script>if (window.FK_CONFIG) delete window.FK_CONFIG.cfBeacon; /* sem medição nesta página */</script>
+<script src="assets/i18n.js"></script>
+<script src="assets/i18n3.js"></script>
+<script src="assets/site.js"></script>
+<script>
+/* Sair da lista: o POST para a função lista só sai no clique. */
+(function () {
+  'use strict';
+  var CFG = window.FK_CONFIG || {};
+  var c = window.__fkSair.c, t = window.__fkSair.t;
+  delete window.__fkSair;
+  var $ = function (id) { return document.getElementById(id); };
+  var botao = $('sair-botao');
+  function estado(id) { ['sair-pedir', 'sair-ok', 'sair-ruim'].forEach(function (x) { $(x).hidden = x !== id; }); }
+  if (!/^[a-z0-9]{1,64}$/i.test(c) || !/^[0-9a-f]{64}$/i.test(t)) { estado('sair-ruim'); return; }
+  estado('sair-pedir');
+  function rotulo(k) { botao.setAttribute('data-i18n', k); botao.textContent = window.__fkT(k); }
+  function resultado(id) { estado(id); $(id).querySelector('h1').focus(); }
+  botao.addEventListener('click', function () {
+    botao.disabled = true;
+    botao.setAttribute('aria-busy', 'true');
+    rotulo('sair.wait');
+    $('sair-erro').hidden = true;
+    var falhou = function () { botao.disabled = false; botao.removeAttribute('aria-busy'); rotulo('sair.btn'); $('sair-erro').hidden = false; };
+    if (!CFG.supabaseUrl || CFG.supabaseUrl.indexOf('__') === 0) { falhou(); return; }
+    fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/functions/v1/lista/sair?c=' + encodeURIComponent(c) + '&t=' + encodeURIComponent(t), {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-client-info': 'flipkin-site' }, credentials: 'omit', body: '{}'
+    }).then(function (r) {
+      if (r.status === 403) { resultado('sair-ruim'); return; }
+      if (!r.ok) throw new Error('http ' + r.status);
+      resultado('sair-ok');
+    }).catch(falhou);
+  });
+})();
+</script>
+</body>
+</html>
