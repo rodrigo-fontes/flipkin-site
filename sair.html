@@ -49,8 +49,8 @@ body{min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,#14122
 <p class="lead" id="sair-erro" role="alert" hidden data-i18n="sair.err"></p>
 <p><button type="button" class="btn" id="sair-botao" data-i18n="sair.btn"></button></p>
 </div>
-<div id="sair-ok" hidden><h1 data-i18n="sair.ok"></h1></div>
-<div id="sair-ruim" hidden><h1 data-i18n="sair.bad"></h1></div>
+<div id="sair-ok" hidden><h1 tabindex="-1" data-i18n="sair.ok"></h1></div>
+<div id="sair-ruim" hidden><h1 tabindex="-1" data-i18n="sair.bad"></h1><p class="lead" data-i18n="sair.badd"></p></div>
 <noscript><p class="lead">Ative o JavaScript para sair da lista. · Enable JavaScript to leave the list. · Activa JavaScript para salir de la lista.</p></noscript>
 <p style="margin-top:28px"><a class="btn ghost" href="index.html" data-keep-lang data-i18n="conf.back"></a></p>
 </main>
@@ -72,17 +72,21 @@ body{min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,#14122
   function estado(id) { ['sair-pedir', 'sair-ok', 'sair-ruim'].forEach(function (x) { $(x).hidden = x !== id; }); }
   if (!/^[a-z0-9]{1,64}$/i.test(c) || !/^[0-9a-f]{64}$/i.test(t)) { estado('sair-ruim'); return; }
   estado('sair-pedir');
+  function rotulo(k) { botao.setAttribute('data-i18n', k); botao.textContent = window.__fkT(k); }
+  function resultado(id) { estado(id); $(id).querySelector('h1').focus(); }
   botao.addEventListener('click', function () {
     botao.disabled = true;
+    botao.setAttribute('aria-busy', 'true');
+    rotulo('sair.wait');
     $('sair-erro').hidden = true;
-    var falhou = function () { botao.disabled = false; $('sair-erro').hidden = false; };
+    var falhou = function () { botao.disabled = false; botao.removeAttribute('aria-busy'); rotulo('sair.btn'); $('sair-erro').hidden = false; };
     if (!CFG.supabaseUrl || CFG.supabaseUrl.indexOf('__') === 0) { falhou(); return; }
     fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/functions/v1/lista/sair?c=' + encodeURIComponent(c) + '&t=' + encodeURIComponent(t), {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'x-client-info': 'flipkin-site' }, credentials: 'omit', body: '{}'
     }).then(function (r) {
-      if (r.status === 403) { estado('sair-ruim'); return; }
+      if (r.status === 403) { resultado('sair-ruim'); return; }
       if (!r.ok) throw new Error('http ' + r.status);
-      estado('sair-ok');
+      resultado('sair-ok');
     }).catch(falhou);
   });
 })();

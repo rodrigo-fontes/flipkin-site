@@ -93,6 +93,8 @@
   add('sair.title', 'Sair da lista', 'Leave the list', 'Salir de la lista');
   add('sair.ask', 'Clique para tirar seu e-mail da lista.', 'Click to remove your email from the list.', 'Haz clic para sacar tu correo de la lista.');
   add('sair.btn', 'SAIR DA LISTA', 'LEAVE THE LIST', 'SALIR DE LA LISTA');
+  add('sair.wait', 'SAINDO…', 'LEAVING…', 'SALIENDO…');
+  add('sair.badd', 'Abra de novo o link do e-mail que enviamos.', 'Open the link in our email again.', 'Abre de nuevo el enlace del correo que te enviamos.');
   add('sair.ok', 'Você saiu da lista.', 'You left the list.', 'Saliste de la lista.');
   add('sair.bad', 'Link inválido.', 'Invalid link.', 'Enlace inválido.');
   add('sair.err', 'Não deu agora. Tente de novo.', 'That didn’t work. Try again.', 'No se pudo ahora. Inténtalo de nuevo.');
