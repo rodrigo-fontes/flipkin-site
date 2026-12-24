@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 
-export const PAGINAS = ['index.html', 'privacidade.html', 'termos.html', 'licencas.html', 'confirmar.html'];
+export const PAGINAS = ['index.html', 'privacidade.html', 'termos.html', 'licencas.html', 'confirmar.html', 'sair.html'];
 export const LINGUAS = ['pt', 'en', 'es'];
 
 /** Extrai na ordem os arquivos assets/i18n*.js carregados por <script src="..."> no HTML. */

@@ -2,10 +2,10 @@
 
 Página estática do FlipKin (pt, en, es) com lista de espera. Separada do sistema (`rodrigo-fontes/flipkin`).
 
-- `index.html`, `privacidade.html`, `termos.html`, `licencas.html` e `confirmar.html`: as páginas. Os textos das três línguas (`pt`, `en`, `es`) ficam em `assets/i18n.js`, `assets/i18n2.js` e `assets/i18n3.js`.
+- `index.html`, `privacidade.html`, `termos.html`, `licencas.html`, `confirmar.html` e `sair.html`: as páginas. Os textos das três línguas (`pt`, `en`, `es`) ficam em `assets/i18n.js`, `assets/i18n2.js` e `assets/i18n3.js`.
 - **Regra de i18n (#1016):** toda chave `data-i18n*` nova precisa existir nas 3 línguas dentro de um arquivo `assets/i18n*.js` **carregado pela página que a usa** (nem toda página carrega `i18n2.js` ou `i18n3.js`). Antes de publicar e em todo PR, `node ferramentas/conferir_i18n.mjs` barra qualquer página com chave sem texto.
 - `assets/config.js`: só marcadores (`__SUPABASE_URL__` etc.). Os valores reais entram na publicação, a partir dos Secrets.
-- A lista de espera vive no repositório `flipkin` (Issue #81): a migração `20261205001100_lista_espera.sql` e a função `lista` (`supabase/functions/lista/`), publicadas pela Action Funções. A página chama só a função: pedir (`POST /functions/v1/lista`, resposta sempre igual), confirmar (`confirmar.html`, com o token no fragmento do link) e sair (link assinado em todo e-mail).
+- A lista de espera vive no repositório `flipkin` (Issue #81): a migração `20261205001100_lista_espera.sql` e a função `lista` (`supabase/functions/lista/`), publicadas pela Action Funções. A página chama só a função: pedir (`POST /functions/v1/lista`, resposta sempre igual), confirmar (`confirmar.html`, com o token no fragmento do link) e sair (link assinado em todo e-mail, que abre `sair.html`; o POST só sai no clique).
 - `assets/img/real/`, `assets/video/`: telas e vídeo do app atual (dados de exemplo), em pt, en e es. Trocar antes do lançamento público, junto com o nome e o visual do console.
 - `assets/og.jpg`: imagem que aparece quando o link é compartilhado.
 - `ferramentas/prerender_pt.mjs`: na publicação, grava no HTML o texto em português (o `site.js` troca pelo idioma escolhido). Sem isso, robôs e prévias de link veriam a página vazia.
