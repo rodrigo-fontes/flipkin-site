@@ -154,7 +154,7 @@
   add('m.play', 'EXPERIMENTE O CONSOLE', 'TRY THE CONSOLE', 'PRUEBA LA CONSOLA');
   add('m.more', 'VER TODAS AS PERGUNTAS', 'SEE ALL QUESTIONS', 'VER TODAS LAS PREGUNTAS');
 
-  /* Termos de uso (termos.html), versão 2026-12-24: mesmo texto de docs/termos/ do repositório flipkin (#310, flipkin#2223). Item 6a novo: aguarda a validação do advogado humano. */
+  /* Termos de uso (termos.html), versão 2026-12-24: mesmo texto de docs/termos/ do repositório flipkin (#310, flipkin#2223). Item 6a novo: aprovado pelo advogado humano (informado pelo Rodrigo em 26/12/2026). */
   add('termos.title', 'Termos de uso', 'Terms of use', 'Términos de uso');
   add('termos.updated', 'Versão de 24 de dezembro de 2026.', 'Version of December 24, 2026.', 'Versión del 24 de diciembre de 2026.');
   add('termos.a1.t', "1. Quem pode usar", "1. Who can use it", "1. Quién puede usarlo");
