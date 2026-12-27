@@ -72,3 +72,76 @@ test('chaves usadas em t(...) por convite.js e site.js (lista de espera, #1455) 
   assert.ok(chaves.has('ref.igok') && chaves.has('wait.error') && chaves.has('ref.copied'));
   for (const c of chaves) for (const l of ['pt', 'en', 'es']) assert.ok(dic[c] && dic[c][l], `${c} sem ${l}`);
 });
+
+// Extrai as declarações de um seletor exato fora ou dentro de @media (forced-colors: active), na ordem da cascata.
+function cascata(css, seletorAlvo, emForced = false) {
+  const limpo = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const props = new Map();
+  const aplicar = (corpo) => {
+    for (const d of corpo.split(';')) {
+      const i = d.indexOf(':');
+      if (i > 0) props.set(d.slice(0, i).trim(), d.slice(i + 1).trim());
+    }
+  };
+  let pos = 0;
+  while (pos < limpo.length) {
+    const abre = limpo.indexOf('{', pos);
+    if (abre < 0) break;
+    const cab = limpo.slice(pos, abre).trim();
+    if (cab.startsWith('@')) {
+      let nivel = 1, p = abre + 1;
+      while (p < limpo.length && nivel > 0) { if (limpo[p] === '{') nivel++; else if (limpo[p] === '}') nivel--; p++; }
+      const interno = limpo.slice(abre + 1, p - 1);
+      const ehForced = /^@media\s*\(\s*forced-colors\s*:\s*active\s*\)/i.test(cab);
+      if (emForced && ehForced) {
+        for (const m of interno.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+          if (m[1].split(',').map((s) => s.trim()).includes(seletorAlvo)) aplicar(m[2]);
+        }
+      }
+      pos = p;
+    } else {
+      const fecha = limpo.indexOf('}', abre + 1);
+      if (fecha < 0) break;
+      if (!emForced && cab.split(',').map((s) => s.trim()).includes(seletorAlvo)) aplicar(limpo.slice(abre + 1, fecha));
+      pos = fecha + 1;
+    }
+  }
+  return props;
+}
+
+test('tema escuro forçado (#1512): todas as 6 páginas declaram color-scheme dark, theme-color #1d1b3a e darkreader-lock', () => {
+  for (const pag of PAGINAS) {
+    const html = fs.readFileSync(path.join(RAIZ, pag), 'utf8');
+    assert.match(html, /<meta\s+name="theme-color"\s+content="#1d1b3a"\s*>/i, `${pag} sem theme-color #1d1b3a`);
+    assert.match(html, /<meta\s+name="color-scheme"\s+content="dark"\s*>/i, `${pag} sem color-scheme dark`);
+    assert.match(html, /<meta\s+name="darkreader-lock"\s*>/i, `${pag} sem darkreader-lock`);
+    assert.doesNotMatch(html, /black-translucent/i, `${pag} não deve usar black-translucent`);
+  }
+});
+
+test('tema escuro forçado (#1512): cascata preserva :root escuro, campos LCD legíveis sem reinversão e estados em forced-colors sem URL externa', () => {
+  const c2 = fs.readFileSync(path.join(RAIZ, 'assets/c2.css'), 'utf8');
+  assert.doesNotMatch(c2, /https?:\/\//i, 'c2.css não deve ter URL externa');
+  assert.equal(cascata(c2, ':root').get('color-scheme'), 'dark');
+  for (const sel of ['.field input', '.field select', '.reflink input', '.draw-row input']) {
+    assert.notEqual(cascata(c2, sel).get('color-scheme'), 'light', `${sel} não deve reativar WebContentsForceDark com color-scheme: light`);
+  }
+  assert.equal(cascata(c2, '.field input').get('caret-color'), 'var(--lt)');
+  assert.equal(cascata(c2, '.field input::placeholder').get('color'), '#44512e');
+  assert.equal(cascata(c2, '.field select').get('appearance'), 'none');
+  assert.match(cascata(c2, '.field select').get('background-image') || '', /%232f3a1f/);
+  assert.equal(cascata(c2, '.field select option').get('background'), '#1d1b3a');
+  assert.equal(cascata(c2, '.field select', true).get('appearance'), 'auto');
+  assert.equal(cascata(c2, '.field select', true).get('background-image'), 'none');
+  assert.equal(cascata(c2, '.btn', true).get('border'), '2px solid currentColor');
+  assert.equal(cascata(c2, '.langs button[aria-pressed=true]', true).get('outline'), '2px solid Highlight');
+  assert.equal(cascata(c2, '.car-dot[aria-current=true]', true).get('background'), 'Highlight');
+
+  for (const pag of ['privacidade.html', 'termos.html', 'licencas.html']) {
+    const html = fs.readFileSync(path.join(RAIZ, pag), 'utf8');
+    const inlineCss = [...html.matchAll(/<style>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n');
+    assert.equal(cascata(inlineCss, ':root').get('color-scheme'), 'dark', `${pag} sem :root color-scheme: dark`);
+    assert.equal(cascata(inlineCss, '.btn', true).get('border'), '2px solid currentColor', `${pag} sem borda de .btn em forced-colors`);
+    assert.equal(cascata(inlineCss, '.langs button[aria-pressed=true]', true).get('outline'), '2px solid Highlight', `${pag} sem outline do idioma ativo em forced-colors`);
+  }
+});
