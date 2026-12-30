@@ -1,5 +1,5 @@
 /* FlipKin · landing conceito 2 — degradê, retrô e animado */
-:root{--noite:#14122e;--tinta:#2e2b6e;--lilas:#8f82ff;--lc:#c9c2ff;--papel:#fdfaf0;--coral:#e85a3c;--am:#ffd23f;--vd:#4fae32;--az:#3aa6e8;--lcd:#c9cfa0;--lt:#2f3a1f;--tx:#f1efff;--tx2:#e2deff;
+:root{color-scheme:dark;--noite:#14122e;--tinta:#2e2b6e;--lilas:#8f82ff;--lc:#c9c2ff;--papel:#fdfaf0;--coral:#e85a3c;--am:#ffd23f;--vd:#4fae32;--az:#3aa6e8;--lcd:#c9cfa0;--lt:#2f3a1f;--tx:#f1efff;--tx2:#e2deff;
 --pixel:'Silkscreen',ui-monospace,monospace;--titulo:'Russo One',system-ui,sans-serif;--corpo:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--max:1240px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:hidden}
@@ -150,8 +150,12 @@ h2{margin:0 0 14px;font:400 clamp(30px,3.6vw,48px)/1.08 var(--titulo);color:#fff
 .form{margin:30px auto 0;max-width:640px;text-align:left;background:#1d1b3a;padding:24px;border-radius:20px 20px 44px 20px;box-shadow:8px 8px 0 var(--tinta)}
 .row{display:grid;grid-template-columns:1fr 180px;gap:14px}
 .field label{display:block;margin:0 0 6px;font:12px var(--pixel);letter-spacing:.12em;color:var(--tx2)}
-.field input,.field select{width:100%;min-height:52px;padding:0 14px;border-radius:10px;border:3px solid var(--lt);background:var(--lcd);color:var(--lt);font:16px var(--corpo)}
-.field select{font-family:var(--pixel);font-size:14px}
+.field input,.field select{width:100%;min-height:52px;padding:0 14px;border-radius:10px;border:3px solid var(--lt);background:var(--lcd);color:var(--lt);caret-color:var(--lt);font:16px var(--corpo)}
+.field input::placeholder,.draw-row input::placeholder{color:#44512e;opacity:1}
+.field input:-webkit-autofill{box-shadow:0 0 0 100px var(--lcd) inset;-webkit-text-fill-color:var(--lt);caret-color:var(--lt)}
+.field select{font-family:var(--pixel);font-size:14px;appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 12 12' fill='none' stroke='%232f3a1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:12px}
+.field select option{background:#1d1b3a;color:var(--tx)}
+input[type=checkbox],input[type=radio]{accent-color:var(--am)}
 .form .btn{width:100%;margin-top:18px}
 .legal{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:var(--tx2)}.legal a{color:#fff}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -479,4 +483,15 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 @media (max-width:700px){
  .top .btn.sm{display:inline-flex;min-height:36px;padding:0 10px;font-size:10px;box-shadow:2px 2px 0 var(--coral)}
  .top .brand span{display:none}
+}
+
+/* #1512: Alto Contraste (forced-colors: active) e Firefox ("Substituir cores da página") preservam bordas, estados ativos e seta nativa. */
+@media (forced-colors:active){
+ .btn{border:2px solid currentColor}
+ .pill,.chips li,.fchips li,.plist li,.stc-b .tag{border:1px solid CanvasText}
+ .field select{appearance:auto;background-image:none;padding-right:14px}
+ .langs button[aria-pressed=true],.styles button[aria-pressed=true],.bk[aria-pressed=true],.bk button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px;border-color:Highlight}
+ .car-dot[aria-current=true],.stc-pd i b,.ebar i{background:Highlight;border-color:Highlight;forced-color-adjust:none}
+ .stc-pd i,.ebar{border:1px solid CanvasText}
+ .bars i,.b3 i,canvas{forced-color-adjust:none}
 }
