@@ -376,7 +376,7 @@ window.FK_I18N = {
 
   /* Política de privacidade */
   'priv.title': { pt: 'Política de privacidade', en: 'Privacy policy', es: 'Política de privacidad' },
-  'priv.updated': { pt: "Atualizada em 22 de dezembro de 2026.", en: "Updated December 22, 2026.", es: "Actualizada el 22 de diciembre de 2026." },
+  'priv.updated': { pt: "Atualizada em 30 de dezembro de 2026.", en: "Updated December 30, 2026.", es: "Actualizada el 30 de diciembre de 2026." },
   'priv.a1.t': { pt: "1. Quem somos", en: "1. Who we are", es: "1. Quiénes somos" },
   'priv.a1.d': { pt: "O FlipKin é um app de leitura (estante, roteiros, metas, mapa-múndi e mural de citações) e um bot no Telegram. O responsável pelos seus dados é Rodrigo Pereira Fontes (CNPJ 38.729.791/0001-68), de Foz do Iguaçu, Paraná. Esta política segue a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018). O contato está na seção 10.", en: "FlipKin is a reading app (shelf, reading plans, goals, world map and quote wall) and a Telegram bot. The party responsible for your data is Rodrigo Pereira Fontes (CNPJ 38.729.791/0001-68), from Foz do Iguaçu, Paraná, Brazil. This policy follows Brazil’s General Data Protection Law (LGPD, Law 13.709/2018). Contact details are in section 10.", es: "FlipKin es una app de lectura (estantería, planes, metas, mapamundi y muro de citas) y un bot de Telegram. El responsable de tus datos es Rodrigo Pereira Fontes (CNPJ 38.729.791/0001-68), de Foz do Iguaçu, Paraná, Brasil. Esta política sigue la Ley General de Protección de Datos de Brasil (LGPD, Ley 13.709/2018). El contacto está en la sección 10." },
   'priv.a2.t': { pt: "2. Quais dados coletamos", en: "2. What data we collect", es: "2. Qué datos recopilamos" },
