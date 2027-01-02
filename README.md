@@ -10,7 +10,7 @@ Página estática do FlipKin (pt, en, es) com lista de espera. Separada do siste
 - `assets/og.jpg`: imagem que aparece quando o link é compartilhado.
 - `ferramentas/prerender_pt.mjs`: na publicação, grava no HTML o texto em português (o `site.js` troca pelo idioma escolhido). Sem isso, robôs e prévias de link veriam a página vazia.
 - `ferramentas/conferir_i18n.mjs`: valida todas as páginas e idiomas (e `node --test ferramentas/conferir_i18n.test.mjs` inclui teste de mutação).
-- `.github/workflows/publicar.yml`: roda `conferir_i18n.mjs` em todo PR e antes de publicar no GitHub Pages a cada push na `main`.
+- `.github/workflows/publicar.yml`: roda `conferir_i18n.mjs` em todo PR e, no disparo manual, antes de publicar no GitHub Pages.
 
 ## Configurar (uma vez)
 
